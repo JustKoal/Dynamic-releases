@@ -1,0 +1,27 @@
+Dynamic Proprietary Software License
+Version 1.0 — December 2026
+Copyright (c) 2026 JustKoal. All rights reserved.
+
+1. Scope
+This license applies to the original proprietary portions of Dynamic, Dynamic Companion, the project website, documentation and original visual assets owned by JustKoal (the Licensor). It does not apply to third-party material or components expressly released under other licenses. Public availability of a repository, binary or document does not grant an open-source license.
+
+2. Permission to use
+The Licensor grants you a non-exclusive, royalty-free license to download, install and run official releases of Dynamic for personal use and internal professional or organizational use, on devices you are authorized to use. You may make copies necessary for installation and backup and share links to official downloads. This license does not transfer ownership or grant access to the proprietary source code.
+
+3. Restrictions
+Except where applicable law or a separate license permits otherwise, you may not redistribute or sell the proprietary software or modified versions, sublicense it, publish its proprietary source code, remove copyright notices, or reproduce and distribute proprietary assets without prior written permission. You may not reverse engineer, decompile or disassemble the proprietary portions except to the extent permitted by mandatory law. Nothing restricts lawful backup, observation, study, testing, interoperability, or other rights that cannot be waived. No permission is granted to impersonate the project or imply endorsement; truthful references and lawful nominative use are permitted.
+
+4. Third-party components
+Open-source and other third-party components remain governed by their own licenses, including the GPL-licensed Piper/eSpeak NG components and the Dynamic TTS worker. Their licenses take precedence for those components. Microsoft runtime components included with the installer remain subject to Microsoft's terms. Nothing in this agreement restricts rights to use, modify, copy, obtain corresponding source or redistribute those components under their own terms. See THIRD_PARTY_NOTICES.md and the notices distributed with the installer and optional downloads.
+
+5. External services and future releases
+Optional integrations may require separate accounts, subscriptions or terms from third-party providers. The Licensor may change or discontinue features or offer separately licensed or paid future releases. This does not retroactively revoke the permissions granted for a lawfully obtained version under this license.
+
+6. Warranty and liability
+To the extent permitted by applicable law, the proprietary software is provided as is, without additional contractual warranties or guarantees of uninterrupted or error-free operation. Liability is limited only to the extent permitted by law. Nothing excludes liability for intent, gross negligence or any liability or consumer rights that cannot lawfully be excluded or limited. Mandatory statutory guarantees and remedies remain unaffected.
+
+7. Termination and law
+If you materially breach these terms, the Licensor may terminate the proprietary license in accordance with applicable law; you must then cease using the affected proprietary portions. Rights under separate third-party licenses remain unaffected. Italian law applies, without depriving consumers of mandatory protections under applicable law or changing mandatory jurisdiction rules. If a provision is unenforceable, the remainder applies to the extent permitted by law.
+
+8. Contact and languages
+For permissions or licensing questions, contact the project maintainer through https://github.com/JustKoal/Dynamic-releases. The English and Italian texts are intended to have the same meaning; mandatory law and applicable consumer protections prevail in case of ambiguity.
