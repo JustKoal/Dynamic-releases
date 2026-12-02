@@ -41,6 +41,15 @@ Apri il selettore delle pagine e crea una dashboard, anche da un modello Gaming,
 ## Control Deck e permessi
 Aggiungi pulsanti e cartelle al widget **Control Deck**. Sul PC scegli le azioni da concedere a ogni dispositivo. Per volume, microfono, timer e altri controlli protetti servono HTTPS e i relativi permessi. App, cartelle e siti sono disponibili solo come collegamenti approvati sul PC. Revoca l’accesso da **Impostazioni → Companion**.
 
+## Azioni personalizzate nella dashboard
+Sul PC apri **Impostazioni → Companion → Azioni personalizzate**, crea un collegamento ad app, cartelle o siti e scegli i dispositivi. Nella dashboard usa **Aggiungi → Azioni personalizzate**. Ci trovi anche i workspace e i profili audio concessi. Puoi cambiare nome, icona, colore e dimensione. Le modifiche fatte sul PC arrivano senza riassociare. Un’azione eliminata o revocata resta disattivata finché la togli.
+
+## Più accessi per lo stesso dispositivo
+Un dispositivo può avere fino a quattro accessi, per esempio il browser e l’app aggiunta alla Home. Ognuno si revoca da solo. Dal PC puoi aggiungere un accesso con QR, codice o indirizzo e unire due voci dello stesso dispositivo: restano solo i permessi comuni.
+
+## Trasferimenti
+File, testi e collegamenti si scambiano dalla guida [Produttività](../productivity/).
+
 ## StandBy
 Aprilo dalla dashboard. Scegli fino a tre widget, gli orologi e la modalità notte. Lo schermo può restare acceso nei browser compatibili, salvo limitazioni del sistema. StandBy mette in pausa gli aggiornamenti quando la pagina è nascosta.
 

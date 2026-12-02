@@ -9,7 +9,7 @@ icon: download
 
 - Windows 11 x64. Windows 10 non è stato testato.
 - Una CPU con AVX2 se vuoi il riconoscimento vocale locale.
-- Circa 431 MB per l'installer. Il modello vocale facoltativo Parakeet Ultra si scarica a parte (circa 550 MB).
+- Circa 432 MB per l'installer. Il modello vocale facoltativo Parakeet Ultra si scarica a parte (circa 550 MB).
 
 ## Installa
 

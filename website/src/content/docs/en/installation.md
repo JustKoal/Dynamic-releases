@@ -9,7 +9,7 @@ icon: download
 
 - Windows 11 x64. Windows 10 has not been tested.
 - A CPU with AVX2 if you want local speech recognition.
-- About 431 MB for the installer. The optional Parakeet Ultra speech model is a separate download of about 550 MB.
+- About 432 MB for the installer. The optional Parakeet Ultra speech model is a separate download of about 550 MB.
 
 ## Install
 

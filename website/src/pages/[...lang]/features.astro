@@ -1,4 +1,12 @@
 ---
+import shelfit from "../../assets/shots/v100-shelf-it.webp";
+import shelfen from "../../assets/shots/v100-shelf-en.webp";
+import transferit from "../../assets/shots/v100-transfer-it.webp";
+import transferen from "../../assets/shots/v100-transfer-en.webp";
+import workspacesit from "../../assets/shots/v100-workspaces-it.webp";
+import workspacesen from "../../assets/shots/v100-workspaces-en.webp";
+import paletteit from "../../assets/shots/v100-palette-it.webp";
+import paletteen from "../../assets/shots/v100-palette-en.webp";
 import stopwatchen from "../../assets/shots/v090-stopwatch-en.webp";
 import stopwatchit from "../../assets/shots/v090-stopwatch-it.webp";
 import audioen from "../../assets/shots/v090-audio-en.webp";
@@ -52,6 +60,9 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   island: [{ src: appearance, alt: it ? "Impostazioni → Aspetto: temi, forma dell'isola e personaggio" : "Settings → Appearance: themes, island shape and character" }],
   voice: [{ src: chat, alt: it ? "Chat: i comandi locali rispondono anche senza AI collegata" : "Chat: local commands answer even with no AI connected" }],
   ai: [{ src: agents, alt: it ? "Pagina Agenti con sessioni di Claude Code e Codex, una in attesa di autorizzazione" : "Agents page with Claude Code and Codex sessions, one waiting for authorisation" }],
+  workspaces: [{ src: it ? workspacesit : workspacesen, alt: it ? "Workspace dimostrativi con app, cartelle e siti" : "Sample workspaces with apps, folders and sites" }],
+  shelf: [{ src: it ? shelfit : shelfen, alt: it ? "Dynamic Shelf con file, collegamento e testo dimostrativi" : "Dynamic Shelf with a sample link, text and files" }],
+  transfer: [{ src: it ? transferit : transferen, alt: it ? "Trasferimenti con una richiesta in arrivo e un invio in corso, dati dimostrativi" : "Transfers with an incoming request and a transfer in progress, sample data" }],
   productivity: [
     { src: calendar, alt: it ? "Calendario mensile con agenda" : "Monthly calendar with agenda" },
     { src: notes, alt: it ? "Note locali con ricerca" : "Local notes with search" },
@@ -96,8 +107,9 @@ const themes = [
             {s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}
           </ul>
           {s.status && <p class="note" style="margin-top:24px"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
-          {["audio", "productivity", "automations"].includes(s.id) && <p class="small muted" style="margin-top:14px">{it ? "Schermate dimostrative" : "Demo screenshots"}</p>}
+          {["audio", "productivity", "automations", "workspaces", "shelf", "transfer", "palette"].includes(s.id) && <p class="small muted" style="margin-top:14px">{it ? "Schermate dimostrative" : "Demo screenshots"}</p>}
           {s.id === "companion" && <a class="btn btn-ghost" style="margin-top:28px" href={url(lang, "companion/")}>{d.home.companionCta}<Icon name="arrow-right" size={18} /></a>}
+          {["workspaces", "shelf", "transfer", "backup"].includes(s.id) && <a class="link" style="margin-top:24px" href={url(lang, "docs/productivity/")}>{d.common.readGuide}<Icon name="arrow-right" size={16} /></a>}
           {(s.id === "automations" || s.id === "audio" || s.id === "productivity") && <a class="link" style="margin-top:24px" href={url(lang, "docs/profiles/")}>{d.common.readGuide}<Icon name="arrow-right" size={16} /></a>}
           {s.id === "system" && <a class="link" style="margin-top:24px" href={url(lang, "performance/#gaming")}>{d.nav.performance}<Icon name="arrow-right" size={16} /></a>}
         </div>
@@ -112,13 +124,14 @@ const themes = [
               <Shot src={notice} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
             </div>
           ) : s.id === "palette" ? (
-            <div class="card keys-card">
+            <><Shot src={it ? paletteit : paletteen} alt={it ? "Command Palette con file e cartelle dimostrativi" : "Command Palette with sample files and folders"} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
+            <div class="card keys-card" style="margin-top:16px">
               <table>
                 <caption class="visually-hidden">{it ? "Scorciatoie predefinite" : "Default shortcuts"}</caption>
                 <tbody>{keys.map(([k, en, itl]) => <tr><th scope="row">{it ? itl : en}</th><td class="num"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>{k}</kbd></td></tr>)}</tbody>
               </table>
               <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only «Show / hide» is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
-            </div>
+            </div></>
           ) : (media[s.id]?.length ?? 0) > 1 ? (
             <div class="shot-grid">{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800]} class="shot framed" />)}</div>
           ) : (

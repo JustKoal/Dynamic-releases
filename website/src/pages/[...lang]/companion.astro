@@ -3,6 +3,10 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Device from "../../components/Device.astro";
 import Shot from "../../components/Shot.astro";
+import actionsit from "../../assets/shots/v100-actions-it.webp";
+import actionsen from "../../assets/shots/v100-actions-en.webp";
+import dashboardit from "../../assets/shots/v100-dashboard-it.webp";
+import dashboarden from "../../assets/shots/v100-dashboard-en.webp";
 import gamingit from "../../assets/shots/v090-gaming-it.webp";
 import gamingen from "../../assets/shots/v090-gaming-en.webp";
 import editit from "../../assets/shots/v090-edit-it.webp";
@@ -26,7 +30,7 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const c = d.companion;
 const it = lang === "it";
-const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : decken, it ? standbyit : standbyen];
+const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : decken, it ? actionsit : actionsen, it ? dashboardit : dashboarden, it ? standbyit : standbyen];
 ---
 <Base lang={lang} path="companion/" title={c.title} description={c.description}>
   <section class="page-hero">

@@ -41,6 +41,15 @@ Open the page selector and create a dashboard, starting from a Gaming, Developer
 ## Control Deck and permissions
 Add buttons and folders in the **Control Deck** widget. On the PC, choose which actions each device can run. Volume, microphone, timers and other protected controls require HTTPS and the corresponding permissions. Apps, folders and sites appear only as PC-approved shortcuts. Revoke access in **Settings → Companion**.
 
+## Custom actions on the dashboard
+On the PC, open **Settings → Companion → Custom actions**, create a shortcut to an app, folder or site and choose the devices. On the dashboard use **Add → Custom actions**. Granted workspaces and audio profiles are there too. You can change name, icon, colour and size. Changes made on the PC arrive without pairing again. A deleted or revoked action stays disabled until you remove it.
+
+## Several accesses for one device
+A device can have up to four accesses, such as the browser and the app added to the Home screen. Each one is revoked on its own. From the PC you can add an access with a QR code, code or address, and merge two entries for the same device: only the permissions they share remain.
+
+## Transfers
+See the [Productivity](../productivity/) guide to exchange files, text and links.
+
 ## StandBy
 Open it from the dashboard. Choose up to three widgets, clocks and Night mode. The screen can stay awake in supported browsers, subject to system limits. StandBy pauses updates while the page is hidden.
 

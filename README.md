@@ -34,6 +34,20 @@
 > The «Source code» archives that GitHub attaches automatically to every release contain only this README, the screenshots and the website, not the application code.
 > Dynamic is available in English and Italian, including the installer, interface, local voice commands and Companion. The installer is not Authenticode-signed, so Windows SmartScreen may warn on first run.
 
+## 0.10.0 — Productivity Update
+
+**Italiano.** Command Palette 2.0 trova file e cartelle dall’indice di Windows, workspace, note e azioni, con calcolatrice e conversioni locali. I **Workspace** aprono insieme app, cartelle e siti. La **Shelf** tiene a portata di mano file, collegamenti e testi senza copiarli né spostarli. **Transfer** scambia file e testi con i dispositivi Companion associati su HTTPS locale, con conferma a ogni arrivo. Le azioni personalizzate del PC compaiono nella dashboard dei dispositivi scelti. **Backup e ripristino** esclude credenziali e associazioni. Corretti i due trattini bianchi agli angoli della notch durante il trascinamento.
+
+**English.** Command Palette 2.0 finds files and folders from the Windows index, workspaces, notes and actions, with a local calculator and conversions. **Workspaces** open apps, folders and sites together. The **Shelf** keeps files, links and text at hand without copying or moving them. **Transfer** exchanges files and text with paired Companion devices over local HTTPS, with a confirmation for every arrival. Custom PC actions appear on the dashboard of the devices you choose. **Backup and restore** excludes credentials and pairings. The two white marks at the notch corners while dragging are gone.
+
+[Note di rilascio / Release notes](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.0) · [Guida Produttività](https://justkoal.github.io/Dynamic-releases/it/docs/productivity/) · [Productivity guide](https://justkoal.github.io/Dynamic-releases/docs/productivity/)
+
+| Command Palette | Workspaces | Shelf | Transfer |
+| --- | --- | --- | --- |
+| ![Command Palette with sample files](website/src/assets/shots/v100-palette-en.webp) | ![Sample workspaces](website/src/assets/shots/v100-workspaces-en.webp) | ![Shelf with sample items](website/src/assets/shots/v100-shelf-en.webp) | ![Transfers with sample data](website/src/assets/shots/v100-transfer-en.webp) |
+
+Schermate con dati dimostrativi / Screenshots with sample data.
+
 ## 0.9.1 — Companion Revolution
 
 **Italiano.** In **Agenti → Utilizzo**, Dynamic riconosce una status line Claude Code già collegata, mostra l’ultimo aggiornamento e mantiene le quote valide quando manca una delle due finestre. La ricezione delle quote è verificata nel terminale. Resta da verificare dopo una risposta riuscita nel pannello grafico di VS Code.
@@ -182,6 +196,11 @@ Synthetic demo data only; no account, device or hardware value from the developm
 - **Gaming resource controls** → while the existing Gaming Boost signal is active, local wake-word processing is suspended and hidden messaging WebViews are closed, then restored gradually. This reduces background processes and memory; no FPS improvement is claimed.
 - **Coding agents** → optional monitoring for concurrent Claude Code and Codex sessions through local hooks; prompt and tool contents are discarded. Companion can show state and attention requests, but approvals stay on the PC.
 - **Personalisation** → twelve themes (Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass), four compact styles, island characters, docking/floating modes, multi-monitor placement and configurable shortcuts.
+- **Command Palette 2.0** → files and folders from the Windows index, workspaces, notes, audio profiles and automations, plus a local calculator and unit conversions.
+- **Workspaces** → open apps, folders and sites together from the page, the palette, voice, Control Deck or automations.
+- **Shelf** → a temporary place for files, links and text. Files stay where they are.
+- **Transfer** → files, text and links between the PC and paired Companion devices over local HTTPS, confirmed on arrival.
+- **Backup and restore** → selective, versioned, with a safety copy. Never credentials, keys or pairings.
 - **Quick access** → Command Palette with local actions for Gaming, microphone and agents, reorderable favourites and optional shortcuts; audio centre; text-file attachments in the Chat composer.
 - **Fullscreen awareness** → can hide while a fullscreen app occupies the same monitor; no overlay injection or screen capture.
 - **Self-updating** → manual confirmation, minisign verification and preservation of the user profile.
@@ -223,7 +242,7 @@ Third-party licence notices, voice attribution and the corresponding Piper sourc
 ## Installation and updates
 
 1. Open the [latest release](https://github.com/JustKoal/Dynamic-releases/releases/latest).
-2. Download **`Dynamic_x.y.z_x64-setup.exe`** (about 411 MiB; Parakeet Ultra is a separate 550 MB download from Settings → Voice).
+2. Download **`Dynamic_x.y.z_x64-setup.exe`** (about 412 MiB; Parakeet Ultra is a separate 550 MB download from Settings → Voice).
 3. Run the installer. It installs for the current user and does not require administrator rights.
 4. Follow the guided setup, or postpone it and use local features first.
 
@@ -249,6 +268,8 @@ minisign signature against the embedded public key, performs the per-user update
 - **Codex hooks.** A real Codex CLI session verified delivery of `SessionStart`, `UserPromptSubmit` and `Stop` on Dynamic 0.8.1. **Settings → AI Agents → Check in Codex** reports detected, enabled and trusted entries separately. In `/hooks`, review definitions that changed since approval. End-to-end use in Codex Desktop and VS Code remains to be tested.
 - **Hook Codex.** Una sessione reale di Codex CLI ha verificato la ricezione di `SessionStart`, `UserPromptSubmit` e `Stop` su Dynamic 0.8.1. **Impostazioni → Agenti AI → Verifica in Codex** distingue le voci rilevate, abilitate e autorizzate. Rivedi in `/hooks` le definizioni cambiate dopo l’approvazione. Restano da verificare Codex Desktop e VS Code.
 - **PawnIO (experimental, optional, off by default) is not yet validated on real hardware.** If you don't use MSI Afterburner or HWiNFO, Dynamic 0.6.3 can read the CPU die temperature through [PawnIO](https://pawnio.eu/), if you installed it yourself: AMD Ryzen Zen–Zen 5 (Tctl/Tdie) and Intel (CPU Package). Dynamic never installs PawnIO and ships none of its modules: only when you press «Predisponi» does it download the pinned official namazso/PawnIO.Modules release from GitHub, used only if the SHA-256 hashes match. Windows asks once to set up a small read-only helper in Program Files and again at each authorization (shown as an unknown publisher: no Authenticode signature). Dynamic itself never runs as administrator. Some anti-cheat software may flag kernel drivers of this kind. MSI Afterburner was verified with live shared-memory data; HWiNFO parsing was verified without completing a live HWiNFO session.
+- **0.10.0 manual checks still pending:** opening a site from a workspace in the default browser, dragging files out of the Shelf, and transfers with physical phones and tablets.
+- **0.10.0, Transfers:** a request with several files can overlap nearby rows when the list is long. Accepting it works.
 - WhatsApp group and sender details depend on what WhatsApp Web puts in its notifications.
 - Human-voice accuracy, wake-word false positives, suspend/hibernate, screen readers, real-game FPS/frametime, GPU usage and a clean second PC remain unverified.
 - Apple Music was not exercised for real; TIDAL releases its audio output after a few minutes of pause.
