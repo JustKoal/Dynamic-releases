@@ -8,6 +8,8 @@ export const REPO = "JustKoal/Dynamic-releases";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_URL = `${REPO_URL}/releases/latest`;
+/** Corresponding source of the GPL voice components: a pre-release that is never "latest" and that `normalize` skips. Do not delete it. */
+export const GPL_SOURCES_URL = `${RELEASES_URL}/tag/gpl-sources-tts-m2`;
 /** Voluntary support page: a plain link, no Buy Me a Coffee script, widget or tracking on this site. */
 export const SUPPORT_URL = "https://www.buymeacoffee.com/justkoal";
 

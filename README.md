@@ -279,4 +279,4 @@ Dynamic is completely free and will stay that way. If you find it useful, you ca
 
 ## License / Licenza
 
-Dynamic's original proprietary portions are licensed under the [Dynamic Proprietary Software License](LICENSE) ([Italiano](LICENSE.it.md)). Personal and internal professional use is free. Third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). The GPL-licensed voice components and worker are not subject to the proprietary restrictions.
+Dynamic's original proprietary portions are licensed under the [Dynamic Proprietary Software License](LICENSE) ([Italiano](LICENSE.it.md)). Personal and internal professional use is free. Third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). The GPL-licensed voice components and worker are not subject to the proprietary restrictions; their [corresponding source](https://github.com/JustKoal/Dynamic-releases/releases/tag/gpl-sources-tts-m2) is free to download.

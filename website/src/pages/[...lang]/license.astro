@@ -1,34 +1,60 @@
 ---
+// Full license text, read at build time from the repository root: the same LICENSE / LICENSE.it.md shipped with the installer, no copies.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { marked } from "marked";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
-import { langPaths, type Lang } from "../../i18n";
-import { REPO_URL } from "../../lib/releases";
+import { t, langPaths, type Lang } from "../../i18n";
+import { GPL_SOURCES_URL, REPO_URL } from "../../lib/releases";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const it = lang === "it";
-const title = it ? "Licenza software" : "Software license";
-const description = it ? "Condizioni di utilizzo di Dynamic e licenze di terze parti." : "Dynamic terms of use and third-party licenses.";
-const license = `${REPO_URL}/blob/main/${it ? "LICENSE.it.md" : "LICENSE"}`;
+const d = t(lang);
+const l = d.license;
+const file = lang === "it" ? "LICENSE.it.md" : "LICENSE";
+const source = readFileSync(join(process.cwd(), "..", file), "utf8").replace(/\r\n/g, "\n").trim().split("\n");
+// First three lines: title, version, copyright. Sections are "1. Scope" in both files ("## 1. Ambito" in Italian).
+const [title, version, copyright] = source.slice(0, 3).map((x) => x.replace(/^#+ /, ""));
+const body = source.slice(3).map((x) => (/^\d+\. [^.]+$/.test(x) ? `### ${x}` : x)).join("\n").replace(/^#{2,3} (.+)$/gm, "\n### $1\n");
+const html = marked.parse(body, { async: false }) as string;
+const links = [
+  { href: `${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`, icon: "file-text", text: l.notices },
+  { href: `${REPO_URL}/blob/main/THIRD_PARTY_LICENSES.txt`, icon: "file-text", text: l.texts },
+  { href: GPL_SOURCES_URL, icon: "package", text: l.gpl },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/third-party-licenses.txt`, icon: "globe", text: l.site },
+];
 ---
-<Base lang={lang} path="license/" title={title} description={description}>
+<Base lang={lang} path="license/" title={l.title} description={l.description}>
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow"><Icon name="shield-check" size={16} />{title}</p>
-      <h1 class="h1">Dynamic Proprietary Software License</h1>
-      <p class="lead">{description}</p>
+      <p class="eyebrow"><Icon name="shield-check" size={16} />{l.title}</p>
+      <h1 class="h1" style="max-width:22ch">{title}</h1>
+      <p class="lead">{l.sub}</p>
     </div>
   </section>
-  <section class="section-tight divider" style="padding-bottom:var(--section)">
+  <section class="section-tight divider" aria-labelledby="license-text">
     <div class="container">
-      <div class="card">
-        <h2 class="h2">{it ? "Versione 1.0 — dicembre 2026" : "Version 1.0 — December 2026"}</h2>
-        <p>Copyright © 2026 JustKoal.</p>
-        <p>{it ? "Dynamic è gratuito per uso personale e professionale interno. Il codice proprietario resta riservato; la redistribuzione delle parti proprietarie richiede autorizzazione, salvo i diritti previsti dalla legge. Le licenze dei componenti open source restano separate e prevalgono per tali componenti." : "Dynamic is free for personal and internal professional use. Proprietary source remains private; redistribution of proprietary portions requires permission, subject to statutory rights. Open-source component licenses remain separate and take precedence for those components."}</p>
-        <p>{it ? "Questa è una sintesi informativa: consulta il testo integrale della licenza." : "This is an informational summary; consult the full license text."}</p>
-        <p><a class="btn btn-primary" href={license}>{it ? "Testo integrale della licenza" : "Full license text"}</a></p>
-        <p><a href={`${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`}>{it ? "Licenze e attribuzioni di terze parti" : "Third-party notices and attribution"}</a></p>
+      <div class="section-head">
+        <h2 id="license-text" class="h2">{l.full}</h2>
+        <p class="lead">{version} · {copyright}</p>
       </div>
+      <div class="prose" set:html={html} />
+    </div>
+  </section>
+  <section class="section-tight divider" style="padding-bottom:var(--section)" aria-labelledby="third-party">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="third-party" class="h2">{l.thirdTitle}</h2>
+        <p class="lead">{l.thirdSub}</p>
+      </div>
+      <ul class="legal-links">
+        {links.map((x) => <li><a href={x.href}><Icon name={x.icon} size={18} /><span>{x.text}</span></a></li>)}
+      </ul>
     </div>
   </section>
 </Base>
+<style>
+  .legal-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-width: 72ch; }
+  .legal-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+</style>
