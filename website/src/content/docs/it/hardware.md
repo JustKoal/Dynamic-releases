@@ -27,7 +27,7 @@ Scegli la sorgente in **Impostazioni → Sistema e monitoraggio**. Dynamic non i
 
 ### PawnIO (sperimentale)
 
-Non usi quegli strumenti? Dalla 0.6.3 puoi attivare **PawnIO**, un driver firmato che installi tu da [pawnio.eu](https://pawnio.eu/). Copre AMD Ryzen da Zen a Zen 5 (Tctl/Tdie) e Intel (CPU Package). È facoltativo e spento di default; finché è spento, Dynamic non apre il driver e non scarica nulla.
+Non usi quegli strumenti? Puoi attivare **PawnIO**, un driver firmato che installi tu da [pawnio.eu](https://pawnio.eu/). Copre AMD Ryzen da Zen a Zen 5 (Tctl/Tdie) e Intel (CPU Package). È facoltativo e spento di default; finché è spento, Dynamic non apre il driver e non scarica nulla.
 
 1. Attiva **Usa PawnIO (facoltativo)**.
 2. Premi **Predisponi**: Dynamic scarica i moduli ufficiali fissati dalla release di namazso/PawnIO.Modules su GitHub, ne verifica gli SHA-256 e Windows chiede una volta di copiare un piccolo helper di sola lettura in Programmi.

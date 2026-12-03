@@ -7,7 +7,7 @@ icon: gauge
 
 ## The System page
 
-Open **Sistema** from the icon bar or from **Altro** (More), or search for it in the Command Palette. It shows:
+Open **System** from the icon bar or from **More**, or search for it in the Command Palette. It shows:
 
 - CPU usage and frequency; GPU usage, VRAM, power and clock.
 - RAM in use.
@@ -23,18 +23,18 @@ Windows does not expose a reliable CPU temperature to apps. Dynamic can read it 
 - **MSI Afterburner**, with its shared memory available.
 - **HWiNFO**, with shared memory support enabled.
 
-Choose the source in **Settings → Sistema e monitoraggio**. Dynamic installs no driver; if neither tool is running, the temperature is simply not shown.
+Choose the source in **Settings → System and monitoring**. Dynamic installs no driver; if neither tool is running, the temperature is simply not shown.
 
 ### PawnIO (experimental)
 
-Don't use those tools? Since 0.6.3 you can turn on **PawnIO**, a signed driver you install yourself from [pawnio.eu](https://pawnio.eu/). It covers AMD Ryzen Zen–Zen 5 (Tctl/Tdie) and Intel (CPU Package). It is optional and off by default; while it is off, Dynamic never opens the driver or downloads anything.
+Don't use those tools? You can turn on **PawnIO**, a signed driver you install yourself from [pawnio.eu](https://pawnio.eu/). It covers AMD Ryzen Zen–Zen 5 (Tctl/Tdie) and Intel (CPU Package). It is optional and off by default; while it is off, Dynamic never opens the driver or downloads anything.
 
-1. Turn on **Usa PawnIO (facoltativo)**.
-2. Press **Predisponi**: Dynamic downloads the pinned official modules from the namazso/PawnIO.Modules release on GitHub, checks their SHA-256 hashes, and Windows asks once to copy a small read-only helper into Program Files.
-3. Press **Autorizza**: Windows asks again (unknown publisher, because the helper has no Authenticode signature). The helper closes when you quit Dynamic or turn PawnIO off.
+1. Turn on **Use PawnIO (optional)**.
+2. Press **Prepare**: Dynamic downloads the pinned official modules from the namazso/PawnIO.Modules release on GitHub, checks their SHA-256 hashes, and Windows asks once to copy a small read-only helper into Program Files.
+3. Press **Authorize**: Windows asks again (unknown publisher, because the helper has no Authenticode signature). The helper closes when you quit Dynamic or turn PawnIO off.
 
-PawnIO reading is not yet validated on real hardware. **Diagnostica** copies a report without personal data. Some anti-cheat software may flag kernel drivers of this kind.
+PawnIO reading is not yet validated on real hardware. **Diagnostics** copies a report without personal data. Some anti-cheat software may flag kernel drivers of this kind.
 
 ## Devices and batteries
 
-Connected Bluetooth devices and USB-receiver devices appear in the Home status chips and in Companion, with their battery level when Windows exposes it. Settings are in **Settings → Dispositivi**.
+Connected Bluetooth devices and USB-receiver devices appear in the Home status chips and in Companion, with their battery level when Windows exposes it. Settings are in **Settings → Devices**.

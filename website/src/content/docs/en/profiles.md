@@ -6,7 +6,7 @@ icon: sliders-horizontal
 ---
 
 ## Audio Profiles
-Open **Audio centre → Audio Profiles** and save your current levels or start from a template. Include master volume, microphone and per-app levels. If an app has no active audio session, its level can be applied when the session appears. Restoring respects manual changes.
+Open **Audio center → Audio profiles** and save your current levels or start from a template. Include master volume, microphone and per-app levels. If an app has no active audio session, its level can be applied when the session appears. Restoring respects manual changes.
 
 ## Smart Profiles
 In **Settings → Automations**, create a rule with a condition and actions. For example, use Focus to turn on Do Not Disturb and switch Companion to the Productivity page. The order of rules determines priority. You can pause them at any time.

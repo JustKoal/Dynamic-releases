@@ -1,0 +1,136 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Device from "../../components/Device.astro";
+import Shot from "../../components/Shot.astro";
+import DownloadButtons from "../../components/DownloadButtons.astro";
+import { t, url, langPaths, type Lang } from "../../i18n";
+import { getDownloads, formatSize } from "../../lib/releases";
+import setupIt from "../../assets/shots/v101-android-setup-it.webp";
+import setupEn from "../../assets/shots/v101-android-setup-en.webp";
+import dashboardIt from "../../assets/shots/v090-productivity-it.webp";
+import dashboardEn from "../../assets/shots/v090-productivity-en.webp";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const a = d.android;
+const { android } = await getDownloads();
+const it = lang === "it";
+const jsonLd = android && {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: a.title,
+  description: a.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Android 10",
+  softwareVersion: android.version,
+  datePublished: android.date,
+  downloadUrl: android.apk.url,
+  fileSize: `${(android.apk.size / 1e6).toFixed(1)} MB`,
+  softwareRequirements: "Dynamic for Windows 0.10.1 or later on the same local network",
+  url: new URL(url(lang, "android/"), Astro.site).href,
+  inLanguage: ["en", "it"],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  author: { "@type": "Person", name: "JustKoal", url: "https://github.com/JustKoal" },
+};
+---
+<Base lang={lang} path="android/" title={a.title} description={a.description} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><Icon name="android" size={18} />{a.eyebrow}</p>
+        <h1 class="h1" style="max-width:14ch">{a.heading}</h1>
+        <p class="lead">{a.sub.replace("{size}", android ? formatSize(android.apk.size, lang) : "APK")}</p>
+        <DownloadButtons lang={lang} only="android" class="start" />
+        <p class="links">
+          <a class="link" href={url(lang, "download/#android")}><Icon name="shield-check" size={16} />SHA-256</a>
+          <a class="link" href={url(lang, `docs/companion/#${it ? "app-per-android" : "android-app"}`)}><Icon name="book-open" size={16} />{a.guide}</a>
+        </p>
+        <p class="note info"><Icon name="monitor" size={18} /><span>{a.requires} <a class="inline" href={url(lang, "download/#windows")}>{d.download.windows.title}</a></span></p>
+      </div>
+      <div class="shots">
+        <figure><Shot src={it ? setupIt : setupEn} alt={d.companion.android.alt} sizes="(max-width: 600px) 46vw, 300px" widths={[320, 480, 720]} eager class="app" /><figcaption>{a.shotSetup}</figcaption></figure>
+        <figure><Device kind="phone" src={it ? dashboardIt : dashboardEn} alt={d.companion.shotsAlt.iphone} sizes="(max-width: 600px) 40vw, 250px" /><figcaption>{a.shotDashboard}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" aria-labelledby="what-t">
+    <div class="container">
+      <h2 id="what-t" class="h2 head">{a.featuresTitle}</h2>
+      <div class="grid-3">
+        {a.features.map((f) => (
+          <div class="card reveal"><span class="icon-chip"><Icon name={f.icon} size={22} /></span><h3 class="h3">{f.title}</h3><p>{f.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" aria-labelledby="steps-t">
+    <div class="container">
+      <h2 id="steps-t" class="h2 head">{a.stepsTitle}</h2>
+      <ol class="grid-4 step-cards">
+        {a.steps.map((s, i) => <li class="card reveal"><span class="step-n" aria-hidden="true">{i + 1}</span><h3 class="h3">{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight divider" id="compare" aria-labelledby="cmp-t">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="cmp-t" class="h2">{a.compareTitle}</h2>
+        <p class="lead">{a.compareSub}</p>
+      </div>
+      <div class="table-wrap compare">
+        <table>
+          <caption class="visually-hidden">{a.compareTitle}</caption>
+          <thead><tr>{a.compareCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{a.compareRows.map(([k, ...v]) => <tr><th scope="row">{k}</th>{v.map((x, i) => <td data-col={a.compareCols[i + 1]}>{x}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <a class="link" style="margin-top:24px" href={url(lang, "companion/")}>{d.home.companionCta}<Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="section-tight divider">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 class="h3" style="margin-bottom:16px">{a.privacyTitle}</h2>
+        <ul class="checks">{a.privacy.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
+      </div>
+      <div class="card">
+        <h2 class="h3" style="margin-bottom:16px">{a.limitsTitle}</h2>
+        <ul class="checks warn">{a.limits.map((x) => <li><Icon name="circle-alert" size={18} /><span>{x}</span></li>)}</ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:clamp(36px, 5vw, 56px)"><DownloadButtons lang={lang} /></div>
+  </section>
+</Base>
+
+<style>
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-grid :global(.start) { justify-content: flex-start; margin-top: 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 24px; }
+  .note { margin: 0; }
+  .inline { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .shots { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(14px, 2vw, 24px); align-items: start; }
+  .shots figure { margin: 0; }
+  .shots :global(.app) { width: 100%; border-radius: 24px; border: 1px solid var(--border-strong); box-shadow: 0 30px 70px rgb(0 0 0 / 0.65); }
+  .shots > figure:nth-child(2) { margin-top: 12%; }
+  .shots figcaption { margin-top: 12px; color: var(--text-3); font-size: 0.8125rem; line-height: 1.45; }
+  .head { margin-bottom: clamp(24px, 3vw, 40px); }
+  .step-cards { list-style: none; padding: 0; margin: 0; }
+  .step-n { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 18px; }
+  .warn li :global(.icon) { color: var(--warn); }
+  .compare tbody th { width: 28%; font-size: 0.9375rem; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .shots { max-width: 560px; } }
+  @media (max-width: 640px) {
+    /* each row becomes a small block: the column name comes from data-col */
+    .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .compare tr { display: grid; gap: 8px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .compare tr:last-child { border-bottom: 0; }
+    .compare tbody th, .compare td { width: auto; padding: 0; border: 0; }
+    .compare td::before { content: attr(data-col) ": "; color: var(--text-3); font-weight: 600; }
+  }
+</style>

@@ -1,17 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import DownloadButtons from "../../components/DownloadButtons.astro";
 import { t, url, langPaths, type Lang } from "../../i18n";
-import { getLatest, formatDate, formatSize, RELEASES_URL } from "../../lib/releases";
+import { getDownloads, formatBytes, formatDate, formatSize, RELEASES_URL } from "../../lib/releases";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const dl = d.download;
-const r = await getLatest();
-const exe = r.installer!;
-const apk = r.apk;
-const verify = `Get-FileHash .\\${exe.name} -Algorithm SHA256`;
+const { windows, exe, android } = await getDownloads();
+const platforms = [
+  { id: "windows" as const, ...dl.windows, version: windows.version, date: windows.date, file: exe, notes: windows.url, more: { href: url(lang, "features/"), label: d.common.explore }, install: dl.install },
+  ...(android ? [{ id: "android" as const, ...dl.android, version: android.version, date: android.date, file: android.apk, notes: android.url, more: { href: url(lang, "android/"), label: dl.android.more } }] : []),
+];
 ---
 <Base lang={lang} path="download/" title={dl.title} description={dl.description}>
   <section class="page-hero">
@@ -19,140 +21,127 @@ const verify = `Get-FileHash .\\${exe.name} -Algorithm SHA256`;
       <p class="eyebrow">{dl.eyebrow}</p>
       <h1 class="h1">{dl.heading}</h1>
       <p class="lead">{dl.sub}</p>
-    </div>
-  </section>
-
-  <section class="divider section-tight">
-    <div class="container dl-grid">
-      <div class="card release">
-        <div class="release-head">
-          <div>
-            <p class="muted small" style="margin:0">{d.common.version}</p>
-            <p class="ver">Dynamic {r.version}</p>
-          </div>
-          <span class="badge ok">{d.common.free}</span>
-        </div>
-        <a class="btn btn-primary btn-block" href={exe.url}><Icon name="download" size={20} />{d.common.download}</a>
-        <dl class="facts">
-          <div><dt>{dl.file}</dt><dd><code>{exe.name}</code></dd></div>
-          <div><dt>{dl.size}</dt><dd class="num">{formatSize(exe.size, lang)} <span class="muted">({exe.size.toLocaleString(lang === "it" ? "it-IT" : "en-US")} {dl.bytes})</span></dd></div>
-          <div><dt>{dl.released}</dt><dd><time datetime={r.date}>{formatDate(r.date, lang)}</time></dd></div>
-          <div><dt>{lang === "it" ? "Sistema" : "System"}</dt><dd>{d.common.platform}</dd></div>
-        </dl>
-        {exe.sha256 && (
-          <div class="sha">
-            <p class="muted small" style="margin:0 0 8px">{dl.sha}</p>
-            <div class="code-line">
-              <code>{exe.sha256}</code>
-              <button class="copy-btn" type="button" data-copy={exe.sha256} data-copied={d.common.copied}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
-            </div>
-          </div>
-        )}
-        <p class="links">
-          <a class="link" href={r.url}><Icon name="file-text" size={16} />{d.common.releaseNotes}</a>
-          <a class="link" href={url(lang, "changelog/")}><Icon name="history" size={16} />{d.nav.changelog}</a>
-        </p>
-      </div>
-
-      <div class="side">
-        <div class="card">
-          <h2 class="h3" style="margin-bottom:16px">{dl.installTitle}</h2>
-          <ol class="steps">{dl.install.map((s) => <li><span>{s}</span></li>)}</ol>
-        </div>
-        <div class="card">
-          <h2 class="h3" style="margin-bottom:10px">{dl.verifyTitle}</h2>
-          <p class="small" style="margin-bottom:12px">{dl.verifyText}</p>
-          <div class="code-line">
-            <code>{verify}</code>
-            <button class="copy-btn" type="button" data-copy={verify} data-copied={d.common.copied}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {apk && (
-    <section class="section divider" id="android" aria-labelledby="android-t">
-      <div class="container dl-grid">
-        <div class="card release">
-          <div class="release-head">
-            <div>
-              <p class="muted small" style="margin:0">{dl.android.system}</p>
-              <h2 id="android-t" class="ver">{dl.android.title}</h2>
-            </div>
-            <span class="badge ok">{d.common.free}</span>
-          </div>
-          <a class="btn btn-primary btn-block" href={apk.url}><Icon name="smartphone" size={20} />{dl.android.cta}</a>
-          <dl class="facts">
-            <div><dt>{dl.file}</dt><dd><code>{apk.name}</code></dd></div>
-            <div><dt>{dl.size}</dt><dd class="num">{formatSize(apk.size, lang)} <span class="muted">({apk.size.toLocaleString(lang === "it" ? "it-IT" : "en-US")} {dl.bytes})</span></dd></div>
-          </dl>
-          {apk.sha256 && (
-            <div class="sha">
-              <p class="muted small" style="margin:0 0 8px">{dl.sha}</p>
-              <div class="code-line">
-                <code>{apk.sha256}</code>
-                <button class="copy-btn" type="button" data-copy={apk.sha256} data-copied={d.common.copied}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+      <div class="platforms">
+        {platforms.map((p) => (
+          <article class="card release" id={p.id} aria-labelledby={`${p.id}-t`}>
+            <div class="release-head">
+              <span class="os"><Icon name={p.id} size={26} /></span>
+              <div>
+                <h2 id={`${p.id}-t`} class="h3">{p.title}</h2>
+                <p class="small muted">{d.common.version} {p.version} · <time datetime={p.date}>{formatDate(p.date, lang)}</time></p>
               </div>
+              <span class="badge ok">{d.common.free}</span>
             </div>
-          )}
-          <p class="links"><a class="link" href={url(lang, "companion/#android")}><Icon name="smartphone" size={16} />{d.home.companionCta}</a></p>
+            <p class="about">{p.text}</p>
+            <DownloadButtons lang={lang} only={p.id} class="full" />
+            <dl class="facts">
+              <div><dt>{dl.file}</dt><dd><code>{p.file.name}</code></dd></div>
+              <div><dt>{dl.size}</dt><dd>{formatSize(p.file.size, lang)} <span class="muted">({formatBytes(p.file.size, lang)} {dl.bytes})</span></dd></div>
+              <div><dt>{dl.systemLabel}</dt><dd>{p.system}</dd></div>
+            </dl>
+            {p.file.sha256 && (
+              <div class="sha">
+                <p class="muted small">{dl.sha}</p>
+                <div class="code-line">
+                  <code>{p.file.sha256}</code>
+                  <button class="copy-btn" type="button" data-copy={p.file.sha256} data-copied={d.common.copied} aria-label={`${d.common.copy} SHA-256 · ${p.title}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+                </div>
+              </div>
+            )}
+            <p class="links">
+              <a class="link" href={p.notes}><Icon name="file-text" size={16} />{d.common.releaseNotes}</a>
+              <a class="link" href={p.more.href}>{p.more.label}<Icon name="arrow-right" size={16} /></a>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" aria-labelledby="install-t">
+    <div class="container">
+      <h2 id="install-t" class="h2 head">{dl.installTitle}</h2>
+      <div class="grid-2" style="align-items:start">
+        {platforms.map((p) => (
+          <div class="card">
+            <h3 class="h3 os-title"><Icon name={p.id} size={20} />{dl.installFor} {p.id === "windows" ? "Windows" : "Android"}</h3>
+            <ol class="steps">{p.install.map((s) => <li><span>{s}</span></li>)}</ol>
+          </div>
+        ))}
+      </div>
+      <div class="card verify">
+        <div>
+          <h3 class="h3">{dl.verifyTitle}</h3>
+          <p>{dl.verifyText}</p>
         </div>
-        <div class="side">
-          <div class="card">
-            <h3 class="h3" style="margin-bottom:16px">{dl.installTitle}</h3>
-            <ol class="steps">{dl.android.install.map((s) => <li><span>{s}</span></li>)}</ol>
-          </div>
-          <div class="card">
-            <h3 class="h3">{dl.android.updatesTitle}</h3>
-            <p style="margin-top:10px">{dl.android.updates}</p>
-          </div>
+        <div class="cmds">
+          {platforms.map((p) => {
+            const cmd = `Get-FileHash .\\${p.file.name} -Algorithm SHA256`;
+            return (
+              <div class="code-line">
+                <code>{cmd}</code>
+                <button class="copy-btn" type="button" data-copy={cmd} data-copied={d.common.copied} aria-label={`${d.common.copy}: ${p.file.name}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+              </div>
+            );
+          })}
         </div>
       </div>
-    </section>
-  )}
+    </div>
+  </section>
 
-  <section class="section divider">
+  <section class="section-tight divider">
     <div class="container grid-2" style="align-items:start">
       <div>
         <h2 class="h2">{dl.reqTitle}</h2>
         <ul class="checks" style="margin-top:24px">{dl.req.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
       </div>
-      <div class="stack">
-        <div class="card">
-          <span class="icon-chip"><Icon name="refresh-cw" size={22} /></span>
-          <h2 class="h3">{dl.updatesTitle}</h2>
-          <p style="margin-top:10px">{dl.updates}</p>
-        </div>
-        <div class="card">
-          <h2 class="h3">{dl.limitsTitle}</h2>
-          <ul class="checks" style="margin-top:16px">{dl.limits.map((x) => <li><Icon name="circle-alert" size={18} /><span>{x}</span></li>)}</ul>
-        </div>
-        <div class="card">
-          <h2 class="h3">{dl.previous}</h2>
-          <p style="margin-top:10px">{dl.previousText}</p>
-          <a class="link" style="margin-top:14px" href={RELEASES_URL}><Icon name="github" size={16} />{d.common.allReleases}</a>
-        </div>
+      <div class="card limits">
+        <h2 class="h3">{dl.limitsTitle}</h2>
+        <ul class="checks" style="margin-top:16px">{dl.limits.map((x) => <li><Icon name="circle-alert" size={18} /><span>{x}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" style="padding-bottom:var(--section)">
+    <div class="container grid-3">
+      <div class="card"><h2 class="h3">{dl.updatesTitle}</h2><p style="margin-top:10px">{dl.updates}</p></div>
+      <div class="card"><h2 class="h3">{dl.android.updatesTitle}</h2><p style="margin-top:10px">{dl.android.updates}</p></div>
+      <div class="card">
+        <h2 class="h3">{dl.previous}</h2>
+        <p style="margin-top:10px">{dl.previousText}</p>
+        <p class="links">
+          <a class="link" href={url(lang, "changelog/")}><Icon name="history" size={16} />{d.nav.changelog}</a>
+          <a class="link" href={RELEASES_URL}><Icon name="github" size={16} />{d.common.allReleases}</a>
+        </p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .dl-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--card-gap); align-items: start; }
-  .side, .stack { display: grid; gap: var(--card-gap); }
-  .release { padding: clamp(24px, 3vw, 40px); }
-  .release-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
-  .ver { font-size: 2rem; font-weight: 700; letter-spacing: -0.035em; margin: 2px 0 0; color: var(--text); }
-  .btn-block { width: 100%; }
-  .facts { display: grid; gap: 0; margin: 24px 0; }
-  .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: clamp(32px, 4vw, 48px); }
+  .release { display: flex; flex-direction: column; padding: clamp(20px, 2.6vw, 36px); scroll-margin-top: 12px; }
+  .release:target { border-color: rgb(108 196 255 / 0.5); }
+  .release-head { display: flex; align-items: center; gap: 14px; }
+  .release-head h2, .release-head p { margin: 0; }
+  .release-head .badge { margin-left: auto; align-self: flex-start; }
+  .os { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 52px; height: 52px; border-radius: 15px; background: var(--accent-soft); color: var(--accent); }
+  #android .os { background: rgb(238 243 253 / 0.1); color: var(--eye); }
+  .about { margin: 20px 0 !important; }
+  .release :global(.dl-btn) { flex: 1 1 100%; max-width: none; justify-content: center; }
+  .facts { margin: 20px 0; }
+  .facts div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
   .facts dt { color: var(--text-3); font-size: 0.875rem; font-weight: 600; }
-  .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
-  .links { display: flex; flex-wrap: wrap; gap: 20px; margin: 24px 0 0; }
-  .card .icon-chip { margin-bottom: 16px; }
-  .checks .icon { flex: none; }
-  .stack .checks li .icon { color: var(--warn); }
-  @media (max-width: 900px) { .dl-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 480px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
+  .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .sha { margin-top: auto; }
+  .sha p { margin: 0 0 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 22px 0 0 !important; }
+  .head { margin-bottom: clamp(24px, 3vw, 36px); }
+  .os-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px !important; }
+  .os-title :global(.icon) { color: var(--accent); }
+  .verify { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px 40px; align-items: center; margin-top: var(--card-gap); }
+  .cmds { display: grid; gap: 10px; min-width: 0; }
+  .limits li :global(.icon) { color: var(--warn); }
+  @media (max-width: 900px) { .platforms, .verify { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .facts div { grid-template-columns: 1fr; gap: 2px; } .release-head .badge { display: none; } }
 </style>

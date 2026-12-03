@@ -5,7 +5,7 @@ order: 4
 icon: mic
 ---
 
-Riconoscimento e sintesi vocale funzionano in locale sulla CPU. L'audio del microfono non viene mai salvato su disco. I comandi vocali M9 sono disponibili in italiano e inglese. Un unico modello Parakeet riconosce automaticamente la lingua parlata.
+Riconoscimento e sintesi vocale funzionano in locale sulla CPU. L'audio del microfono non viene mai salvato su disco. I comandi vocali sono disponibili in italiano e inglese. Un unico modello Parakeet riconosce automaticamente la lingua parlata.
 
 ## Configurazione
 

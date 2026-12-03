@@ -5,7 +5,7 @@ order: 4
 icon: mic
 ---
 
-Speech recognition and speech synthesis run locally on your CPU. Microphone audio is never written to disk. M9 voice commands support English and Italian. One Parakeet model detects the language automatically.
+Speech recognition and speech synthesis run locally on your CPU. Microphone audio is never written to disk. Voice commands support English and Italian. One Parakeet model detects the language automatically.
 
 ## Set up
 

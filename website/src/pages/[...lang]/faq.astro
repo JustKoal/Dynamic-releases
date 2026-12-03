@@ -11,7 +11,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   inLanguage: lang,
-  mainEntity: f.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  mainEntity: f.groups.flatMap((g) => g.items).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
 };
 ---
 <Base lang={lang} path="faq/" title={f.title} description={f.description} jsonLd={jsonLd}>
@@ -23,18 +23,23 @@ const jsonLd = {
   </section>
   <section class="divider section-tight" style="padding-bottom:var(--section)">
     <div class="container narrow">
-      <div class="faq">
-        {f.items.map((i) => (
-          <details>
-            <summary>{i.q}<Icon name="chevron-down" size={20} /></summary>
-            <p>{i.a}</p>
-          </details>
-        ))}
-      </div>
+      {f.groups.map((g) => (
+        <section class="faq-group">
+          <h2 class="h3">{g.title}</h2>
+          <div class="faq">
+            {g.items.map((i) => (
+              <details>
+                <summary>{i.q}<Icon name="chevron-down" size={20} /></summary>
+                <p>{i.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
       <p class="muted" style="margin-top:32px">
         <a class="link" href={url(lang, "docs/troubleshooting/")}>{d.common.readGuide}<Icon name="arrow-right" size={16} /></a>
       </p>
     </div>
   </section>
 </Base>
-<style>.narrow { max-width: calc(860px + 2 * var(--gutter)); }</style>
+<style>.faq-group + .faq-group { margin-top: 40px; } .faq-group h2 { margin-bottom: 16px; } .narrow { max-width: calc(860px + 2 * var(--gutter)); }</style>

@@ -9,7 +9,7 @@ icon: download
 
 - Windows 11 x64. Windows 10 non è stato testato.
 - Una CPU con AVX2 se vuoi il riconoscimento vocale locale.
-- Circa 432 MB per l'installer. Il modello vocale facoltativo Parakeet Ultra si scarica a parte (circa 550 MB).
+- La dimensione dell'installer è nella [pagina Download](../../download/). Il modello vocale facoltativo Parakeet Ultra si scarica a parte (circa 550 MB).
 
 ## Installa
 
@@ -26,7 +26,7 @@ Dynamic controlla il feed firmato degli aggiornamenti poco dopo l'avvio e poi pe
 
 ## App per Android
 
-Scarica l’APK dalla [pagina Download](../../download/#android). Configurazione e aggiornamenti sono nella guida a [Companion](../companion/#app-per-android).
+Scarica l’APK dalla [pagina Download](../../download/#android). Cosa offre l’app è nella [pagina Android](../../android/). Configurazione e aggiornamenti sono nella guida a [Companion](../companion/#app-per-android).
 
 ## Disinstalla
 

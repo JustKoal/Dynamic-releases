@@ -2,13 +2,15 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { t, langPaths, type Lang } from "../../i18n";
-import { getReleases, notesHtml, formatDate, formatSize, RELEASES_URL } from "../../lib/releases";
+import { getReleases, getDownloads, notesHtml, formatDate, formatSize, RELEASES_URL } from "../../lib/releases";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const c = d.changelog;
-const { releases, live } = await getReleases();
+const { releases, android, live } = await getReleases();
+const { windows } = await getDownloads();
+const apkOf = (version: string) => android.find((a) => a.version === version)?.apk;
 ---
 <Base lang={lang} path="changelog/" title={c.title} description={c.description}>
   <section class="page-hero">
@@ -16,6 +18,10 @@ const { releases, live } = await getReleases();
       <p class="eyebrow">{c.eyebrow}</p>
       <h1 class="h1">{c.heading}</h1>
       <p class="lead">{c.sub} {d.common.notesLang}</p>
+      <ul class="pills current" aria-label={c.current}>
+        <li><a href={windows.url}><Icon name="windows" size={16} />Windows {windows.version} · {formatDate(windows.date, lang)}</a></li>
+        {android[0] && <li><a href={android[0].url}><Icon name="android" size={16} />Android {android[0].version} · {formatDate(android[0].date, lang)}</a></li>}
+      </ul>
       {!live && <p class="note" style="margin-top:20px"><Icon name="circle-alert" size={18} /><span>{c.snapshotNote}</span></p>}
     </div>
   </section>
@@ -26,13 +32,15 @@ const { releases, live } = await getReleases();
           <li id={r.tag}>
             <div class="when">
               <h2 class="h3"><a href={`#${r.tag}`}>Dynamic {r.version}</a></h2>
+              {r.title && <p class="name">{r.title}</p>}
               <p class="muted small"><time datetime={r.date}>{formatDate(r.date, lang)}</time></p>
               {i === 0 && <span class="badge accent">{c.latest}</span>}
             </div>
             <div class="what">
-              <div class="prose notes" set:html={notesHtml(r.notes)} />
+              <div class="prose notes" set:html={notesHtml(r.notes, lang)} />
               <p class="links">
-                {r.installer && <a class="link" href={r.installer.url}><Icon name="download" size={16} />{c.installer} · {formatSize(r.installer.size, lang)}</a>}
+                {r.installer && <a class="link" href={r.installer.url}><Icon name="windows" size={16} />{c.installer} · {formatSize(r.installer.size, lang)}</a>}
+                {apkOf(r.version) && <a class="link" href={apkOf(r.version)!.url}><Icon name="android" size={16} />Android · {formatSize(apkOf(r.version)!.size, lang)}</a>}
                 <a class="link" href={r.url}><Icon name="external-link" size={16} />GitHub</a>
               </p>
             </div>
@@ -49,6 +57,11 @@ const { releases, live } = await getReleases();
   .timeline li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-block: 40px; border-bottom: 1px solid var(--border); }
   .when h2 a { text-decoration: none; }
   .when h2 a:hover { color: var(--accent); }
+  .current { margin-top: 24px; }
+  .current li { padding: 0; }
+  .current a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; color: inherit; text-decoration: none; border-radius: 999px; }
+  .current a:hover { color: var(--text); }
+  .when .name { color: var(--text-2); }
   .when p { margin: 6px 0 10px; }
   .notes { font-size: 1rem; }
   .notes :global(h3) { font-size: 1.0625rem; }

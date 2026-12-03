@@ -4,8 +4,8 @@ import sharp from "sharp";
 
 const W = 1200, H = 630;
 const copy = {
-  en: { line1: "Your PC.", line2: "One interface.", sub: "Smart desktop assistant for Windows 11" },
-  it: { line1: "Il tuo PC.", line2: "Un'unica interfaccia.", sub: "Assistente desktop per Windows 11" },
+  en: { line1: "Your PC.", line2: "One interface.", sub: "Windows 11 · Companion for Android" },
+  it: { line1: "Il tuo PC.", line2: "Un'unica interfaccia.", sub: "Windows 11 · Companion per Android" },
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#39;");
 const logo = await sharp("src/assets/logo.png").resize(84).png().toBuffer();

@@ -25,7 +25,7 @@ icon: wrench
 
 - **Lo smartphone non apre la pagina**: verifica che i due dispositivi siano sulla stessa rete privata (non una rete ospiti con isolamento dei client), che Companion sia acceso e che Windows Firewall consenta Dynamic sulle **reti private**.
 - **Il browser mostra un avviso sul certificato**: completa i passaggi HTTPS di [Dynamic Companion](../companion/), compresa l'attendibilità completa su iPhone e iPad.
-- **L’app Android dice che il certificato è cambiato**: se hai rigenerato il certificato, usa **Aggiungi accesso** sul PC e inquadra il nuovo QR. Altrimenti non proseguire e controlla di essere sulla tua rete.
+- **L’app Android dice che il certificato è cambiato**: se hai rigenerato il certificato, usa **Collega un altro accesso** sul PC e inquadra il nuovo QR. Altrimenti non proseguire e controlla di essere sulla tua rete.
 - **L’app Android non accetta il QR**: aggiorna Dynamic sul PC alla 0.10.1 e genera un nuovo QR. I codici scadono dopo due minuti.
 - **Il mio layout è sparito**: ogni indirizzo (IP o `.local`) è un sito diverso per il browser. Apri l'indirizzo che usavi prima.
 

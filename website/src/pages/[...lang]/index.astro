@@ -4,9 +4,10 @@ import Icon from "../../components/Icon.astro";
 import Shot from "../../components/Shot.astro";
 import Device from "../../components/Device.astro";
 import Loop from "../../components/Loop.astro";
+import DownloadButtons from "../../components/DownloadButtons.astro";
 import { Image } from "astro:assets";
 import { t, url, asset, versioned, langPaths, type Lang } from "../../i18n";
-import { getLatest, formatDate, formatSize, REPO_URL, SUPPORT_URL } from "../../lib/releases";
+import { getDownloads, highlightsHtml, formatDate, formatSize, REPO_URL, SUPPORT_URL } from "../../lib/releases";
 import logo from "../../assets/logo.png";
 import heroPoster from "../../assets/media/hero-island.webp";
 import themesPoster from "../../assets/media/clip-themes.webp";
@@ -17,6 +18,10 @@ import compact from "../../assets/shots/v7-01-compact.webp";
 import capsule from "../../assets/shots/v7-14-notch-capsule.webp";
 import indicator from "../../assets/shots/v7-15-notch-indicator.webp";
 import agents from "../../assets/shots/v7-10-agents.webp";
+import androidIt from "../../assets/shots/v101-android-setup-it.webp";
+import androidEn from "../../assets/shots/v101-android-setup-en.webp";
+import dashIt from "../../assets/shots/v100-dashboard-it.webp";
+import dashEn from "../../assets/shots/v100-dashboard-en.webp";
 import hw from "../../assets/shots/companion-hw.webp";
 import tabletit from "../../assets/shots/v090-tablet-it.webp";
 import tableten from "../../assets/shots/v090-tablet-en.webp";
@@ -28,8 +33,8 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const h = d.home;
 const it = lang === "it";
-const latest = await getLatest();
-const exe = latest.installer!;
+const { windows: latest, exe, android } = await getDownloads();
+const news = highlightsHtml(latest.notes, lang, 3);
 const abs = (p: string) => new URL(asset(p), Astro.site).href;
 const tourPoster = versioned("media/dynamic-tour-poster.webp");
 const FULL_VIDEO = "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4";
@@ -62,6 +67,20 @@ const jsonLd = {
       author: { "@type": "Person", name: "JustKoal", url: "https://github.com/JustKoal" },
       sameAs: [REPO_URL],
     },
+    ...(android ? [{
+      "@type": "MobileApplication",
+      name: d.android.title,
+      description: d.android.description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Android 10",
+      softwareVersion: android.version,
+      datePublished: android.date,
+      downloadUrl: android.apk.url,
+      fileSize: `${(android.apk.size / 1e6).toFixed(1)} MB`,
+      url: new URL(url(lang, "android/"), Astro.site).href,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      author: { "@type": "Person", name: "JustKoal", url: "https://github.com/JustKoal" },
+    }] : []),
     {
       "@type": "VideoObject",
       name: it ? "Dynamic per Windows — tour di 52 secondi" : "Dynamic for Windows — 52-second tour",
@@ -84,19 +103,12 @@ const jsonLd = {
       <h1 class="display fade-up d1">{h.title[0]}<br /><span class="dim">{h.title[1]}</span></h1>
       <p class="lead center fade-up d2" style="margin-top:24px">{h.sub}</p>
       <div class="hero-cta fade-up d3">
-        <a class="btn btn-primary" href={exe.url}><Icon name="download" size={20} />{d.common.download}</a>
+        <DownloadButtons lang={lang} />
         <a class="btn btn-ghost" href="#demo" data-play-tour><Icon name="circle-play" size={20} />{h.watch}</a>
       </div>
-      <p class="hero-meta fade-up d3">
-        <span>{d.common.version} {latest.version}</span><span aria-hidden="true">·</span>
-        <span>{formatDate(latest.date, lang)}</span><span aria-hidden="true">·</span>
-        <span>{d.common.platform}</span><span aria-hidden="true">·</span>
-        <span>{formatSize(exe.size, lang)}</span><span aria-hidden="true">·</span>
-        <a href={latest.url}>{d.common.onGitHub}</a>
-      </p>
+      <p class="hero-meta fade-up d3"><span>{d.common.free}</span><span>Windows {latest.version}</span>{android && <span>Android {android.version}</span>}<a href={url(lang, "download/")}>{d.download.sha}</a></p>
     </div>
     <div class="container">
-      <p class="small center" style="margin: 18px 0"><a class="link" href={url(lang, "companion/#android")}>{h.revolution.title} · {h.revolution.cta}<Icon name="arrow-right" size={16} /></a></p>
       <div class="monitor">
         <Loop name="hero-island" poster={heroPoster} alt={h.heroAlt} sizes="(max-width: 1240px) 94vw, 1160px" widths={[640, 960, 1280]} eager class="screen" {...loopLabels} />
         <p class="stage-caption"><span class="dot" aria-hidden="true"></span>{h.heroCaption}</p>
@@ -109,20 +121,30 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- VIDEO SHOWCASE -->
-  <section class="section-tight divider" aria-labelledby="intelligence-heading">
+  <!-- LATEST RELEASE: every value comes from the published release (lib/releases.ts) -->
+  <section class="section-tight divider" aria-labelledby="latest-title">
     <div class="container">
-      <h2 class="h2" id="intelligence-heading">0.8.1 · Intelligence Update</h2>
-      <p class="lead">{lang === "it" ? "Correzione degli hook Codex in PowerShell e nuovo controllo delle autorizzazioni." : "Fixes Codex hooks in PowerShell and adds a trust check."}</p>
-      <a class="link" href={url(lang, "docs/ai/")}>{lang === "it" ? "Verifica gli hook Codex" : "Check Codex hooks"}</a>
-      <ul class="checks" style="margin-top:24px">
-        {d.features.sections.slice(0, 3).map((feature) => (
-          <li><Icon name="check" size={18} /><div><a class="link" href={url(lang, `features/#${feature.id}`)}>{feature.title}</a><p>{feature.text}</p></div></li>
-        ))}
-      </ul>
+      <div class="latest">
+        <div class="latest-head">
+          <p class="eyebrow"><Icon name="sparkles" size={16} />{h.latest.eyebrow}</p>
+          <h2 id="latest-title" class="h2">Dynamic {latest.version}{latest.title && <span>{latest.title}</span>}</h2>
+          <p class="small muted">
+            <time datetime={latest.date}>{formatDate(latest.date, lang)}</time> · {h.latest.pc} {latest.version}{android && ` · ${h.latest.app} ${android.version}`}
+          </p>
+          <p class="links">
+            <a class="link" href={url(lang, `changelog/#${latest.tag}`)}>{h.latest.cta}<Icon name="arrow-right" size={16} /></a>
+            <a class="link" href={latest.url}><Icon name="github" size={16} />{d.common.onGitHub}</a>
+          </p>
+        </div>
+        <div class="latest-body">
+          <p set:html={news.intro} />
+          <ul class="checks">{news.items.map((x) => <li><Icon name="check" size={18} /><span set:html={x} /></li>)}</ul>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- VIDEO SHOWCASE -->
   <section class="section demo" id="demo" aria-labelledby="demo-title">
     <div class="container">
       <div class="section-head center">
@@ -235,11 +257,32 @@ const jsonLd = {
 
         <article class="tile t-more reveal">
           <h3 class="h3">{h.bento.more.title}</h3>
-          <ul class="pills">{h.bento.more.items.map((i) => <li>{i}</li>)}</ul>
+          <ul class="pills linked">{h.bento.more.items.map((i) => <li><a href={url(lang, `features/#${i.id}`)}>{i.label}</a></li>)}</ul>
           <a class="link small" href={url(lang, "features/")}>{d.common.explore}<Icon name="arrow-right" size={16} /></a>
         </article>
       </div>
       <p class="muted small" style="margin-top:20px">{d.common.interfaceLanguages}</p>
+    </div>
+  </section>
+
+  <!-- ANDROID -->
+  <section class="section divider" id="android" aria-labelledby="android-title">
+    <div class="container android">
+      <div>
+        <p class="eyebrow"><Icon name="android" size={18} />{h.android.eyebrow}</p>
+        <h2 id="android-title" class="h1" style="max-width:14ch">{h.android.title}</h2>
+        <p class="lead" style="margin-top:16px">{h.android.sub}</p>
+        <ul class="checks">{h.android.points.map((x) => <li><Icon name={x.icon} size={20} /><span>{x.text}</span></li>)}</ul>
+        <div class="android-cta">
+          <DownloadButtons lang={lang} only="android" />
+          <a class="btn btn-ghost" href={url(lang, "android/")}>{h.android.cta}<Icon name="arrow-right" size={18} /></a>
+        </div>
+        <p class="small muted" style="margin:18px 0 0">{h.android.web}</p>
+      </div>
+      <div class="android-shots reveal">
+        <Shot src={it ? androidIt : androidEn} alt={d.companion.android.alt} sizes="(max-width: 600px) 48vw, 320px" widths={[320, 480, 720]} class="app" />
+        <Device kind="phone" src={it ? dashIt : dashEn} alt={d.companion.gallery[4].alt} sizes="(max-width: 600px) 38vw, 240px" />
+      </div>
     </div>
   </section>
 
@@ -316,14 +359,11 @@ const jsonLd = {
         <h2 id="cta-title" class="h1">{h.ctaTitle}</h2>
         <p class="lead center">{h.ctaSub}</p>
         <ul class="dl-specs">
-          <li><span>{d.common.version}</span><strong>{latest.version}</strong></li>
+          <li><span>Windows 11 · x64</span><strong>{latest.version} · {formatSize(exe.size, lang)}</strong></li>
+          {android && <li><span>Android 10+</span><strong>{android.version} · {formatSize(android.apk.size, lang)}</strong></li>}
           <li><span>{d.download.released}</span><strong>{formatDate(latest.date, lang)}</strong></li>
-          <li><span>Windows</span><strong>11 · x64</strong></li>
-          <li><span>{d.download.size}</span><strong>{formatSize(exe.size, lang)}</strong></li>
         </ul>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href={exe.url}><Icon name="download" size={20} />{d.common.download}</a>
-        </div>
+        <DownloadButtons lang={lang} class="cta" />
         <p class="dl-links">
           <a class="link" href={latest.url}><Icon name="file-text" size={16} />{h.ctaNotes}</a>
           <a class="link" href={url(lang, "docs/")}><Icon name="book-open" size={16} />{h.ctaDocs}</a>
@@ -344,9 +384,10 @@ const jsonLd = {
 <style>
   .hero { padding-top: clamp(56px, 8vw, 112px); overflow: hidden; }
   .dim { color: var(--text-3); }
-  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
-  .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-top: 20px; color: var(--text-3); font-size: 0.875rem; }
-  .hero-meta a { color: var(--text-2); }
+  .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 36px; }
+  .hero-cta :global(.dl-buttons) { width: 100%; }
+  .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 22px; margin: 14px 0 0; color: var(--text-3); font-size: 0.875rem; }
+  .hero-meta a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); text-underline-offset: 3px; }
   .eyes { display: inline-flex; gap: 4px; }
   .eyes i { width: 7px; height: 10px; border-radius: 4px; background: var(--eye); box-shadow: 0 0 8px 1px rgb(150 170 230 / 0.7); }
 
@@ -359,11 +400,31 @@ const jsonLd = {
   .stage-caption { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 14px 0 0; position: relative; text-align: left; color: var(--text-3); font-size: 0.8125rem; }
   .stage-caption .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgb(94 224 143 / 0.18); flex: none; }
   @media (min-width: 900px) { .stage-caption { margin-top: -28px; } }
-  @media (max-width: 640px) { .monitor :global(.screen .loop-toggle) { width: 36px; height: 36px; top: 12px; right: 12px; } .monitor :global(.screen) { padding: 5px 5px 0; border-radius: 16px 16px 0 0; } }
+  @media (max-width: 640px) { .monitor :global(.screen .loop-toggle) { top: 10px; right: 10px; } .monitor :global(.screen) { padding: 5px 5px 0; border-radius: 16px 16px 0 0; } }
   .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; border-top: 1px solid var(--border); }
   .facts li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; padding: 22px 0 0; color: var(--text-3); font-size: 0.875rem; line-height: 1.5; }
   .facts li :global(.icon) { color: var(--accent); margin-top: 2px; }
   .facts strong { color: var(--text); font-weight: 600; display: block; }
+
+  /* latest release */
+  .latest { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); padding: clamp(22px, 3vw, 40px); border-radius: var(--r-xl); border: 1px solid rgb(108 196 255 / 0.22); background: radial-gradient(90% 140% at 0% 0%, #0c1526 0%, var(--surface) 60%); }
+  .latest h2 span { display: block; margin-top: 6px; color: var(--text-2); font-size: 0.6em; font-weight: 600; letter-spacing: -0.02em; }
+  .latest .small { margin: 14px 0 0; }
+  .latest .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 0; }
+  .latest-body > p { color: var(--text); margin: 0 0 18px; }
+  .latest-body :global(strong) { color: var(--text); font-weight: 620; }
+
+  /* android */
+  .android { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .android .checks { margin-top: 24px; }
+  .android-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
+  .android-cta :global(.dl-buttons) { justify-content: flex-start; flex: 0 1 320px; }
+  .android-cta :global(.dl-btn) { flex: 1 1 100%; }
+  .android-shots { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(14px, 2vw, 24px); align-items: center; }
+  .android-shots :global(.app) { width: 100%; border-radius: 24px; border: 1px solid var(--border-strong); box-shadow: 0 30px 70px rgb(0 0 0 / 0.65); }
+  @media (max-width: 900px) { .android { grid-template-columns: minmax(0, 1fr); } .android-shots { width: min(100%, 560px); justify-self: center; } }
+  @media (max-width: 760px) { .latest { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-l); } }
+  @media (max-width: 700px) { .android-cta :global(.dl-buttons), .android-cta .btn { flex: 1 1 100%; max-width: 420px; } }
 
   /* video showcase */
   .demo { padding-top: clamp(80px, 10vw, 128px); }
@@ -401,7 +462,10 @@ const jsonLd = {
   .t-ai, .t-agents { grid-column: span 3; }
   .t-palette, .t-system, .t-audio { grid-column: span 2; }
   .t-more { grid-column: span 6; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-  .t-more h3 { margin-right: auto; }
+  .t-more h3 { flex: 1 1 100%; }
+  .linked li { padding: 0; }
+  .linked a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: inherit; text-decoration: none; }
+  .linked li:hover { border-color: var(--border-strong); color: var(--text); }
   /* text | compact styles on top, media below: a grid, so the styles box can never touch or cover the media */
   .t-island { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 24px; row-gap: 14px; }
   .t-island .tile-text { grid-area: 1 / 1; max-width: 46ch; }
@@ -517,7 +581,7 @@ const jsonLd = {
     .dl-specs li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; padding: 12px 16px; border: 0; border-radius: 0; background: none; text-align: right; }
     .dl-specs li + li { border-top: 1px solid var(--border); }
   }
-  .btn-lg { min-height: 56px; padding: 0 30px; font-size: 1.0625rem; }
+  .download-card :global(.cta) { margin-top: 32px; }
   /* voluntary support: a quiet strip under the download card, never competing with the download button */
   .support { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: var(--card-gap); padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 32px); border-radius: var(--r-l); border: 1px solid var(--border); background: var(--surface); }
   .support h3 { margin-bottom: 6px; }

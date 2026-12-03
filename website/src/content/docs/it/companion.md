@@ -1,13 +1,11 @@
 ---
-title: Dynamic Companion 2.0
-description: Configura dashboard, Control Deck, StandBy e HTTPS su telefono o tablet nella stessa rete del PC.
+title: Dynamic Companion e Android
+description: Configura l’app Android o Companion nel browser, con dashboard, Control Deck, StandBy e HTTPS nella stessa rete del PC.
 order: 7
 icon: smartphone
 ---
 
-Nelle impostazioni di Companion scegli **Lingua** per usare italiano o inglese. La scelta viene salvata sul dispositivo. Gli esiti delle azioni rapide seguono la lingua di Companion anche se il PC usa l’altra.
-
-Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser di uno smartphone, di un tablet o di un altro computer **sulla stessa rete privata**. Su Android puoi usare anche l’[app ufficiale](#app-per-android). Nessun servizio cloud. È spento di default.
+Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser di uno smartphone, di un tablet o di un altro computer **sulla stessa rete privata**. Su Android puoi usare anche l’[app ufficiale](#app-per-android), che affianca Dynamic sul PC e non la sostituisce. Nessun servizio cloud. È spento di default.
 
 ## Attivazione e associazione
 
@@ -19,15 +17,15 @@ Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser d
 
 ## App per Android
 
-Serve Android 10 o successivo e Dynamic 0.10.1 sul PC.
+Servono Android 10 o successivo e Dynamic 0.10.1 o successiva sul PC.
 
 1. Scarica l’APK dalla [pagina Download](../../download/#android) e installalo.
-2. Sul PC apri **Impostazioni → Companion** e premi **Associa un dispositivo**. Se usi già Companion nel browser dello stesso telefono, scegli **Aggiungi accesso** su quel dispositivo: dashboard, permessi e personalizzazioni restano condivisi.
+2. Sul PC apri **Impostazioni → Companion** e premi **Associa un dispositivo**. Se usi già Companion nel browser dello stesso telefono, apri **Accessi e nome** di quel dispositivo e scegli **Collega un altro accesso**: dashboard, permessi e personalizzazioni restano condivisi.
 3. Nell’app tocca **Scansiona QR** e inquadra il codice. L’associazione parte da sola. Non ci sono certificati da installare.
 
 **Senza fotocamera**: scrivi l’indirizzo sicuro e il codice a sei cifre. L’app mostra l’impronta del certificato. Confermala solo se è identica a quella in **Impostazioni → Companion** sul PC.
 
-L’app si fida soltanto del certificato del PC associato. Se il certificato cambia, per esempio dopo una rigenerazione, interrompe il collegamento e chiede una nuova verifica: usa **Aggiungi accesso** e inquadra il nuovo QR. Dal menu Condividi di Android invii file e link a Trasferimenti. Le nuove versioni si controllano in **Aggiornamenti app** e Android chiede sempre conferma.
+L’app si fida soltanto del certificato del PC associato. Se il certificato cambia, per esempio dopo una rigenerazione, interrompe il collegamento e chiede una nuova verifica: usa **Collega un altro accesso** e inquadra il nuovo QR. Dal menu Condividi di Android invii file e link a Trasferimenti. Le nuove versioni si controllano in **Aggiornamenti app** e Android chiede sempre conferma.
 
 ## Connessione sicura (HTTPS)
 
@@ -62,10 +60,13 @@ Sul PC apri **Impostazioni → Companion → Azioni personalizzate**, crea un co
 Un dispositivo può avere fino a quattro accessi, per esempio il browser e l’app aggiunta alla Home. Ognuno si revoca da solo. Dal PC puoi aggiungere un accesso con QR, codice o indirizzo e unire due voci dello stesso dispositivo: restano solo i permessi comuni.
 
 ## Trasferimenti
-File, testi e collegamenti si scambiano dalla guida [Produttività](../productivity/).
+Per scambiare file, testi e collegamenti segui la guida [Produttività](../productivity/).
 
 ## StandBy
 Aprilo dalla dashboard. Scegli fino a tre widget, gli orologi e la modalità notte. Lo schermo può restare acceso nei browser compatibili, salvo limitazioni del sistema. StandBy mette in pausa gli aggiornamenti quando la pagina è nascosta.
+
+## Lingua
+Nelle impostazioni di Companion scegli **Lingua** per usare italiano o inglese. La scelta viene salvata sul dispositivo. Gli esiti delle azioni rapide seguono la lingua di Companion anche se il PC usa l’altra.
 
 ## Da sapere
 
@@ -74,6 +75,4 @@ Aprilo dalla dashboard. Scegli fino a tre widget, gli orologi e la modalità not
 
 ## Utilizzo degli agenti
 
-Controlla quote a 5 ore e settimanali, ripristini, modello, contesto e token quando disponibili. Attiva avvisi e storico locale facoltativo. Le quote compaiono anche in Home e nel widget Agenti di Companion.
-
-Il widget Agenti mostra le quote attive ricevute sul PC da Claude Code e Codex. Dynamic 0.9.1 esclude le finestre scadute. Controlla l’ultimo aggiornamento e lo stato della status line in **Agenti → Utilizzo** sul PC.
+Il widget Agenti mostra le quote attive ricevute sul PC da Claude Code e Codex e nasconde le finestre scadute. Controlla l’ultimo aggiornamento e lo stato della status line in **Agenti → Utilizzo** sul PC.

@@ -54,11 +54,11 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
   <section class="section divider" id="android" aria-labelledby="android-t">
     <div class="container grid-2 not">
       <div>
-        <p class="eyebrow"><Icon name="smartphone" size={16} />Android</p>
+        <p class="eyebrow"><Icon name="android" size={18} />Android</p>
         <h2 id="android-t" class="h2">{c.android.title}</h2>
         <p class="lead" style="margin-top:16px">{c.android.sub}</p>
         <ul class="checks ok" style="margin-top:24px">{c.android.points.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
-        <a class="btn btn-primary" style="margin-top:28px" href={url(lang, "download/#android")}><Icon name="download" size={20} />{d.download.android.cta}</a>
+        <p class="android-cta"><a class="btn btn-primary" href={url(lang, "android/")}>{c.android.more}<Icon name="arrow-right" size={18} /></a><a class="btn btn-ghost" href={url(lang, "download/#android")}><Icon name="android" size={20} />{d.common.downloadAndroid}</a></p>
       </div>
       <div class="android-shot"><Shot src={it ? androidIt : androidEn} alt={c.android.alt} sizes="(max-width: 780px) 82vw, 380px" /></div>
     </div>
@@ -67,8 +67,8 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
   <section class="section divider" aria-labelledby="companion2-t">
     <div class="container">
       <div class="section-head">
-        <h2 id="companion2-t" class="h2">Companion 2.0</h2>
-        <p class="lead">{c.widgetsSub}</p>
+        <h2 id="companion2-t" class="h2">{c.galleryTitle}</h2>
+        <p class="lead">{c.gallerySub}</p>
       </div>
       <div class="grid-2 release-gallery">
         {c.gallery.map((feature, i) => (
@@ -188,6 +188,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
   .stage :global(.d-android), .stage :global(.d-iphone) { margin-bottom: -4%; }
   .widgets .portrait { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-raised); }
   .widgets .portrait :global(.device) { width: min(200px, 80%); }
+  .android-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
   .android-shot { display: flex; justify-content: center; }
   .android-shot :global(img) { width: min(100%, 360px); height: auto; border-radius: 24px; border: 1px solid var(--border); }
   .step-cards { list-style: none; padding: 0; margin: 0; }

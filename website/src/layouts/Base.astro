@@ -30,6 +30,7 @@ const gsc = process.env.GOOGLE_SITE_VERIFICATION; // optional, set as a reposito
 
 const nav = [
   { key: "features", href: url(lang, "features/"), label: d.nav.features },
+  { key: "android", href: url(lang, "android/"), label: d.nav.android },
   { key: "companion", href: url(lang, "companion/"), label: d.nav.companion },
   { key: "performance", href: url(lang, "performance/"), label: d.nav.performance },
   { key: "docs", href: url(lang, "docs/"), label: d.nav.docs },
@@ -128,6 +129,7 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
             <h2>{d.footer.product}</h2>
             <ul>
               <li><a href={url(lang, "features/")}>{d.nav.features}</a></li>
+              <li><a href={url(lang, "android/")}>{d.android.title}</a></li>
               <li><a href={url(lang, "companion/")}>{d.nav.companion}</a></li>
               <li><a href={url(lang, "performance/")}>{d.nav.performance}</a></li>
               <li><a href={url(lang, "download/")}>{d.nav.download}</a></li>

@@ -1,13 +1,11 @@
 ---
-title: Dynamic Companion 2.0
-description: Set up dashboards, Control Deck, StandBy and HTTPS on a phone or tablet on the same network as your PC.
+title: Dynamic Companion and Android
+description: Set up the Android app or Companion in a browser, with dashboards, Control Deck, StandBy and HTTPS on the same network as your PC.
 order: 7
 icon: smartphone
 ---
 
-In Companion settings, choose **Language** to use English or Italian. The choice is saved on that device. Quick-action results follow the Companion language even when the PC uses the other language.
-
-Companion is a web page served by Dynamic on your PC and opened in the browser of a phone, tablet or another computer **on the same private network**. On Android you can also use the [official app](#android-app). There is no cloud service. It is off by default.
+Companion is a web page served by Dynamic on your PC and opened in the browser of a phone, tablet or another computer **on the same private network**. On Android you can also use the [official app](#android-app), which is a companion to Dynamic on the PC and does not replace it. There is no cloud service. It is off by default.
 
 ## Turn it on and pair
 
@@ -19,15 +17,15 @@ Companion is a web page served by Dynamic on your PC and opened in the browser o
 
 ## Android app
 
-You need Android 10 or later and Dynamic 0.10.1 on the PC.
+You need Android 10 or later and Dynamic 0.10.1 or later on the PC.
 
 1. Download the APK from the [Download page](../../download/#android) and install it.
-2. On the PC, open **Settings → Companion** and choose **Pair a device**. If you already use Companion in a browser on that phone, choose **Add access** on that device: the dashboard, permissions and custom settings stay shared.
+2. On the PC, open **Settings → Companion** and choose **Pair a device**. If you already use Companion in a browser on that phone, open **Accesses and name** on that device and choose **Add another access**: the dashboard, permissions and custom settings stay shared.
 3. In the app, tap **Scan QR code** and point the camera at the code. Pairing starts on its own. There is no certificate to install.
 
 **Without the camera**: enter the secure address and the six-digit code. The app shows the certificate fingerprint. Confirm only if it matches the one in **Settings → Companion** on the PC.
 
-The app trusts only the certificate of the paired PC. If the certificate changes, for example after regenerating it, the app disconnects and asks you to verify it again: use **Add access** and scan the new QR code. Send files and links to Transfers from the Android Share menu. Check for new versions under **App updates**. Android always asks for confirmation.
+The app trusts only the certificate of the paired PC. If the certificate changes, for example after regenerating it, the app disconnects and asks you to verify it again: use **Add another access** and scan the new QR code. Send files and links to Transfers from the Android Share menu. Check for new versions under **App updates**. Android always asks for confirmation.
 
 ## Secure connection (HTTPS)
 
@@ -35,7 +33,7 @@ Remote controls need HTTPS. Dynamic creates a local certificate authority (CA) t
 
 **iPhone and iPad**
 
-1. On the PC, open **Settings → Companion → «Configura iPhone o iPad»** and scan the QR code.
+1. On the PC, open **Settings → Companion → Set up iPhone or iPad** and scan the QR code.
 2. In Safari, download the profile. It contains only the public certificate.
 3. In **Settings → Profile Downloaded**, compare the SHA-256 fingerprint with the one shown on the PC, then install.
 4. Go to **General → About → Certificate Trust Settings** and enable full trust for your PC's Dynamic CA ([Apple guide](https://support.apple.com/en-us/102390)).
@@ -67,6 +65,9 @@ See the [Productivity](../productivity/) guide to exchange files, text and links
 ## StandBy
 Open it from the dashboard. Choose up to three widgets, clocks and Night mode. The screen can stay awake in supported browsers, subject to system limits. StandBy pauses updates while the page is hidden.
 
+## Language
+In Companion settings, choose **Language** to use English or Italian. The choice is saved on that device. Quick-action results follow the Companion language even when the PC uses the other language.
+
 ## Good to know
 
 - Guest networks with client isolation block Companion.
@@ -74,6 +75,4 @@ Open it from the dashboard. Choose up to three widgets, clocks and Night mode. T
 
 ## Agent usage
 
-See five-hour and weekly quotas, reset times, model, context and tokens when available. Enable optional alerts and local history. Quotas also appear on Home and in the Companion Agents widget.
-
-The Agents widget shows active Claude Code and Codex limits received on the PC. Dynamic 0.9.1 removes expired windows. Check the last update and status line state under **Agents → Usage** on the PC.
+The Agents widget shows the active Claude Code and Codex limits received on the PC and hides expired windows. Check the last update and status line state under **Agents → Usage** on the PC.

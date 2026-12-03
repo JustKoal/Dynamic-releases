@@ -33,6 +33,12 @@ import share from "../../assets/shots/v7-08-share.webp";
 import music from "../../assets/shots/v7-04-music.webp";
 import messages from "../../assets/shots/v7-07-messages.webp";
 import appearance from "../../assets/shots/v7-12-settings-appearance.webp";
+import deckit from "../../assets/shots/v090-deck-it.webp";
+import decken from "../../assets/shots/v090-deck-en.webp";
+import standbyit from "../../assets/shots/v090-standby-it.webp";
+import standbyen from "../../assets/shots/v090-standby-en.webp";
+import androidit from "../../assets/shots/v101-android-setup-it.webp";
+import androiden from "../../assets/shots/v101-android-setup-en.webp";
 import productivityit from "../../assets/shots/v090-productivity-it.webp";
 import productivityen from "../../assets/shots/v090-productivity-en.webp";
 import compact from "../../assets/shots/v7-01-compact.webp";
@@ -59,25 +65,54 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   dictation: [{ src: it ? dictationIt : dictationEn, alt: it ? "Impostazioni della dettatura locale e requisito del riconoscimento offline" : "Local dictation settings and the offline speech recognition requirement" }],
   island: [{ src: appearance, alt: it ? "Impostazioni → Aspetto: temi, forma dell'isola e personaggio" : "Settings → Appearance: themes, island shape and character" }],
   voice: [{ src: chat, alt: it ? "Chat: i comandi locali rispondono anche senza AI collegata" : "Chat: local commands answer even with no AI connected" }],
-  ai: [{ src: agents, alt: it ? "Pagina Agenti con sessioni di Claude Code e Codex, una in attesa di autorizzazione" : "Agents page with Claude Code and Codex sessions, one waiting for authorisation" }],
+  agents: [{ src: agents, alt: it ? "Pagina Agenti con sessioni di Claude Code e Codex, una in attesa di autorizzazione" : "Agents page with Claude Code and Codex sessions, one waiting for authorisation" }],
   workspaces: [{ src: it ? workspacesit : workspacesen, alt: it ? "Workspace dimostrativi con app, cartelle e siti" : "Sample workspaces with apps, folders and sites" }],
   shelf: [{ src: it ? shelfit : shelfen, alt: it ? "Dynamic Shelf con file, collegamento e testo dimostrativi" : "Dynamic Shelf with a sample link, text and files" }],
   transfer: [{ src: it ? transferit : transferen, alt: it ? "Trasferimenti con una richiesta in arrivo e un invio in corso, dati dimostrativi" : "Transfers with an incoming request and a transfer in progress, sample data" }],
   productivity: [
     { src: calendar, alt: it ? "Calendario mensile con agenda" : "Monthly calendar with agenda" },
     { src: notes, alt: it ? "Note locali con ricerca" : "Local notes with search" },
-    { src: it ? stopwatchit : stopwatchen, alt: it ? "Cronometro di Dynamic con pulsanti Avvia e Giro" : "Dynamic stopwatch with Start and Lap controls" },
-    { src: tempo, alt: it ? "Tempo: timer, sveglie e promemoria" : "Time: timers, alarms and reminders" },
     { src: share, alt: it ? "Condividi file con QR sulla rete locale" : "Share file with a QR code on the local network" },
   ],
+  time: [
+    { src: it ? stopwatchit : stopwatchen, alt: it ? "Cronometro di Dynamic con pulsanti Avvia e Giro" : "Dynamic stopwatch with Start and Lap controls" },
+    { src: tempo, alt: it ? "Tempo: timer, sveglie e promemoria" : "Time: timers, alarms and reminders" },
+  ],
+  standby: [{ src: it ? standbyit : standbyen, alt: d.companion.gallery[5].alt }],
   audio: [{ src: it ? audioit : audioen, alt: it ? "Profili audio nel Centro audio con dati dimostrativi" : "Audio Profiles in the Audio center with sample data" }, { src: music, alt: it ? "Musica: copertina, avanzamento e controlli della sessione di Windows" : "Music: cover, timeline and controls for the Windows media session" }],
   messages: [{ src: messages, alt: it ? "Messaggi: WhatsApp e Telegram in un unico posto, non collegati" : "Messages: WhatsApp and Telegram in one place, shown not connected" }],
   system: [{ src: home, alt: it ? "Home con stato dei dispositivi, agenti, musica e timer" : "Home with device status, agents, music and timer" }],
 };
+// Portrait phone screenshots are shown in a device frame.
+const phone: Record<string, { src: ImageMetadata; alt: string }> = {
+  companion: { src: it ? productivityit : productivityen, alt: d.companion.shotsAlt.iphone },
+  deck: { src: it ? deckit : decken, alt: d.companion.gallery[2].alt },
+};
+const links: Record<string, [string, string]> = {
+  android: ["android/", d.companion.android.more],
+  companion: ["companion/", d.home.companionCta],
+  voice: ["docs/voice/", d.common.readGuide], ai: ["docs/ai/", d.common.readGuide], agents: ["docs/ai/", d.common.readGuide], usage: ["docs/ai/", d.common.readGuide],
+  palette: ["docs/command-palette/", d.common.readGuide],
+  workspaces: ["docs/productivity/", d.common.readGuide], shelf: ["docs/productivity/", d.common.readGuide], transfer: ["docs/productivity/", d.common.readGuide], backup: ["docs/productivity/", d.common.readGuide],
+  automations: ["docs/profiles/", d.common.readGuide], audio: ["docs/profiles/", d.common.readGuide], time: ["docs/profiles/", d.common.readGuide],
+  deck: ["docs/companion/", d.common.readGuide],
+  system: ["docs/hardware/", d.common.readGuide], gaming: ["performance/#gaming", d.nav.performance], updates: ["download/", d.nav.download],
+};
+const demo = ["audio", "productivity", "time", "workspaces", "shelf", "transfer", "palette", "deck", "standby", "companion"];
+// Every feature belongs to exactly one category; an item missing from both lists fails the build.
+const byId = Object.fromEntries(f.sections.map((s) => [s.id, s]));
+const shown = f.groups.flatMap((g) => g.items);
+if (shown.length !== f.sections.length || shown.some((id) => !byId[id])) throw new Error("features: groups and sections do not match");
+const hasMedia = (id: string) => id in media || id in phone || ["island", "palette", "android"].includes(id);
+let row = 0;
+const groups = f.groups.map((g) => {
+  const items = g.items.map((id) => byId[id]);
+  return { ...g, rows: items.filter((s) => hasMedia(s.id)).map((s) => ({ ...s, flip: row++ % 2 === 1 })), cards: items.filter((s) => !hasMedia(s.id)) };
+});
 // Default shortcuts (desktop/docs/SCORCIATOIE.md). Only Show/hide is global on first start; the others can be made global.
 const keys: [string, string, string][] = [
   ["D", "Show / hide Dynamic", "Mostra / nascondi Dynamic"], ["K", "Command Palette", "Command Palette"], ["V", "Voice listening", "Ascolto vocale"],
-  ["A", "AI chat", "Chat AI"], ["U", "Audio centre", "Centro audio"], ["M", "Music", "Musica"], ["N", "Notes", "Note"], ["T", "Time", "Tempo"],
+  ["A", "AI chat", "Chat AI"], ["U", "Audio center", "Centro audio"], ["M", "Music", "Musica"], ["N", "Notes", "Note"], ["T", "Time", "Tempo"],
 ];
 const themes = [
   { src: blue, name: "Blue" }, { src: violet, name: "Violet" }, { src: green, name: "Green" },
@@ -91,53 +126,71 @@ const themes = [
       <h1 class="h1" style="max-width:18ch">{f.heading}</h1>
       <p class="lead">{f.sub}</p>
       <nav class="toc" aria-label={d.common.onThisPage}>
-        <ul class="pills">{f.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+        <ul class="pills">{groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul>
       </nav>
     </div>
   </section>
 
-  {f.sections.map((s, i) => (
-    <section class="section-tight divider feature" id={s.id} aria-labelledby={`${s.id}-t`}>
-      <div class:list={["container", "feature-row", { flip: i % 2 === 1 }]}>
-        <div class="feature-text reveal">
-          <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
-          <h2 id={`${s.id}-t`} class="h2">{s.title}</h2>
-          <p class="lead" style="margin-top:14px">{s.text}</p>
-          <ul class="checks" style="margin-top:24px">
-            {s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}
-          </ul>
-          {s.status && <p class="note" style="margin-top:24px"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
-          {["audio", "productivity", "automations", "workspaces", "shelf", "transfer", "palette"].includes(s.id) && <p class="small muted" style="margin-top:14px">{it ? "Schermate dimostrative" : "Demo screenshots"}</p>}
-          {s.id === "companion" && <a class="btn btn-ghost" style="margin-top:28px" href={url(lang, "companion/")}>{d.home.companionCta}<Icon name="arrow-right" size={18} /></a>}
-          {["workspaces", "shelf", "transfer", "backup"].includes(s.id) && <a class="link" style="margin-top:24px" href={url(lang, "docs/productivity/")}>{d.common.readGuide}<Icon name="arrow-right" size={16} /></a>}
-          {(s.id === "automations" || s.id === "audio" || s.id === "productivity") && <a class="link" style="margin-top:24px" href={url(lang, "docs/profiles/")}>{d.common.readGuide}<Icon name="arrow-right" size={16} /></a>}
-          {s.id === "system" && <a class="link" style="margin-top:24px" href={url(lang, "performance/#gaming")}>{d.nav.performance}<Icon name="arrow-right" size={16} /></a>}
+  {groups.map((g) => (
+    <section class="section-tight divider" id={g.id} aria-labelledby={`${g.id}-t`}>
+      <div class="container">
+        <div class="section-head">
+          <h2 id={`${g.id}-t`} class="h1 group-title">{g.title}</h2>
+          <p class="lead">{g.text}</p>
         </div>
-        <div class="feature-media reveal">
-          {s.id === "companion" ? (
-            <Device kind="phone" src={it ? productivityit : productivityen} alt={d.companion.shotsAlt.iphone} sizes="(max-width: 900px) 70vw, 300px" class="phone-solo" />
-          ) : s.id === "island" ? (
-            <div class="island-demo">
-              <Shot src={compact} alt="Premium" sizes="260px" widths={[260, 344]} />
-              <Shot src={capsule} alt={it ? "Capsula" : "Capsule"} sizes="224px" widths={[224, 296]} />
-              <Shot src={indicator} alt={it ? "Indicatore" : "Indicator"} sizes="176px" widths={[176, 232]} />
-              <Shot src={notice} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
+        {g.rows.map((s) => (
+          <article class:list={["feature-row", { flip: s.flip }]} id={s.id} aria-labelledby={`${s.id}-t`}>
+            <div class="feature-text reveal">
+              <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
+              <h3 id={`${s.id}-t`} class="h2">{s.title}</h3>
+              <p class="about">{s.text}</p>
+              <ul class="checks">{s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
+              {s.status && <p class="note"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
+              {demo.includes(s.id) && <p class="small muted demo">{d.common.demoShots}</p>}
+              {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
             </div>
-          ) : s.id === "palette" ? (
-            <><Shot src={it ? paletteit : paletteen} alt={it ? "Command Palette con file e cartelle dimostrativi" : "Command Palette with sample files and folders"} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
-            <div class="card keys-card" style="margin-top:16px">
-              <table>
-                <caption class="visually-hidden">{it ? "Scorciatoie predefinite" : "Default shortcuts"}</caption>
-                <tbody>{keys.map(([k, en, itl]) => <tr><th scope="row">{it ? itl : en}</th><td class="num"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>{k}</kbd></td></tr>)}</tbody>
-              </table>
-              <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only «Show / hide» is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
-            </div></>
-          ) : (media[s.id]?.length ?? 0) > 1 ? (
-            <div class="shot-grid">{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800]} class="shot framed" />)}</div>
-          ) : (
-            media[s.id]?.[0] && <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
-          )}
-        </div>
+            <div class="feature-media reveal">
+              {phone[s.id] ? (
+                <Device kind="phone" src={phone[s.id].src} alt={phone[s.id].alt} sizes="(max-width: 900px) 70vw, 280px" class="phone-solo" />
+              ) : s.id === "android" ? (
+                <Shot src={it ? androidit : androiden} alt={d.companion.android.alt} sizes="(max-width: 900px) 70vw, 320px" widths={[360, 720]} class="shot framed app-shot" />
+              ) : s.id === "island" ? (
+                <div class="island-demo">
+                  <Shot src={compact} alt="Premium" sizes="260px" widths={[260, 344]} />
+                  <Shot src={capsule} alt={it ? "Capsula" : "Capsule"} sizes="224px" widths={[224, 296]} />
+                  <Shot src={indicator} alt={it ? "Indicatore" : "Indicator"} sizes="176px" widths={[176, 232]} />
+                  <Shot src={notice} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
+                </div>
+              ) : s.id === "palette" ? (
+                <><Shot src={it ? paletteit : paletteen} alt={it ? "Command Palette con file e cartelle dimostrativi" : "Command Palette with sample files and folders"} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
+                <div class="card keys-card" style="margin-top:16px">
+                  <table>
+                    <caption class="visually-hidden">{it ? "Scorciatoie predefinite" : "Default shortcuts"}</caption>
+                    <tbody>{keys.map(([k, en, itl]) => <tr><th scope="row">{it ? itl : en}</th><td class="num"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>{k}</kbd></td></tr>)}</tbody>
+                  </table>
+                  <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only “Show / hide” is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
+                </div></>
+              ) : media[s.id].length > 1 ? (
+                <div class:list={["shot-grid", { odd: media[s.id].length % 2 }]}>{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800]} class="shot framed" />)}</div>
+              ) : (
+                <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
+              )}
+            </div>
+          </article>
+        ))}
+        {g.cards.length > 0 && (
+          <div class:list={["cards", g.cards.length === 1 ? "one" : "grid-3"]}>
+            {g.cards.map((s) => (
+              <article class="card reveal" id={s.id} aria-labelledby={`${s.id}-t`}>
+                <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
+                <h3 id={`${s.id}-t`} class="h3">{s.title}</h3>
+                <p>{s.text}</p>
+                <ul class="checks">{s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
+                {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   ))}
@@ -157,11 +210,24 @@ const themes = [
 
 <style>
   .toc { margin-top: 32px; }
-  .toc a { color: inherit; text-decoration: none; }
+  .section-head { margin-bottom: clamp(20px, 3vw, 36px); }
+  .group-title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.125rem); }
+  .toc li { padding: 0; }
+  .toc a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: inherit; text-decoration: none; }
   .toc li:hover { border-color: var(--border-strong); color: var(--text); }
-  .feature-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .feature-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(28px, 3.2vw, 44px); border-top: 1px solid var(--border); }
+  .feature-row.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
   .feature-row.flip .feature-text { order: 2; }
-  .feature-text .icon-chip { margin-bottom: 20px; }
+  .feature-text .icon-chip { margin-bottom: 18px; }
+  .feature-text .h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
+  .about { margin: 14px 0 20px; color: var(--text-2); font-size: 1.0625rem; }
+  .feature-text .note { margin: 22px 0 0; }
+  .demo { margin: 14px 0 0; }
+  .more { margin-top: 20px; }
+  .cards { margin-top: 8px; }
+  .cards .checks { margin-top: 18px; }
+  .shot-grid.odd > :global(:last-child) { grid-column: 1 / -1; }
+  .feature-media :global(.shot.app-shot) { width: min(300px, 78%); margin-inline: auto; border-radius: 24px; }
   .feature-media :global(.framed) { border: 1px solid var(--border); box-shadow: 0 24px 60px rgb(0 0 0 / 0.6); width: 100%; }
   .keys-card { padding: 12px 16px 20px; }
   .keys-card td { text-align: right; }
@@ -172,12 +238,12 @@ const themes = [
   .island-demo :global(img:nth-child(2)) { width: min(224px, 60%); }
   .island-demo :global(img:nth-child(3)) { width: min(176px, 48%); }
   .island-demo :global(.notice) { width: min(460px, 100%); margin-top: 16px; }
-  .feature-media :global(.phone-solo) { width: min(300px, 70%); margin-inline: auto; }
+  .feature-media :global(.phone-solo) { width: min(280px, 66%); margin-inline: auto; }
   .themes { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .themes span { display: block; margin-top: 10px; color: var(--text-2); font-size: 0.9375rem; }
   @media (max-width: 1000px) { .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
-    .feature-row { grid-template-columns: minmax(0, 1fr); }
+    .feature-row, .feature-row.flip { grid-template-columns: minmax(0, 1fr); }
     .feature-row.flip .feature-text { order: 0; }
   }
   @media (max-width: 640px) { .themes { grid-template-columns: minmax(0, 1fr); } }

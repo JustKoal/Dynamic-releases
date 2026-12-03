@@ -1,0 +1,39 @@
+---
+// The two official downloads, always side by side and equal in size. Files, versions and sizes come from lib/releases.ts.
+import Icon from "./Icon.astro";
+import { t, type Lang } from "../i18n";
+import { getDownloads, formatSize } from "../lib/releases";
+
+interface Props { lang: Lang; only?: "windows" | "android"; class?: string }
+const { lang, only, class: cls } = Astro.props;
+const d = t(lang);
+const { windows, exe, android } = await getDownloads();
+const items = [
+  { os: "windows", href: exe.url, label: d.common.download, meta: `${d.common.platform} · ${formatSize(exe.size, lang)}` },
+  ...(android ? [{ os: "android", href: android.apk.url, label: d.common.downloadAndroid, meta: `${d.common.androidCompanion} · ${formatSize(android.apk.size, lang)}` }] : []),
+].filter((i) => !only || i.os === only);
+---
+<div class:list={["dl-buttons", cls]}>
+  {items.map((i) => (
+    <a class={`dl-btn ${i.os}`} href={i.href}>
+      <Icon name={i.os} size={28} />
+      <span><strong>{i.label}</strong><small>{i.meta}</small></span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .dl-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .dl-btn { display: inline-flex; align-items: center; gap: 14px; flex: 0 1 320px; min-height: 68px; padding: 10px 22px; border-radius: 20px; text-align: left; text-decoration: none; transition: background-color 0.18s var(--ease), transform 0.18s var(--ease); }
+  .dl-btn:active { transform: scale(0.98); }
+  .dl-btn:focus-visible { border-radius: 20px; }
+  .dl-btn :global(.icon) { flex: none; }
+  .dl-btn span { display: grid; gap: 3px; min-width: 0; }
+  .dl-btn strong { font-size: 1.0625rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+  .dl-btn small { font-size: 0.8125rem; line-height: 1.3; font-weight: 550; font-variant-numeric: tabular-nums; }
+  .windows { background: var(--accent); color: var(--on-accent); }
+  .windows:hover { background: var(--accent-strong); }
+  .android { background: var(--eye); color: #0a1220; }
+  .android:hover { background: #fff; }
+  @media (max-width: 700px) { .dl-buttons { gap: 12px; } .dl-btn { flex: 1 1 100%; max-width: 420px; } }
+</style>
