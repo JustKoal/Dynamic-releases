@@ -10,6 +10,7 @@ const d = t(lang);
 const dl = d.download;
 const r = await getLatest();
 const exe = r.installer!;
+const apk = r.apk;
 const verify = `Get-FileHash .\\${exe.name} -Algorithm SHA256`;
 ---
 <Base lang={lang} path="download/" title={dl.title} description={dl.description}>
@@ -69,6 +70,47 @@ const verify = `Get-FileHash .\\${exe.name} -Algorithm SHA256`;
       </div>
     </div>
   </section>
+
+  {apk && (
+    <section class="section divider" id="android" aria-labelledby="android-t">
+      <div class="container dl-grid">
+        <div class="card release">
+          <div class="release-head">
+            <div>
+              <p class="muted small" style="margin:0">{dl.android.system}</p>
+              <h2 id="android-t" class="ver">{dl.android.title}</h2>
+            </div>
+            <span class="badge ok">{d.common.free}</span>
+          </div>
+          <a class="btn btn-primary btn-block" href={apk.url}><Icon name="smartphone" size={20} />{dl.android.cta}</a>
+          <dl class="facts">
+            <div><dt>{dl.file}</dt><dd><code>{apk.name}</code></dd></div>
+            <div><dt>{dl.size}</dt><dd class="num">{formatSize(apk.size, lang)} <span class="muted">({apk.size.toLocaleString(lang === "it" ? "it-IT" : "en-US")} {dl.bytes})</span></dd></div>
+          </dl>
+          {apk.sha256 && (
+            <div class="sha">
+              <p class="muted small" style="margin:0 0 8px">{dl.sha}</p>
+              <div class="code-line">
+                <code>{apk.sha256}</code>
+                <button class="copy-btn" type="button" data-copy={apk.sha256} data-copied={d.common.copied}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+              </div>
+            </div>
+          )}
+          <p class="links"><a class="link" href={url(lang, "companion/#android")}><Icon name="smartphone" size={16} />{d.home.companionCta}</a></p>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3 class="h3" style="margin-bottom:16px">{dl.installTitle}</h3>
+            <ol class="steps">{dl.android.install.map((s) => <li><span>{s}</span></li>)}</ol>
+          </div>
+          <div class="card">
+            <h3 class="h3">{dl.android.updatesTitle}</h3>
+            <p style="margin-top:10px">{dl.android.updates}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section divider">
     <div class="container grid-2" style="align-items:start">

@@ -24,6 +24,10 @@ When installation finishes, Dynamic appears as a small pill at the top of your m
 
 Dynamic checks the signed update feed shortly after startup and then periodically, if automatic checks are on. A new version appears in **Settings → Informazioni** (About). It is downloaded, verified with its minisign signature and installed only after you choose it. Your settings, accounts, notes, calendars, paired devices and messaging sessions are kept.
 
+## Android app
+
+Download the APK from the [Download page](../../download/#android). Setup and updates are in the [Companion guide](../companion/#android-app).
+
 ## Uninstall
 
 Open **Windows Settings → Apps → Installed apps**, find **Dynamic** and choose **Uninstall**.

@@ -19,6 +19,8 @@ import tabletit from "../../assets/shots/v090-tablet-it.webp";
 import tableten from "../../assets/shots/v090-tablet-en.webp";
 import productivityit from "../../assets/shots/v090-productivity-it.webp";
 import productivityen from "../../assets/shots/v090-productivity-en.webp";
+import androidIt from "../../assets/shots/v101-android-setup-it.webp";
+import androidEn from "../../assets/shots/v101-android-setup-en.webp";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import languageEn from "../../assets/shots/companion-language-en.webp";
 import languageIt from "../../assets/shots/companion-language-it.webp";
@@ -46,6 +48,19 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
         <Device kind="phone" src={it ? productivityit : productivityen} alt={it ? "Dashboard Produttività su smartphone" : "Productivity dashboard on a phone"} sizes="(max-width: 700px) 30vw, 230px" class="d-iphone" />
       </div>
       <p class="small muted center" style="margin-top:20px">{c.syntheticNote}</p>
+    </div>
+  </section>
+
+  <section class="section divider" id="android" aria-labelledby="android-t">
+    <div class="container grid-2 not">
+      <div>
+        <p class="eyebrow"><Icon name="smartphone" size={16} />Android</p>
+        <h2 id="android-t" class="h2">{c.android.title}</h2>
+        <p class="lead" style="margin-top:16px">{c.android.sub}</p>
+        <ul class="checks ok" style="margin-top:24px">{c.android.points.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
+        <a class="btn btn-primary" style="margin-top:28px" href={url(lang, "download/#android")}><Icon name="download" size={20} />{d.download.android.cta}</a>
+      </div>
+      <div class="android-shot"><Shot src={it ? androidIt : androidEn} alt={c.android.alt} sizes="(max-width: 780px) 82vw, 380px" /></div>
     </div>
   </section>
 
@@ -173,9 +188,11 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
   .stage :global(.d-android), .stage :global(.d-iphone) { margin-bottom: -4%; }
   .widgets .portrait { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-raised); }
   .widgets .portrait :global(.device) { width: min(200px, 80%); }
+  .android-shot { display: flex; justify-content: center; }
+  .android-shot :global(img) { width: min(100%, 360px); height: auto; border-radius: 24px; border: 1px solid var(--border); }
   .step-cards { list-style: none; padding: 0; margin: 0; }
   .step-n { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 18px; }
-  .not .checks li .icon { color: var(--text-3); }
+  .not .checks:not(.ok) li .icon { color: var(--text-3); }
   .not { align-items: start; gap: clamp(24px, 5vw, 64px); }
   @media (max-width: 700px) {
     .stage { grid-template-columns: 1fr 1fr; }

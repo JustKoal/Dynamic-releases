@@ -21,6 +21,7 @@ export interface Release {
   url: string;
   notes: string; // markdown as published
   installer?: { name: string; size: number; url: string; sha256?: string };
+  apk?: { name: string; size: number; url: string; sha256?: string }; // Android app, from 0.10.1
   manifest?: string; // latest.json URL (signed updater manifest)
 }
 
@@ -34,6 +35,7 @@ export function normalize(list: ApiRelease[]): Release[] {
     .filter((r) => !r.draft && !r.prerelease)
     .map((r) => {
       const exe = r.assets.find((a) => /_x64-setup\.exe$/i.test(a.name));
+      const apk = r.assets.find((a) => /^Dynamic-Companion_.*\.apk$/i.test(a.name));
       const manifest = r.assets.find((a) => a.name === "latest.json");
       return {
         tag: r.tag_name,
@@ -47,6 +49,12 @@ export function normalize(list: ApiRelease[]): Release[] {
           size: exe.size,
           url: exe.browser_download_url,
           sha256: exe.digest?.startsWith("sha256:") ? exe.digest.slice(7) : undefined,
+        },
+        apk: apk && {
+          name: apk.name,
+          size: apk.size,
+          url: apk.browser_download_url,
+          sha256: apk.digest?.startsWith("sha256:") ? apk.digest.slice(7) : undefined,
         },
         manifest: manifest?.browser_download_url,
       };
@@ -87,7 +95,7 @@ export function notesHtml(md: string) {
 
 export function formatSize(bytes: number, lang: string) {
   const mb = bytes / 1e6; // SI megabytes (1 MB = 10^6 bytes); the exact byte count is shown next to it
-  return `${mb.toLocaleString(lang === "it" ? "it-IT" : "en-US", { maximumFractionDigits: 0 })} MB`;
+  return `${mb.toLocaleString(lang === "it" ? "it-IT" : "en-US", { maximumFractionDigits: mb < 10 ? 1 : 0 })} MB`;
 }
 
 export function formatDate(iso: string, lang: string) {

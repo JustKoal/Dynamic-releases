@@ -7,13 +7,27 @@ icon: smartphone
 
 Nelle impostazioni di Companion scegli **Lingua** per usare italiano o inglese. La scelta viene salvata sul dispositivo. Gli esiti delle azioni rapide seguono la lingua di Companion anche se il PC usa l’altra.
 
-Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser di uno smartphone, di un tablet o di un altro computer **sulla stessa rete privata**. Nessuna app da installare, nessun servizio cloud. È spento di default.
+Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser di uno smartphone, di un tablet o di un altro computer **sulla stessa rete privata**. Su Android puoi usare anche l’[app ufficiale](#app-per-android). Nessun servizio cloud. È spento di default.
 
 ## Attivazione e associazione
 
 1. Sul PC apri **Impostazioni → Companion** e attivalo. La prima volta Windows Firewall può chiedere l'accesso: consenti le **reti private**.
 2. Sullo smartphone o sul tablet inquadra il QR, oppure apri l'indirizzo mostrato e digita il codice a sei cifre. I codici scadono dopo due minuti e valgono una sola volta.
 3. Si apre la dashboard. Usa sempre lo stesso indirizzo (l'IP o `<nome-del-pc>.local`) per conservare associazione e layout: per il browser ogni indirizzo è un sito diverso.
+
+**Aggiorna Companion** nell’intestazione rilegge dashboard, azioni e trasferimenti senza uscire dalla pagina. Le azioni personalizzate si aggiornano nel Control Deck quando cambia il catalogo o torna la connessione.
+
+## App per Android
+
+Serve Android 10 o successivo e Dynamic 0.10.1 sul PC.
+
+1. Scarica l’APK dalla [pagina Download](../../download/#android) e installalo.
+2. Sul PC apri **Impostazioni → Companion** e premi **Associa un dispositivo**. Se usi già Companion nel browser dello stesso telefono, scegli **Aggiungi accesso** su quel dispositivo: dashboard, permessi e personalizzazioni restano condivisi.
+3. Nell’app tocca **Scansiona QR** e inquadra il codice. L’associazione parte da sola. Non ci sono certificati da installare.
+
+**Senza fotocamera**: scrivi l’indirizzo sicuro e il codice a sei cifre. L’app mostra l’impronta del certificato. Confermala solo se è identica a quella in **Impostazioni → Companion** sul PC.
+
+L’app si fida soltanto del certificato del PC associato. Se il certificato cambia, per esempio dopo una rigenerazione, interrompe il collegamento e chiede una nuova verifica: usa **Aggiungi accesso** e inquadra il nuovo QR. Dal menu Condividi di Android invii file e link a Trasferimenti. Le nuove versioni si controllano in **Aggiornamenti app** e Android chiede sempre conferma.
 
 ## Connessione sicura (HTTPS)
 
@@ -27,7 +41,7 @@ I controlli remoti richiedono HTTPS. Dynamic crea un'autorità di certificazione
 4. Vai in **Generali → Info → Attendibilità certificati** e abilita l'attendibilità completa per la CA di Dynamic del tuo PC ([guida Apple](https://support.apple.com/it-it/102390)).
 5. Apri l'indirizzo HTTPS mostrato sul PC. Deve aprirsi senza avvisi.
 
-**Android e altri dispositivi**: scarica il certificato `.cer` dalla guida alla connessione sicura, confronta l'impronta, installalo come certificato CA dalle impostazioni di sicurezza del sistema, poi apri l'indirizzo HTTPS.
+**Browser su Android e altri dispositivi**: scarica il certificato `.cer` dalla guida alla connessione sicura, confronta l'impronta, installalo come certificato CA dalle impostazioni di sicurezza del sistema, poi apri l'indirizzo HTTPS.
 
 Proseguire oltre un avviso del browser non crea una fiducia duratura. Dynamic non installa mai certificati o profili al posto tuo.
 

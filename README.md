@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/JustKoal/Dynamic-releases/releases/latest"><b>⬇️ Download for Windows</b></a> ·
+  <a href="https://justkoal.github.io/Dynamic-releases/download/#android"><b>Download for Android</b></a> ·
   <a href="https://justkoal.github.io/Dynamic-releases/"><b>Official website</b></a> ·
   <a href="https://justkoal.github.io/Dynamic-releases/it/">Sito in italiano</a>
 </p>
@@ -33,6 +34,16 @@
 > Dynamic is a personal Windows project. This repository hosts the public installers, the update feed and the source of the [official website](https://justkoal.github.io/Dynamic-releases/) (`website/`); release notes are available in English and Italian.
 > The «Source code» archives that GitHub attaches automatically to every release contain only this README, the screenshots and the website, not the application code.
 > Dynamic is available in English and Italian, including the installer, interface, local voice commands and Companion. The installer is not Authenticode-signed, so Windows SmartScreen may warn on first run.
+
+## 0.10.1 — Companion Android
+
+**Italiano.** **Dynamic per Android** è l’app ufficiale di Companion per Android 10 e versioni successive, in APK. Inquadri il QR di Dynamic sul PC e l’associazione parte da sola: non ci sono certificati da installare, perché l’app verifica il PC con l’impronta contenuta nel codice e si fida solo di quello. Con **Aggiungi accesso** app e browser condividono dashboard, permessi e personalizzazioni. Dal menu Condividi di Android invii file e link a Trasferimenti. L’app ha aggiornamenti propri e firmati. In Companion, **Aggiorna** rilegge la pagina corrente, le azioni personalizzate si riallineano nel Control Deck e le richieste di trasferimento con più file restano leggibili.
+
+**English.** **Dynamic for Android** is the official Companion app for Android 10 and later, as an APK. Scan the QR code shown by Dynamic on your PC and pairing starts on its own: there is no certificate to install, because the app verifies the PC with the fingerprint in the code and trusts only that PC. With **Add access**, the app and browser share the dashboard, permissions and custom settings. Send files and links to Transfers from the Android Share menu. The app has its own signed updates. In Companion, **Refresh** syncs the current page, custom actions update in Control Deck, and multi-file transfer requests stay readable.
+
+[Note di rilascio / Release notes](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1) · [App e guida](https://justkoal.github.io/Dynamic-releases/it/companion/#android) · [App and guide](https://justkoal.github.io/Dynamic-releases/companion/#android)
+
+<p align="center"><img src="website/src/assets/shots/v101-android-setup-en.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
 ## 0.10.0 — Productivity Update
 
@@ -191,7 +202,7 @@ Synthetic demo data only; no account, device or hardware value from the developm
 - **Messages** → WhatsApp Web and Telegram Web, each in its own isolated WebView2 profile, with notifications and an optional DPAPI-encrypted local history.
 - **Share file** → pick a file or drag it from File Explorer, start sharing and scan the QR code with your phone on the same network. While this page is open the island stays open even if you click elsewhere, so you can drag files in.
 - **System monitor** → CPU, GPU/VRAM, RAM, physical-network traffic and disks from Windows APIs, with a shared 1/2/5-second sampling interval. CPU temperature can be read from MSI Afterburner or HWiNFO when their shared-memory interface is already available; Dynamic installs no driver.
-- **Dynamic Companion** → multi-page local dashboards, configurable widgets, Control Deck and StandBy on phones and tablets. HTTPS uses a local Dynamic CA installed manually on the device; authorised controls include volume, microphone mute, PC timers, Do Not Disturb and quick actions. Plain HTTP remains limited to lower-risk viewing and music on trusted networks.
+- **Dynamic Companion** → multi-page local dashboards, configurable widgets, Control Deck and StandBy on phones and tablets. On Android the official app pairs with a QR code and no certificate to install. Browsers use a local Dynamic CA installed manually on the device; authorised controls include volume, microphone mute, PC timers, Do Not Disturb and quick actions. Plain HTTP remains limited to lower-risk viewing and music on trusted networks.
 - **Audio centre** → master and per-app volume, current outputs and inputs, and microphone level/mute through Windows audio sessions; Windows exposes no supported API for changing the default output.
 - **Gaming resource controls** → while the existing Gaming Boost signal is active, local wake-word processing is suspended and hidden messaging WebViews are closed, then restored gradually. This reduces background processes and memory; no FPS improvement is claimed.
 - **Coding agents** → optional monitoring for concurrent Claude Code and Codex sessions through local hooks; prompt and tool contents are discarded. Companion can show state and attention requests, but approvals stay on the PC.
@@ -231,7 +242,8 @@ Synthetic demo data only; no account, device or hardware value from the developm
 ### About Dynamic Companion
 
 - Companion is **off by default** and starts only when enabled in Settings → Companion. It binds to the PC's private LAN address on port 47613; there is no Internet exposure, UPnP or cloud relay.
-- HTTPS is configured manually: install Dynamic's public local CA on the phone/tablet, compare its fingerprint with the PC, then use the secure QR. Dynamic never installs a certificate or profile automatically.
+- The Android app reads the fingerprint of the PC’s CA from the pairing QR (or asks you to compare it when you type a code) and trusts only that CA, for that PC. If it changes, the app disconnects until you verify it again. QR frames are decoded in memory and never saved.
+- In browsers, HTTPS is configured manually: install Dynamic's public local CA on the phone/tablet, compare its fingerprint with the PC, then use the secure QR. Dynamic never installs a certificate or profile automatically.
 - Pairing uses a short-lived QR secret or six-digit code. The device token is stored only as a SHA-256 hash on the PC, is bound to HTTP or HTTPS, and can be revoked immediately.
 - Remote controls require HTTPS plus explicit per-device permissions. Commands use one-time identifiers; no shell, filesystem, credentials or arbitrary command execution is exposed.
 - The dashboard subscribes only to data required by its current widgets and renews the live stream every five minutes. Layouts stay on the device and can be synced to the paired PC. The browser remembers the theme.
@@ -245,6 +257,8 @@ Third-party licence notices, voice attribution and the corresponding Piper sourc
 2. Download **`Dynamic_x.y.z_x64-setup.exe`** (about 412 MiB; Parakeet Ultra is a separate 550 MB download from Settings → Voice).
 3. Run the installer. It installs for the current user and does not require administrator rights.
 4. Follow the guided setup, or postpone it and use local features first.
+
+**Android.** Download **`Dynamic-Companion_x.y.z.apk`** from the [Download page](https://justkoal.github.io/Dynamic-releases/download/#android), open it on the phone and allow the install. Updates are under **App updates** in the app, with a separate signed feed.
 
 **Updates.** Dynamic checks this repository's `latest.json` shortly after startup and then periodically when automatic checks are enabled. When a newer
 version is available, Settings → Information shows it. Installation starts only after you choose it: the app downloads the installer, verifies its
@@ -260,6 +274,7 @@ minisign signature against the embedded public key, performs the per-user update
 - For conversational AI: a compatible ChatGPT account or a personal Gemini API key. Local commands work without either.
 - For Share file: a phone on the same trusted local network.
 - For Dynamic Companion: a phone or tablet on the same trusted private network; guest networks with client isolation will block it.
+- For the Android app: Android 10 or later and Dynamic 0.10.1 on the PC.
 
 ## Known limitations
 
@@ -268,8 +283,7 @@ minisign signature against the embedded public key, performs the per-user update
 - **Codex hooks.** A real Codex CLI session verified delivery of `SessionStart`, `UserPromptSubmit` and `Stop` on Dynamic 0.8.1. **Settings → AI Agents → Check in Codex** reports detected, enabled and trusted entries separately. In `/hooks`, review definitions that changed since approval. End-to-end use in Codex Desktop and VS Code remains to be tested.
 - **Hook Codex.** Una sessione reale di Codex CLI ha verificato la ricezione di `SessionStart`, `UserPromptSubmit` e `Stop` su Dynamic 0.8.1. **Impostazioni → Agenti AI → Verifica in Codex** distingue le voci rilevate, abilitate e autorizzate. Rivedi in `/hooks` le definizioni cambiate dopo l’approvazione. Restano da verificare Codex Desktop e VS Code.
 - **PawnIO (experimental, optional, off by default) is not yet validated on real hardware.** If you don't use MSI Afterburner or HWiNFO, Dynamic 0.6.3 can read the CPU die temperature through [PawnIO](https://pawnio.eu/), if you installed it yourself: AMD Ryzen Zen–Zen 5 (Tctl/Tdie) and Intel (CPU Package). Dynamic never installs PawnIO and ships none of its modules: only when you press «Predisponi» does it download the pinned official namazso/PawnIO.Modules release from GitHub, used only if the SHA-256 hashes match. Windows asks once to set up a small read-only helper in Program Files and again at each authorization (shown as an unknown publisher: no Authenticode signature). Dynamic itself never runs as administrator. Some anti-cheat software may flag kernel drivers of this kind. MSI Afterburner was verified with live shared-memory data; HWiNFO parsing was verified without completing a live HWiNFO session.
-- **0.10.0 manual checks still pending:** opening a site from a workspace in the default browser, dragging files out of the Shelf, and transfers with physical phones and tablets.
-- **0.10.0, Transfers:** a request with several files can overlap nearby rows when the list is long. Accepting it works.
+- The Android app is distributed as an APK and is not on the Play Store.
 - WhatsApp group and sender details depend on what WhatsApp Web puts in its notifications.
 - Human-voice accuracy, wake-word false positives, suspend/hibernate, screen readers, real-game FPS/frametime, GPU usage and a clean second PC remain unverified.
 - Apple Music was not exercised for real; TIDAL releases its audio output after a few minutes of pause.
@@ -292,6 +306,7 @@ Dynamic is completely free and will stay that way. If you find it useful, you ca
 - [Official website](https://justkoal.github.io/Dynamic-releases/) · [italiano](https://justkoal.github.io/Dynamic-releases/it/)
 - [Latest release and download](https://github.com/JustKoal/Dynamic-releases/releases/latest)
 - [All releases, notes and checksums](https://github.com/JustKoal/Dynamic-releases/releases)
+- [Android app releases](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.10.1)
 - [Update feed (`latest.json`)](https://github.com/JustKoal/Dynamic-releases/releases/latest/download/latest.json)
 
 ---

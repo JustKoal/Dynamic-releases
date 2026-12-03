@@ -32,6 +32,8 @@ The HID++ 2.0 and CPU temperature formats follow public specifications. No code 
 k10temp) or from LibreHardwareMonitor is included. / I formati HID++ 2.0 e della temperatura CPU seguono specifiche pubbliche. Nessun
 codice di progetti GPL o di LibreHardwareMonitor è incluso.
 
+Dynamic Companion for Android includes Kotlin, AndroidX, JSpecify and ZXing under Apache-2.0. Exact runtime versions and attributions are included in the APK assets. / Dynamic Companion per Android include Kotlin, AndroidX, JSpecify e ZXing con licenza Apache-2.0. Versioni e attribuzioni sono negli asset dell’APK.
+
 ## 2. Voice runtime, a separate program / Runtime vocale, programma separato
 
 | Component / Componente | Version | License / Licenza | Text / Testo |

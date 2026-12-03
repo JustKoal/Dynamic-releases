@@ -24,6 +24,10 @@ Al termine, Dynamic compare come una piccola pillola in cima al monitor principa
 
 Dynamic controlla il feed firmato degli aggiornamenti poco dopo l'avvio e poi periodicamente, se i controlli automatici sono attivi. La nuova versione compare in **Impostazioni → Informazioni**: viene scaricata, verificata con la firma minisign e installata solo dopo la tua scelta. Impostazioni, account, note, calendari, dispositivi associati e sessioni di messaggistica vengono conservati.
 
+## App per Android
+
+Scarica l’APK dalla [pagina Download](../../download/#android). Configurazione e aggiornamenti sono nella guida a [Companion](../companion/#app-per-android).
+
 ## Disinstalla
 
 Apri **Impostazioni di Windows → App → App installate**, cerca **Dynamic** e scegli **Disinstalla**.

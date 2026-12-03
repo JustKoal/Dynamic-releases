@@ -25,6 +25,8 @@ icon: wrench
 
 - **The phone can't open the page**: make sure both devices are on the same private network (not a guest network with client isolation), Companion is on, and Windows Firewall allows Dynamic on **Private networks**.
 - **The browser shows a certificate warning**: complete the HTTPS steps in [Dynamic Companion](../companion/), including full trust on iPhone and iPad.
+- **The Android app says the certificate changed**: if you regenerated the certificate, use **Add access** on the PC and scan the new QR code. Otherwise stop and make sure you are on your own network.
+- **The Android app rejects the QR code**: update Dynamic on the PC to 0.10.1 and create a new QR code. Codes expire after two minutes.
 - **My layout disappeared**: each address (IP or `.local`) is a separate site for the browser. Open the address you used before.
 
 ## Audio
