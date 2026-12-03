@@ -22,18 +22,28 @@ node scripts/check-links.mjs   # fails on broken internal links, missing lang/ca
 | Pages | `src/pages/[...lang]/` (English = no prefix, Italian = `it/`) |
 | Design tokens and global styles | `src/styles/global.css` |
 | Screenshots (synthetic data only) | `src/assets/shots/` |
-| Release data (read at build time) | `src/lib/releases.ts`, fallback snapshot `src/data/releases.json` |
+| Release data (read at build time) | `src/lib/releases.ts` + `src/lib/normalize.ts`, fallback snapshot `src/data/releases.json` |
+| Download buttons (Windows and Android, every page) | `src/components/DownloadButtons.astro` |
+| Feature categories | `features.groups` in the dictionaries: every `features.sections` id belongs to one group, or the build fails |
 | Google Search Console verification (keep name and content unchanged) | `public/googlea14030c7174ada9e.html` (skipped by `check-links.mjs`) |
 
 ## Releases
 
-The version, date, installer link, size, SHA-256 and changelog come from the GitHub Releases API **at build time**; the browser never calls the API.
+Windows and Android versions, titles, dates, download links, sizes, SHA-256, the home page "latest release" card and the changelog come from the GitHub Releases API **at build time**; the browser never calls the API.
 Publishing, editing or deleting a release starts the workflow, but the `github-pages` environment currently allows deployments from
 `main` only: the run on the release tag builds and is then rejected. Until a `v*` tag rule is added to that environment, run the
 workflow manually after a release (`gh workflow run website.yml --ref main`). If the API is unreachable, the committed snapshot is used
-(refresh it with `node scripts/update-snapshot.mjs`). The workflow only reads releases: it never changes `latest.json`, installers or signatures.
+(refresh it with `node scripts/update-snapshot.mjs`). The workflow only reads releases: it never changes `latest.json`, `android-feed`, installers or signatures.
+
+- `normalize()` keeps stable `v*` releases (Windows) and `android-v*` pre-releases with an APK (Android): the two versions are independent.
+  Never hard-code a version, date, size or link in the pages. Only "Dynamic 0.10.1 or later", the minimum for the Android app, is fixed text.
+- Release notes need `## Italiano` and `## English`, with a short paragraph and bullets that open with their main point: the home page shows
+  the paragraph and the first sentence of the first three bullets. The title is the part of the release name after " — ".
+- `node scripts/check-releases.mjs` checks these rules.
 
 ## Video
+
+**Do not change videos, posters, subtitles or `Loop`/player code**: every video is updated together after the 1.0.0 release.
 
 Optimised copies live in `public/media/` (about 14 MB in total): the 52-second tour (`dynamic-tour.mp4` H.264 with faststart,
 `dynamic-tour.webm` VP9/Opus, poster and English subtitles `dynamic-tour.en.vtt`), the real-scale hero clip and three muted previews.
