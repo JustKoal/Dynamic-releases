@@ -26,6 +26,7 @@ MPL-2.0. Ognuno è elencato con la versione esatta, accanto al testo della licen
 | Microsoft Visual C++ runtime | MSVC 14 | Microsoft terms / condizioni Microsoft | statically linked / collegato staticamente |
 | `hidapi` (native Windows backend) | 2.6 | MIT | read-only battery level of Logitech devices / lettura della batteria |
 | logitray | 0.4.0 | MIT, Copyright (c) 2026 Ithilias | one adapted function (`src/hid/scanner.rs`) and its tests / una funzione adattata e i relativi test |
+| Simple Icons | — | CC0-1.0 | vector outlines of service marks, used only to identify them; names and marks belong to their owners, no affiliation / tracciati dei marchi dei servizi, usati solo per indicarli; nomi e marchi restano dei titolari, nessuna affiliazione |
 | `qrcodegen` | 1.8 | MIT, Copyright (c) Project Nayuki | local QR codes / codici QR locali |
 
 The HID++ 2.0 and CPU temperature formats follow public specifications. No code from GPL projects (for example LogitechBatteryMonitor,
