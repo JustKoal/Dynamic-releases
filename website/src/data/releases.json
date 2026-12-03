@@ -1,5 +1,26 @@
 [
  {
+  "tag": "v0.10.1",
+  "version": "0.10.1",
+  "name": "Dynamic 0.10.1 — Companion Android",
+  "date": "2026-12-03T01:00:02Z",
+  "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1",
+  "notes": "## Italiano\n\n**Dynamic per Android** è l’app ufficiale di Companion, in APK per Android 10 e versioni successive. Richiede Dynamic Desktop 0.10.1 sulla stessa rete. Companion Web rimane disponibile su iPhone, iPad, Android e browser desktop.\n\n- **Associazione con il QR.** Lo scanner integrato riconosce il codice e avvia il collegamento da solo. Non ci sono certificati da installare: l’app verifica il PC con l’impronta contenuta nel QR e si fida solo di quello. Con il codice manuale confronti l’impronta sui due schermi. Se il certificato cambia, l’app si ferma e chiede una nuova verifica.\n- **Aggiungi accesso.** Sul dispositivo già associato collega l’app alla stessa identità del browser, con dashboard, permessi e personalizzazioni condivisi.\n- **Aggiorna Companion** rilegge dashboard, azioni e trasferimenti dalla schermata corrente. Le scorciatoie personalizzate si riallineano nel Control Deck quando cambia il catalogo o si recupera la connessione.\n- **Trasferimenti** mantiene leggibili le richieste con più file. L’app Android integra il selettore documenti e il menu Condividi.\n- **Aggiornamenti** in **Impostazioni → Informazioni** per Windows e **Aggiornamenti app** su Android. Android richiede le conferme di sistema. Windows SmartScreen può mostrare un avviso per l’installer privo di firma Authenticode. L’updater verifica la firma Minisign.\n\n## English\n\n**Dynamic for Android** is the official Companion app, as an APK for Android 10 and later. It requires Dynamic Desktop 0.10.1 on the same network. Companion Web remains available on iPhone, iPad, Android and desktop browsers.\n\n- **Pairing with the QR code.** The built-in scanner recognizes the code and connects on its own. There is no certificate to install: the app verifies the PC with the fingerprint in the QR code and trusts only that PC. With the manual code you compare the fingerprint on both screens. If the certificate changes, the app stops and asks you to verify it again.\n- **Add access.** On your existing paired device, connect the app to the same identity as the browser, with a shared dashboard, permissions and custom settings.\n- **Refresh Companion** syncs the current screen, actions and transfers. Custom shortcuts update in Control Deck when the catalog changes or the connection returns.\n- **Transfers** keeps multi-file requests readable. The Android app supports the system file picker and Share menu.\n- For **updates**, open **Settings → About** on Windows or **App updates** on Android. Android asks for system confirmation. Windows SmartScreen may warn because the installer lacks an Authenticode signature. The updater verifies its Minisign signature.\n\n| Download | SHA-256 |\n|---|---|\n| Windows 11 x64 | `6c3f6245c30ebc3f402cd5ded6e03b6a6e1889a8bc36ed9df9301caf96ce4bb1` |\n| Android 10+ | `389faf8aef40cdd2a83227cbb61a782adf587d94ab743ea239cbdb081fb0fd07` |\n",
+  "installer": {
+   "name": "Dynamic_0.10.1_x64-setup.exe",
+   "size": 431864748,
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.10.1/Dynamic_0.10.1_x64-setup.exe",
+   "sha256": "6c3f6245c30ebc3f402cd5ded6e03b6a6e1889a8bc36ed9df9301caf96ce4bb1"
+  },
+  "apk": {
+   "name": "Dynamic-Companion_0.10.1.apk",
+   "size": 3632855,
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.10.1/Dynamic-Companion_0.10.1.apk",
+   "sha256": "389faf8aef40cdd2a83227cbb61a782adf587d94ab743ea239cbdb081fb0fd07"
+  },
+  "manifest": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.10.1/latest.json"
+ },
+ {
   "tag": "v0.10.0",
   "version": "0.10.0",
   "name": "Dynamic 0.10.0 — Productivity Update",
