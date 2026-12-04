@@ -63,13 +63,13 @@ a local voice command that sets a timer, Home and themes, ChatGPT/Gemini chat, m
 assistant, productivity tools, messages and devices, and settings. The interface is recreated from the native V7 build with synthetic data.
 Italian titles, original music.
 
-## Latest release: 0.11.1 — Experience Update
+## Latest release: 0.11.2 — Experience Update
 
-**English.** Dynamic opens into an 800×460 panel with a configurable Home. Choose Today, Weather, Clock or no main widget, and hide any of the four quick actions. Talk stays centred and the active destination shows its name. Under **Settings → Phone and tablet**, open a paired device’s permissions, Dashboard and Control Deck, browser and app access or management. The Android app also has a revised start screen for paired PCs. Version 0.11.1 refines 0.11.0 and reaches existing 0.11.0 installs through the automatic update.
+**English.** Dynamic opens into an 800×460 panel with a configurable Home. Choose Today, Weather, Clock or no main widget, and hide any of the four quick actions. The bar has five icons per side with Talk centred, and only the active destination shows its name. Under **Settings → Phone and tablet**, open a paired device’s permissions, Dashboard and Control Deck, browser and app access or management. The Android app also has a revised start screen for paired PCs. Version 0.11.2 balances the bar, aligns Settings with the minimal design and makes the eye animation levels clearly distinct; 0.11.0 and 0.11.1 installs receive it through the automatic update.
 
-**Italiano.** Dynamic si apre in un pannello di 800×460 px con una Home personalizzabile. Puoi scegliere Giornata, Meteo, Orologio o nessun widget principale e nascondere ciascuna azione rapida. Parla resta al centro e la destinazione attiva mostra il proprio nome. In **Impostazioni → Telefono e tablet** puoi aprire autorizzazioni, Dashboard e Control Deck, accessi o gestione del singolo dispositivo. L’app Android ha una schermata iniziale aggiornata per i PC associati. La 0.11.1 rifinisce la 0.11.0 e arriva con l’aggiornamento automatico anche a chi l’ha già installata.
+**Italiano.** Dynamic si apre in un pannello di 800×460 px con una Home personalizzabile. Puoi scegliere Giornata, Meteo, Orologio o nessun widget principale e nascondere ciascuna azione rapida. La barra ha cinque icone per lato con Parla al centro e solo la destinazione attiva mostra il proprio nome. In **Impostazioni → Telefono e tablet** puoi aprire autorizzazioni, Dashboard e Control Deck, accessi o gestione del singolo dispositivo. L’app Android ha una schermata iniziale aggiornata per i PC associati. La 0.11.2 bilancia la barra, uniforma le Impostazioni al design minimal e rende distinguibili i livelli di animazione degli occhi; arriva con l’aggiornamento automatico da 0.11.0 e 0.11.1.
 
-[Windows 0.11.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.1) · [Android 0.11.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.1) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
+[Windows 0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2) · [Android 0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.2) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
 
 ## 0.10.1 — Companion Android
 

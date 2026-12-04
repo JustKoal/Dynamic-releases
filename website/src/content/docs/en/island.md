@@ -9,7 +9,7 @@ icon: panel-top
 
 - Click the island, or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (global by default) to show or hide it.
 - <kbd>Esc</kbd> reduces the open panel. Clicking outside also reduces it. Workspace, Shelf and Transfers stay open while you switch windows.
-- The bottom bar shows Home and up to three pinned destinations. Find the others in **More**. Only the selected tab shows its name. **Talk** stays centred.
+- The bottom bar has five icons per side with **Talk** centred: Home and up to four pinned destinations on the left; **More**, Search, Settings, Expand and the menu on the right. Find the other destinations in **More**. Only the selected tab shows its name.
 - **Expand** shows all destinations and extra controls. **Minimize** returns to the standard 800×460 panel.
 
 ## Compact style and theme

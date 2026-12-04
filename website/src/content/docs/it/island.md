@@ -9,7 +9,7 @@ icon: panel-top
 
 - Fai clic sull'isola, oppure premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (globale di default) per mostrarla o nasconderla.
 - <kbd>Esc</kbd> riduce il pannello aperto. Anche il clic esterno lo riduce. Workspace, Shelf e Trasferimenti restano aperti quando cambi finestra.
-- La barra mostra Home e fino a tre destinazioni fissate. Trovi le altre in **Altro**. Il nome appare solo sulla scheda selezionata. **Parla** resta al centro.
+- La barra ha cinque icone per lato con **Parla** al centro: Home e fino a quattro destinazioni fissate a sinistra; **Altro**, Cerca, Impostazioni, Estendi e il menu a destra. Trovi le altre destinazioni in **Altro**. Il nome appare solo sulla scheda selezionata.
 - **Estendi** mostra tutte le destinazioni e le azioni aggiuntive. **Riduci** torna al pannello standard di 800×460 px.
 
 ## Stile compatto e tema
