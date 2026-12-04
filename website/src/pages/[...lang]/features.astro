@@ -1,60 +1,58 @@
 ---
-import shelfit from "../../assets/shots/v100-shelf-it.webp";
-import shelfen from "../../assets/shots/v100-shelf-en.webp";
-import transferit from "../../assets/shots/v100-transfer-it.webp";
-import transferen from "../../assets/shots/v100-transfer-en.webp";
-import workspacesit from "../../assets/shots/v100-workspaces-it.webp";
-import workspacesen from "../../assets/shots/v100-workspaces-en.webp";
-import paletteit from "../../assets/shots/v100-palette-it.webp";
-import paletteen from "../../assets/shots/v100-palette-en.webp";
-import stopwatchen from "../../assets/shots/v090-stopwatch-en.webp";
-import stopwatchit from "../../assets/shots/v090-stopwatch-it.webp";
-import audioen from "../../assets/shots/v090-audio-en.webp";
-import audioit from "../../assets/shots/v090-audio-it.webp";
+import shelfit from "../../assets/shots/v112-it-dark-shelf.webp";
+import shelfen from "../../assets/shots/v112-en-dark-shelf.webp";
+import transferit from "../../assets/shots/v112-it-dark-share.webp";
+import transferen from "../../assets/shots/v112-en-dark-share.webp";
+import workspacesit from "../../assets/shots/v112-it-dark-workspaces.webp";
+import workspacesen from "../../assets/shots/v112-en-dark-workspaces.webp";
+import paletteit from "../../assets/shots/v112-it-dark-palette.webp";
+import paletteen from "../../assets/shots/v112-en-dark-palette.webp";
+import stopwatchen from "../../assets/shots/v112-en-dark-stopwatch.webp";
+import stopwatchit from "../../assets/shots/v112-it-dark-stopwatch.webp";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Shot from "../../components/Shot.astro";
 import Device from "../../components/Device.astro";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import type { ImageMetadata } from "astro";
-import usageIt from "../../assets/shots/v080-usage-it.webp";
-import usageEn from "../../assets/shots/v080-usage-en.webp";
-import githubIt from "../../assets/shots/v080-github-it.webp";
-import githubEn from "../../assets/shots/v080-github-en.webp";
-import dictationIt from "../../assets/shots/v080-dictation-it.webp";
-import dictationEn from "../../assets/shots/v080-dictation-en.webp";
-import homeIt from "../../assets/shots/v110b-it-home-light.webp";
-import homeEn from "../../assets/shots/v110b-en-home-light.webp";
-import chatIt from "../../assets/shots/v110b-it-chat-dark.webp";
-import chatEn from "../../assets/shots/v110b-en-chat-dark.webp";
-import agents from "../../assets/shots/v7-10-agents.webp";
-import calendar from "../../assets/shots/v7-05-calendar.webp";
-import notesIt from "../../assets/shots/v110b-it-notes-light.webp";
-import notesEn from "../../assets/shots/v110b-en-notes-light.webp";
-import tempo from "../../assets/shots/v7-09-tempo.webp";
-import share from "../../assets/shots/v7-08-share.webp";
-import music from "../../assets/shots/v7-04-music.webp";
-import messages from "../../assets/shots/v7-07-messages.webp";
-import homeBarIt from "../../assets/shots/v110b-it-homebar-dark.webp";
-import homeBarEn from "../../assets/shots/v110b-en-homebar-dark.webp";
-import deckit from "../../assets/shots/v090-deck-it.webp";
-import decken from "../../assets/shots/v090-deck-en.webp";
-import standbyit from "../../assets/shots/v090-standby-it.webp";
-import standbyen from "../../assets/shots/v090-standby-en.webp";
-import androidit from "../../assets/shots/v101-android-setup-it.webp";
-import androiden from "../../assets/shots/v101-android-setup-en.webp";
-import productivityit from "../../assets/shots/v090-productivity-it.webp";
-import productivityen from "../../assets/shots/v090-productivity-en.webp";
-import compact from "../../assets/shots/v7-01-compact.webp";
-import capsule from "../../assets/shots/v7-14-notch-capsule.webp";
-import indicator from "../../assets/shots/v7-15-notch-indicator.webp";
-import notice from "../../assets/shots/v7-13-notice.webp";
-import blue from "../../assets/shots/v7-20-theme-blue.webp";
-import violet from "../../assets/shots/v7-20-theme-violet.webp";
-import green from "../../assets/shots/v7-20-theme-green.webp";
-import sunset from "../../assets/shots/v7-20-theme-sunset.webp";
-import ocean from "../../assets/shots/v7-20-theme-ocean.webp";
-import red from "../../assets/shots/v7-20-theme-red.webp";
+import usageIt from "../../assets/shots/v112-it-dark-usage.webp";
+import usageEn from "../../assets/shots/v112-en-dark-usage.webp";
+import githubIt from "../../assets/shots/v112-it-dark-github.webp";
+import githubEn from "../../assets/shots/v112-en-dark-github.webp";
+import dictationIt from "../../assets/shots/v112-it-dark-dictation.webp";
+import dictationEn from "../../assets/shots/v112-en-dark-dictation.webp";
+import homeIt from "../../assets/shots/v112-it-light-home.webp";
+import homeEn from "../../assets/shots/v112-en-light-home.webp";
+import chatIt from "../../assets/shots/v112-it-dark-chat.webp";
+import chatEn from "../../assets/shots/v112-en-dark-chat.webp";
+import agents from "../../assets/shots/v112-en-dark-agents.webp";
+import calendar from "../../assets/shots/v112-en-dark-calendar.webp";
+import notesIt from "../../assets/shots/v112-it-light-files-notes.webp";
+import notesEn from "../../assets/shots/v112-en-light-files-notes.webp";
+import tempo from "../../assets/shots/v112-en-dark-day.webp";
+import share from "../../assets/shots/v112-en-dark-share.webp";
+import music from "../../assets/shots/v112-en-dark-music.webp";
+import messages from "../../assets/shots/v112-en-dark-messages.webp";
+import homeBarIt from "../../assets/shots/v112-it-dark-homebar.webp";
+import homeBarEn from "../../assets/shots/v112-en-dark-homebar.webp";
+import deckit from "../../assets/shots/v112-companion-deck-it.webp";
+import decken from "../../assets/shots/v112-companion-deck-en.webp";
+import standbyit from "../../assets/shots/v112-companion-standby-landscape-it.webp";
+import standbyen from "../../assets/shots/v112-companion-standby-landscape-en.webp";
+import androidit from "../../assets/shots/v112-android-it-dark.webp";
+import androiden from "../../assets/shots/v112-android-en-light.webp";
+import productivityit from "../../assets/shots/v112-companion-productivity-it.webp";
+import productivityen from "../../assets/shots/v112-companion-productivity-en.webp";
+import compact from "../../assets/shots/v112-compact-premium.webp";
+import capsule from "../../assets/shots/v112-compact-capsule.webp";
+import indicator from "../../assets/shots/v112-compact-indicator.webp";
+import notice from "../../assets/shots/v112-notice.webp";
+import blue from "../../assets/shots/v112-it-dark-theme-blue.webp";
+import violet from "../../assets/shots/v112-it-dark-theme-violet.webp";
+import green from "../../assets/shots/v112-it-dark-theme-green.webp";
+import sunset from "../../assets/shots/v112-it-dark-theme-sunset.webp";
+import ocean from "../../assets/shots/v112-it-dark-theme-ocean.webp";
+import red from "../../assets/shots/v112-it-dark-theme-red.webp";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -86,7 +84,7 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
     { src: tempo, alt: it ? "Tempo: timer, sveglie e promemoria" : "Time: timers, alarms and reminders" },
   ],
   standby: [{ src: it ? standbyit : standbyen, alt: d.companion.gallery[5].alt }],
-  audio: [{ src: it ? audioit : audioen, alt: it ? "Profili audio nel Centro audio con dati dimostrativi" : "Audio Profiles in the Audio center with sample data" }, { src: music, alt: it ? "Musica: copertina, avanzamento e controlli della sessione di Windows" : "Music: cover, timeline and controls for the Windows media session" }],
+  audio: [{ src: music, alt: it ? "Musica con copertina, avanzamento, controlli e volume di Windows" : "Music with cover art, playback controls and Windows volume" }],
   messages: [{ src: messages, alt: it ? "Messaggi: WhatsApp e Telegram in un unico posto, non collegati" : "Messages: WhatsApp and Telegram in one place, shown not connected" }],
 };
 // Portrait phone screenshots are shown in a device frame.

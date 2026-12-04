@@ -13,7 +13,7 @@ Open **Productivity → Shelf**. Drag files, text or links onto the page, use **
 
 ## Transfers
 1. Pair the device with [Companion](../companion/) over HTTPS.
-2. Under **Settings → Companion**, grant the device the **Transfers** permission.
+2. Under **Settings → Phone and tablet**, grant the device the **Transfers** permission.
 3. On the PC, open **Productivity → Transfers** and choose the device and files. On the phone, use the Transfers button in the page header.
 
 Every arrival asks for confirmation on the receiving device. A transfer holds up to 50 files, 4 GB per file and 8 GB in total. If the connection drops, no partial files remain on the PC and you can try again. Reloading the Companion page means choosing the files on the phone again. For a device that is not paired, use **With a QR code, no pairing**.

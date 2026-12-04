@@ -10,11 +10,11 @@ icon: panel-top
 - Click the island, or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (global by default) to show or hide it.
 - <kbd>Esc</kbd> reduces the open panel. Clicking outside also reduces it. Workspace, Shelf and Transfers stay open while you switch windows.
 - The bottom bar has five icons per side with **Talk** centred: Home and up to four pinned destinations on the left; **More**, Search, Settings, Expand and the menu on the right. Find the other destinations in **More**. Only the selected tab shows its name.
-- **Expand** shows all destinations and extra controls. **Minimize** returns to the standard 800×460 panel.
+- **Expand** shows all destinations, agent sessions when monitoring is enabled and recent messages for enabled services. Scroll the expanded section on smaller screens. **Minimize** returns to the standard 800×460 panel.
 
 ## Compact style and theme
 
-In **Settings → Appearance and Home**:
+In **Settings → Appearance**:
 
 - **Island shape**: Premium, Capsule, Indicator or Adaptive, which changes width with the activities in progress.
 - **Themes**: twelve themes, namely Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite and Glass. Glass is translucent when Windows **Transparency effects** are on; with them off it uses an opaque grey.

@@ -22,7 +22,7 @@ You can reopen it at any time from **Settings → General → Reopen the guided 
 
 1. **AI**: connect ChatGPT or Gemini in **Settings → AI and Chat** (see [AI integrations](../ai/)).
 2. **Voice**: pick your microphone and download Parakeet Ultra in **Settings → Voice** (see [Voice assistant](../voice/)).
-3. **Look**: choose a theme and a compact style in **Settings → Appearance and Home** (see [The island](../island/)).
+3. **Look**: choose a theme and a compact style in **Settings → Appearance** (see [The island](../island/)).
 4. **Start with Windows**: turn it on in **Settings → General → Start with Windows** if you want Dynamic always available.
 
 > Choose English or Italian in the setup wizard or in **Settings → General → Language**.

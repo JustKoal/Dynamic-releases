@@ -43,12 +43,9 @@ workflow manually after a release (`gh workflow run website.yml --ref main`). If
 
 ## Video
 
-**Do not change videos, posters, subtitles or `Loop`/player code**: every video is updated together after the 1.0.0 release.
-
-Optimised copies live in `public/media/` (about 14 MB in total): the 52-second tour (`dynamic-tour.mp4` H.264 with faststart,
-`dynamic-tour.webm` VP9/Opus, poster and English subtitles `dynamic-tour.en.vtt`), the real-scale hero clip and three muted previews.
+Optimised copies live in `public/media/`. The 68-second tour has an H.264 faststart version, a VP9/Opus version, a poster and English subtitles. The site also includes the full presentation, the real-scale hero clip and three muted previews.
 They are generated from the promo project's renders with its `scripts/web-media.mjs` (Remotion's bundled ffmpeg, no installs);
-the originals are not committed. The full 2-minute spot stays a release asset of v0.3.1.
+the original exports stay in the promo project. The historical 0.3.1 presentation remains attached to its original release.
 
 Playback rules: the tour never autoplays (`preload="none"`, native controls after the first click); previews load only when visible,
 play muted, pause off-screen or in a background tab, and stay on their poster with `prefers-reduced-motion` or Save-Data

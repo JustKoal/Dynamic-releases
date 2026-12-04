@@ -1,6 +1,69 @@
 {
  "releases": [
   {
+   "tag": "v0.11.2",
+   "version": "0.11.2",
+   "name": "Dynamic 0.11.2",
+   "title": "",
+   "date": "2026-12-04T15:51:06Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2",
+   "notes": "## Italiano\r\n\r\n**Dynamic 0.11.2** completa il design minimal della 0.11 e arriva in automatico a chi ha la 0.11.0 o la 0.11.1.\r\n\r\n- **Barra bilanciata.** Cinque icone per lato con Parla al centro: Home e quattro destinazioni a scelta a sinistra; Altro, Cerca, Impostazioni, Estendi e il menu a destra. Il nome compare sotto la sola scheda attiva, senza spostare le altre icone.\r\n- **Impostazioni e menu Altro** usano le stesse icone circolari della Home, con tipografia e selezione più leggere.\r\n- **Home estesa.** Le sezioni non si sovrappongono più: Tutte le destinazioni occupa tutta la larghezza, le altre sezioni si affiancano e scorrono quando lo spazio non basta.\r\n- **Animazioni degli occhi.** Minime, Normali e Dinamiche ora si distinguono chiaramente: sobrie, naturali, espressive. La scelta vale anche per gli avatar robot e fuocherello, senza animazioni continue in più.\r\n- **Da sapere.** Windows SmartScreen può mostrare un avviso perché l’installer non ha firma Authenticode; l’updater ne verifica la firma Minisign.\r\n\r\nAggiorna da **Impostazioni** su Windows e da **Aggiornamenti app** su Android 10 o successivo.\r\n\r\n## English\r\n\r\n**Dynamic 0.11.2** completes the 0.11 minimal design and installs automatically over 0.11.0 and 0.11.1.\r\n\r\n- **Balanced bar.** Five icons per side with Talk centred: Home and four destinations of your choice on the left; More, Search, Settings, Expand and the menu on the right. The label appears only under the active tab, without shifting the other icons.\r\n- **Settings and the More menu** use the Home’s round icons, with lighter type and selection.\r\n- **Expanded Home.** Sections no longer overlap: All destinations spans the full width, the other sections sit side by side and scroll when space runs out.\r\n- **Eye animations.** Minimal, Normal and Dynamic are now clearly distinct: restrained, natural, expressive. The choice also applies to the robot and wisp avatars, with no extra continuous animation.\r\n- **Good to know.** Windows SmartScreen may warn because the installer has no Authenticode signature; the updater verifies its Minisign signature.\r\n\r\nUpdate from **Settings** on Windows and from **App updates** on Android 10 or later.\r\n",
+   "installer": {
+    "name": "Dynamic_0.11.2_x64-setup.exe",
+    "size": 432277683,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.2/Dynamic_0.11.2_x64-setup.exe",
+    "sha256": "6453084ef42b1e63ee9ba286df4f8b3ccace2a5bce7013ff561723898e4d5665"
+   },
+   "apk": {
+    "name": "Dynamic-Companion_0.11.2.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.2/Dynamic-Companion_0.11.2.apk",
+    "sha256": "2da80358eb80555b4f01b56e28c092f1391e6e8da38d8526799638f20e53ee65"
+   }
+  },
+  {
+   "tag": "v0.11.1",
+   "version": "0.11.1",
+   "name": "Dynamic 0.11.1",
+   "title": "",
+   "date": "2026-12-04T14:57:30Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.1",
+   "notes": "## Italiano\n\n**Dynamic 0.11.1** rifinisce la 0.11.0 Experience Update e arriva in automatico anche a chi l’ha già installata.\n\n- **Home di 800×460 px.** Scegli Giornata, Meteo, Orologio o nessun widget principale e nascondi le singole azioni rapide. Parla resta al centro della barra; la Home estesa raccoglie tutte le destinazioni.\n- **Correzioni.** Etichette selezionate più leggibili, nessuna sovrapposizione nelle Note, Chat AI che si apre dall’inizio. Workspace, Shelf e Trasferimenti restano aperti quando passi a un’altra finestra.\n- **Companion.** Quando concedi «Azioni rapide» a un dispositivo, la pagina già aperta si aggiorna subito. Per revocare un singolo accesso serve una conferma.\n- **Backup.** La personalizzazione della Home entra nel backup.\n- **Da sapere.** Windows SmartScreen può mostrare un avviso perché l’installer non ha firma Authenticode; l’updater ne verifica la firma Minisign.\n\nAggiorna da **Impostazioni** su Windows e da **Aggiornamenti app** su Android 10 o successivo.\n\n## English\n\n**Dynamic 0.11.1** refines the 0.11.0 Experience Update and installs automatically over 0.11.0.\n\n- **800×460 Home.** Choose Today, Weather, Clock or no main widget, and hide individual quick actions. Talk stays centred in the bar; the expanded Home lists every destination.\n- **Fixes.** More legible selected labels, no overlap in Notes, and the AI chat opens from the start. Workspaces, Shelf and Transfers stay open when you switch windows.\n- **Companion.** When you grant Quick actions to a device, an open page updates immediately. Revoking a single access now asks for confirmation.\n- **Backup.** Home customisation is included in backups.\n- **Good to know.** Windows SmartScreen may warn because the installer has no Authenticode signature; the updater verifies its Minisign signature.\n\nUpdate from **Settings** on Windows and from **App updates** on Android 10 or later.\n",
+   "installer": {
+    "name": "Dynamic_0.11.1_x64-setup.exe",
+    "size": 432289619,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.1/Dynamic_0.11.1_x64-setup.exe",
+    "sha256": "15d0f89acc7fad0475a4ebe0b058d3881b85da7c55cf885fe62c1e63c483c040"
+   },
+   "apk": {
+    "name": "Dynamic-Companion_0.11.1.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.1/Dynamic-Companion_0.11.1.apk",
+    "sha256": "2f7319de2db477dcecda08c9688d3185c70bf527db858a4cc1830bd61adae659"
+   }
+  },
+  {
+   "tag": "v0.11.0",
+   "version": "0.11.0",
+   "name": "Dynamic 0.11.0 — Experience Update",
+   "title": "Experience Update",
+   "date": "2026-12-03T22:19:21Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.0",
+   "notes": "## Italiano\n\n**Dynamic 0.11.0 — Experience Update** rinnova l’aspetto e l’uso di Dynamic su Windows, Companion Web e Android, senza togliere funzioni. Temi, forme, avatar e preferenze restano.\n\n- **Dynamic Signature.** Isola, avvisi, voce e pannello condividono la stessa superficie e seguono il tema. Tasti colorati in tre palette, modo chiaro, scuro o automatico.\n- **Home e navigazione.** Una Home più essenziale e otto destinazioni con icona e nome. Le barre personalizzate si convertono da sole.\n- **Giornata e Musica.** Appuntamenti, timer, sveglie e Focus in un’unica pagina. Volumi per app e uscita audio insieme.\n- **Impostazioni e ricerca.** Sei capitoli con anteprime e ricerca raggruppata. Le opzioni tecniche sono in «Avanzate».\n- **Telefono.** «Collega telefono» mostra subito il QR. Companion ha tasti più grandi e nomi chiari; l’app Android ha una nuova schermata iniziale.\n- **Da sapere.** Con più monitor, o con il rilevamento dello schermo intero disattivato, la prima apertura del pannello dopo l’avvio può essere meno fluida. Windows SmartScreen può mostrare un avviso perché l’installer non ha firma Authenticode; l’updater ne verifica la firma Minisign.\n\nAggiorna da **Impostazioni** su Windows e da **Aggiornamenti app** su Android 10 o successivo.\n\n## English\n\n**Dynamic 0.11.0 — Experience Update** refreshes how Dynamic looks and works on Windows, Companion Web and Android, with no features removed. Your themes, shapes, avatars and preferences stay.\n\n- **Dynamic Signature.** The island, notices, voice and panel share one surface that follows your theme. Colorful keys in three palettes, with light, dark or automatic mode.\n- **Home and navigation.** A simpler Home and eight destinations with icon and name. Custom bars convert automatically.\n- **Day and Music.** Appointments, timers, alarms and Focus on one page. Per-app volumes and audio output together.\n- **Settings and search.** Six chapters with previews and grouped search. Technical options are under “Advanced”.\n- **Phone.** “Connect phone” shows the QR code right away. Companion has larger keys and clear names; the Android app has a new start screen.\n- **Good to know.** With multiple monitors, or with fullscreen detection turned off, the first panel opening after startup may be less smooth. Windows SmartScreen may warn because the installer lacks an Authenticode signature; the updater verifies its Minisign signature.\n\nUpdate from **Settings** on Windows and from **App updates** on Android 10 or later.\n\n| Download | SHA-256 |\n|---|---|\n| Windows 11 x64 | `29979c14539fb332d9ce00b5d1ac8b4bb3d0dc6b510376ed39bdac13dd4c27da` |\n| Android 10+ | `61f17cadc55bfa953b2da3a6d72361fd2981ba4ef5d2186bb2731c90761ce613` |\n",
+   "installer": {
+    "name": "Dynamic_0.11.0_x64-setup.exe",
+    "size": 432265868,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.0/Dynamic_0.11.0_x64-setup.exe",
+    "sha256": "29979c14539fb332d9ce00b5d1ac8b4bb3d0dc6b510376ed39bdac13dd4c27da"
+   },
+   "apk": {
+    "name": "Dynamic-Companion_0.11.0.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.0/Dynamic-Companion_0.11.0.apk",
+    "sha256": "61f17cadc55bfa953b2da3a6d72361fd2981ba4ef5d2186bb2731c90761ce613"
+   }
+  },
+  {
    "tag": "v0.10.1",
    "version": "0.10.1",
    "name": "Dynamic 0.10.1 — Companion Android",
@@ -608,6 +671,42 @@
   }
  ],
  "android": [
+  {
+   "tag": "android-v0.11.2",
+   "version": "0.11.2",
+   "date": "2026-12-04T15:51:40Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.2",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.2.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.2/Dynamic-Companion_0.11.2.apk",
+    "sha256": "2da80358eb80555b4f01b56e28c092f1391e6e8da38d8526799638f20e53ee65"
+   }
+  },
+  {
+   "tag": "android-v0.11.1",
+   "version": "0.11.1",
+   "date": "2026-12-04T14:56:46Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.1",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.1.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.1/Dynamic-Companion_0.11.1.apk",
+    "sha256": "2f7319de2db477dcecda08c9688d3185c70bf527db858a4cc1830bd61adae659"
+   }
+  },
+  {
+   "tag": "android-v0.11.0",
+   "version": "0.11.0",
+   "date": "2026-12-03T22:19:19Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.0",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.0.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.0/Dynamic-Companion_0.11.0.apk",
+    "sha256": "61f17cadc55bfa953b2da3a6d72361fd2981ba4ef5d2186bb2731c90761ce613"
+   }
+  },
   {
    "tag": "android-v0.10.1",
    "version": "0.10.1",

@@ -9,7 +9,7 @@ Companion is a web page served by Dynamic on your PC and opened in the browser o
 
 ## Turn it on and pair
 
-1. On the PC, open **Settings → Companion** and turn it on. The first time, Windows Firewall may ask for access: allow **Private networks**.
+1. On the PC, open **Settings → Phone and tablet** and turn it on. The first time, Windows Firewall may ask for access: allow **Private networks**.
 2. On the phone or tablet, scan the QR code, or open the address shown and type the six-digit code. Codes expire after two minutes and work once.
 3. The dashboard opens. Keep using the same address (the IP or `<pc-name>.local`) to keep your pairing and layout: for the browser each address is a different site.
 
@@ -20,10 +20,10 @@ Companion is a web page served by Dynamic on your PC and opened in the browser o
 You need Android 10 or later and Dynamic 0.10.1 or later on the PC.
 
 1. Download the APK from the [Download page](../../download/#android) and install it.
-2. On the PC, open **Settings → Companion** and choose **Connect phone**. If you already use Companion in a browser on that phone, open **Access** on that device and choose **Reconnect**: the dashboard, permissions and custom settings stay shared.
+2. On the PC, open **Settings → Phone and tablet** and choose **Connect phone**. If you already use Companion in a browser on that phone, open **Access** on that device and choose **Reconnect**: the dashboard, permissions and custom settings stay shared.
 3. In the app, tap **Scan QR code** and point the camera at the code. Pairing starts on its own. There is no certificate to install.
 
-**Without the camera**: enter the secure address and the six-digit code. The app shows the certificate fingerprint. Confirm only if it matches the one in **Settings → Companion** on the PC.
+**Without the camera**: enter the secure address and the six-digit code. The app shows the certificate fingerprint. Confirm only if it matches the one in **Settings → Phone and tablet** on the PC.
 
 The app trusts only the certificate of the paired PC. If the certificate changes, for example after regenerating it, the app disconnects and asks you to verify it again: use **Reconnect** and scan the new QR code. Send files and links to Transfers from the Android Share menu. Check for new versions under **App updates**. Android always asks for confirmation.
 
@@ -33,7 +33,7 @@ Remote controls need HTTPS. Dynamic creates a local certificate authority (CA) t
 
 **iPhone and iPad**
 
-1. On the PC, open **Settings → Companion → Set up iPhone or iPad** and scan the QR code.
+1. On the PC, open **Settings → Phone and tablet → Set up iPhone or iPad** and scan the QR code.
 2. In Safari, download the profile. It contains only the public certificate.
 3. In **Settings → Profile Downloaded**, compare the SHA-256 fingerprint with the one shown on the PC, then install.
 4. Go to **General → About → Certificate Trust Settings** and enable full trust for your PC's Dynamic CA ([Apple guide](https://support.apple.com/en-us/102390)).
@@ -48,13 +48,13 @@ Tapping through a browser warning does not create lasting trust. Dynamic never i
 From the HTTPS page, use **Share → Add to Home Screen** in Safari, or **Add to Home screen** from the Chrome menu on Android. A shortcut created earlier may keep the old icon.
 
 ## Pages and widgets
-Open the page selector and create a dashboard, starting from a Gaming, Developer, Audio, Productivity or PC Control template if you like. In edit mode, rearrange, resize and stack widgets. Use import and export to transfer configurations. On the PC, open **Settings → Companion** to manage paired dashboards. With the same browser and address, an old layout becomes the first Dashboard page.
+Open the page selector and create a dashboard, starting from a Gaming, Developer, Audio, Productivity or PC Control template if you like. In edit mode, rearrange, resize and stack widgets. Use import and export to transfer configurations. On the PC, open **Settings → Phone and tablet** to manage paired dashboards. With the same browser and address, an old layout becomes the first Dashboard page.
 
 ## Control Deck and permissions
-Add buttons and folders in the **Control Deck** widget. On the PC, choose which actions each device can run. Volume, microphone, timers and other protected controls require HTTPS and the corresponding permissions. Apps, folders and sites appear only as PC-approved shortcuts. Revoke access in **Settings → Companion**.
+Add buttons and folders in the **Control Deck** widget. On the PC, choose which actions each device can run. Volume, microphone, timers and other protected controls require HTTPS and the corresponding permissions. Apps, folders and sites appear only as PC-approved shortcuts. Revoke access in **Settings → Phone and tablet**.
 
 ## Custom actions on the dashboard
-On the PC, open **Settings → Companion → Custom actions**, create a shortcut to an app, folder or site and choose the devices. On the dashboard use **Add → Custom actions**. Granted workspaces and audio profiles are there too. You can change name, icon, colour and size. Changes made on the PC arrive without pairing again. A deleted or revoked action stays disabled until you remove it.
+On the PC, open **Settings → Phone and tablet → Custom actions**, create a shortcut to an app, folder or site and choose the devices. On the dashboard use **Add → Custom actions**. Granted workspaces and audio profiles are there too. You can change name, icon, colour and size. Changes made on the PC arrive without pairing again. A deleted or revoked action stays disabled until you remove it.
 
 ## Several accesses for one device
 A device can have up to four accesses, such as the browser and the app added to the Home screen. Each one is revoked on its own. From the PC you can add an access with a QR code, code or address, and merge two entries for the same device: only the permissions they share remain.

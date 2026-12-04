@@ -22,7 +22,7 @@ Puoi riaprirla in qualsiasi momento da **Impostazioni → Generale → Riapri la
 
 1. **AI**: collega ChatGPT o Gemini in **Impostazioni → AI e Chat** (vedi [Integrazioni AI](../ai/)).
 2. **Voce**: scegli il microfono e scarica Parakeet Ultra in **Impostazioni → Voce** (vedi [Assistente vocale](../voice/)).
-3. **Aspetto**: scegli tema e stile compatto in **Impostazioni → Aspetto e Home** (vedi [L'isola](../island/)).
+3. **Aspetto**: scegli tema e stile compatto in **Impostazioni → Aspetto** (vedi [L'isola](../island/)).
 4. **Avvio con Windows**: attivalo in **Impostazioni → Generale → Avvio con Windows** se vuoi Dynamic sempre disponibile.
 
 La pagina **Panoramica** delle Impostazioni mostra ciò che manca ancora, per esempio un provider AI non collegato.

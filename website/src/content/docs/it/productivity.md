@@ -13,7 +13,7 @@ Apri **Produttività → Shelf**. Trascina file, testi o link nella pagina, usa 
 
 ## Trasferimenti
 1. Associa il dispositivo a [Companion](../companion/) tramite HTTPS.
-2. In **Impostazioni → Companion** concedi al dispositivo il permesso **Trasferimenti**.
+2. In **Impostazioni → Telefono e tablet** concedi al dispositivo il permesso **Trasferimenti**.
 3. Sul PC apri **Produttività → Trasferimenti**, scegli il dispositivo e i file. Sul telefono usa il pulsante Trasferimenti nell’intestazione della pagina.
 
 Ogni arrivo chiede conferma sul dispositivo che riceve. Un invio contiene fino a 50 file, 4 GB per file e 8 GB in totale. Se la connessione cade, sul PC non restano file parziali e puoi riprovare. Ricaricando la pagina di Companion i file scelti sul telefono vanno selezionati di nuovo. Per un dispositivo non associato usa **Con un QR, senza associare**.

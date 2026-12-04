@@ -13,20 +13,20 @@ import heroPoster from "../../assets/media/hero-island.webp";
 import themesPoster from "../../assets/media/clip-themes.webp";
 import chatPoster from "../../assets/media/clip-chat.webp";
 import musicPoster from "../../assets/media/clip-music.webp";
-import tempo from "../../assets/shots/v7-09-tempo.webp";
-import compact from "../../assets/shots/v7-01-compact.webp";
-import capsule from "../../assets/shots/v7-14-notch-capsule.webp";
-import indicator from "../../assets/shots/v7-15-notch-indicator.webp";
-import agents from "../../assets/shots/v7-10-agents.webp";
-import androidIt from "../../assets/shots/v101-android-setup-it.webp";
-import androidEn from "../../assets/shots/v101-android-setup-en.webp";
-import dashIt from "../../assets/shots/v100-dashboard-it.webp";
-import dashEn from "../../assets/shots/v100-dashboard-en.webp";
-import hw from "../../assets/shots/companion-hw.webp";
-import tabletit from "../../assets/shots/v090-tablet-it.webp";
-import tableten from "../../assets/shots/v090-tablet-en.webp";
-import productivityit from "../../assets/shots/v090-productivity-it.webp";
-import productivityen from "../../assets/shots/v090-productivity-en.webp";
+import tempo from "../../assets/shots/v112-en-dark-day.webp";
+import compact from "../../assets/shots/v112-compact-premium.webp";
+import capsule from "../../assets/shots/v112-compact-capsule.webp";
+import indicator from "../../assets/shots/v112-compact-indicator.webp";
+import agents from "../../assets/shots/v112-en-dark-agents.webp";
+import androidIt from "../../assets/shots/v112-android-it-dark.webp";
+import androidEn from "../../assets/shots/v112-android-en-light.webp";
+import dashIt from "../../assets/shots/v112-companion-dashboard-it.webp";
+import dashEn from "../../assets/shots/v112-companion-dashboard-en.webp";
+import hw from "../../assets/shots/v112-companion-hw.webp";
+import tabletit from "../../assets/shots/v112-companion-tablet-it.webp";
+import tableten from "../../assets/shots/v112-companion-tablet-en.webp";
+import productivityit from "../../assets/shots/v112-companion-productivity-it.webp";
+import productivityen from "../../assets/shots/v112-companion-productivity-en.webp";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -37,7 +37,7 @@ const { windows: latest, exe, android } = await getDownloads();
 const news = highlightsHtml(latest.notes, lang, 3);
 const abs = (p: string) => new URL(asset(p), Astro.site).href;
 const tourPoster = versioned("media/dynamic-tour-poster.webp");
-const FULL_VIDEO = "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4";
+const FULL_VIDEO = versioned("media/dynamic-promo-1080p.mp4");
 const loopLabels = { pauseLabel: h.pause, playLabel: h.play };
 
 // Verified benchmark (also on the Performance page). Memory bar uses the upper bound of the 177–190 MB range.
@@ -61,7 +61,7 @@ const jsonLd = {
       downloadUrl: exe.url,
       fileSize: `${Math.round(exe.size / 1e6)} MB`,
       url: new URL(url(lang), Astro.site).href,
-      image: abs("og-en.png"),
+      image: new URL(versioned(`og-${lang}.png`), Astro.site).href,
       inLanguage: ["en", "it"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       author: { "@type": "Person", name: "JustKoal", url: "https://github.com/JustKoal" },
@@ -83,12 +83,11 @@ const jsonLd = {
     }] : []),
     {
       "@type": "VideoObject",
-      name: it ? "Dynamic per Windows — tour di 52 secondi" : "Dynamic for Windows — 52-second tour",
+      name: it ? "Dynamic per Windows e Android" : "Dynamic for Windows and Android",
       description: h.demoSub,
       thumbnailUrl: [abs("media/dynamic-tour-poster.webp")],
-      // Prima pubblicazione del tour da 52 s: push del commit 79ad5fc (player nel README), evento GitHub 2026-11-16T20:03:28Z.
-      uploadDate: "2026-11-16T21:03:28+01:00",
-      duration: "PT52S",
+      uploadDate: latest.date,
+      duration: "PT1M8S",
       contentUrl: abs("media/dynamic-tour.mp4"),
       inLanguage: "it",
     },
@@ -162,7 +161,7 @@ const jsonLd = {
         <button class="play-big" type="button" data-play-tour>
           <span class="play-cta">
             <span class="play-ring"><Icon name="play" size={30} /></span>
-            <span class="play-label">{h.demoPlay}<span class="muted"> · 0:52</span></span>
+            <span class="play-label">{h.demoPlay}<span class="muted"> · 1:12</span></span>
           </span>
         </button>
       </div>
@@ -216,7 +215,7 @@ const jsonLd = {
             <h3 class="h3">{h.bento.ai.title}</h3>
             <p>{h.bento.ai.text}</p>
           </div>
-          <Loop name="clip-chat" poster={chatPoster} alt={it ? "Chat AI di Dynamic che riassume un file di testo allegato" : "Dynamic's AI chat summarising an attached text file"} sizes="(max-width: 900px) 92vw, 560px" class="tile-media" {...loopLabels} />
+          <Loop name="clip-chat" poster={chatPoster} alt={it ? "Chat AI di Dynamic: ChatGPT scrive un messaggio su richiesta" : "Dynamic AI Chat: ChatGPT drafts a message on request"} sizes="(max-width: 900px) 92vw, 560px" class="tile-media" {...loopLabels} />
         </article>
 
         <article class="tile t-agents reveal">

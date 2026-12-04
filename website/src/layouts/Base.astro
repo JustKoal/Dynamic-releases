@@ -4,7 +4,7 @@ import fontLatin from "../../node_modules/@fontsource-variable/inter/files/inter
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import Icon from "../components/Icon.astro";
-import { t, url, alternates, asset, type Lang, LANGS } from "../i18n";
+import { t, url, alternates, asset, versioned, type Lang, LANGS } from "../i18n";
 import { REPO_URL, RELEASES_URL, SUPPORT_URL } from "../lib/releases";
 
 interface Props {
@@ -23,7 +23,7 @@ const alt = alternates(path);
 const site = Astro.site!;
 const canonical = new URL(alt[lang], site).href;
 const fullTitle = title ? `${title} · Dynamic` : d.site.title;
-const og = new URL(asset(ogImage ?? `og-${lang}.png`), site).href;
+const og = new URL(ogImage ? asset(ogImage) : versioned(`og-${lang}.png`), site).href;
 const other = LANGS.find((l) => l !== lang)!;
 const switchHref = noindex ? url(other) : alt[other]; // the 404 page has no translated twin
 const gsc = process.env.GOOGLE_SITE_VERIFICATION; // optional, set as a repository variable for Search Console

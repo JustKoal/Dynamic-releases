@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/banners/dynamic-readme-banner.webp" alt="Dynamic. Your desktop. Smarter. Simpler. Connected. The compact island, the Home panel and Dynamic Companion on a phone" width="838">
+  <img src="docs/assets/banners/dynamic-readme-banner-0112.webp" alt="Dynamic. Your desktop. Smarter. Simpler. Connected. The compact island, the Home panel and Dynamic Companion on a phone" width="838">
 </h1>
 
 <p align="center">
@@ -52,16 +52,11 @@ sent to the AI provider you choose.
 
 ## Video di presentazione
 
-https://github.com/user-attachments/assets/b37ec616-2c2f-47a2-8128-6f80117dc915
+[Watch the 68-second tour with English subtitles](https://justkoal.github.io/Dynamic-releases/#demo) · [Guarda il video in italiano](https://justkoal.github.io/Dynamic-releases/it/#demo) · [Full presentation, 2 min 53 s](https://justkoal.github.io/Dynamic-releases/media/dynamic-promo-1080p.mp4)
 
-<p align="center">
-  <a href="https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4"><b>⬇️ Full presentation video (2 min 9 s)</b></a>: 1920 × 1080 · 60 fps · MP4, 48.9 MB, attached to the v0.3.1 release
-</p>
+The Dynamic 0.11.2 tour opens the 800×460 Home at real scale on a Windows 11 desktop. It shows a local voice timer, themes, AI Chat, music controls, coding agents and the Android app with its Dashboard and Control Deck. The full presentation also covers offline dictation, messages, workspaces, Shelf and transfers. Italian titles, English subtitles for the tour, original music and demo data.
 
-A tour of Dynamic 0.3.1 (the player above is a 52-second cut): Dynamic at real size on a Windows 11 desktop, the island opening,
-a local voice command that sets a timer, Home and themes, ChatGPT/Gemini chat, music and Share file by QR. The full video also covers the offline voice
-assistant, productivity tools, messages and devices, and settings. The interface is recreated from the native V7 build with synthetic data.
-Italian titles, original music.
+[Historical presentation for 0.3.1](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
 ## Latest release: 0.11.2 — Experience Update
 
@@ -79,7 +74,7 @@ Italian titles, original music.
 
 [Release notes / Note di rilascio](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1) · [App and guide](https://justkoal.github.io/Dynamic-releases/android/) · [App e guida](https://justkoal.github.io/Dynamic-releases/it/android/)
 
-<p align="center"><img src="website/src/assets/shots/v101-android-setup-en.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
+<p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
 **Earlier releases / Versioni precedenti**
 
@@ -94,35 +89,36 @@ The full history is in [What’s new](https://justkoal.github.io/Dynamic-release
 
 ## Screenshots
 
-All screenshots are taken from the native Windows build with a separate test profile and synthetic data (test media player, sample calendar, sample
-agent sessions). No personal account, conversation or device appears.
+Windows screenshots use an isolated build with demo data. The Companion Web gallery uses a demonstration dashboard and the Android pairing screen comes from the signed app running in an emulator.
 
 | | |
 |---|---|
-| ![Home](docs/assets/screenshots/v110b-en-home-light.webp)<br>**Home** with Today and quick actions | ![AI chat](docs/assets/screenshots/v110b-en-chat-dark.webp)<br>**AI chat** with local command suggestions |
-| ![Music](docs/assets/screenshots/v7-04-music.webp)<br>**Music** → Windows media sessions with cover, timeline and volume | ![Calendar](docs/assets/screenshots/v7-05-calendar.webp)<br>**Calendar** → read-only ICS feeds, month and agenda |
-| ![Notes](docs/assets/screenshots/v110b-en-notes-light.webp)<br>**Notes** → local, searchable, autosaved | ![Messages](docs/assets/screenshots/v7-07-messages.webp)<br>**Messages** → WhatsApp and Telegram in one place (shown not connected) |
-| ![Share file](docs/assets/screenshots/v7-08-share.webp)<br>**Share file** → send a file from the PC to your phone on the local network with a QR code | ![Time](docs/assets/screenshots/v7-09-tempo.webp)<br>**Time** → timers, alarms and reminders |
-| ![Coding agents](docs/assets/screenshots/v7-10-agents.webp)<br>**Coding agents** → Claude Code and Codex sessions, observation only | ![Settings](docs/assets/screenshots/v7-11-settings.webp)<br>**Settings** → categories and search on the left, content on the right |
-| ![Home and bar](docs/assets/screenshots/v110b-en-homebar-dark.webp)<br>**Home and bar** with widget, quick actions and navigation choices | ![Notification](docs/assets/screenshots/v7-13-notice.webp)<br>**Notifications** → events appear directly in the compact island |
+| ![Home](website/src/assets/shots/v112-en-light-home.webp)<br>**Home** with Today and quick actions | ![AI chat](website/src/assets/shots/v112-en-dark-chat.webp)<br>**AI chat** with local command suggestions |
+| ![Music](website/src/assets/shots/v112-en-dark-music.webp)<br>**Music** → Windows media sessions with cover, timeline and volume | ![Calendar](website/src/assets/shots/v112-en-dark-calendar.webp)<br>**Calendar** → read-only ICS feeds, month and agenda |
+| ![Notes](website/src/assets/shots/v112-en-light-files-notes.webp)<br>**Notes** → local, searchable, autosaved | ![Messages](website/src/assets/shots/v112-en-dark-messages.webp)<br>**Messages** → recent WhatsApp and Telegram messages with demo data |
+| ![Transfers](website/src/assets/shots/v112-en-dark-share.webp)<br>**Transfers** → send files and text between the PC and a paired device | ![Today](website/src/assets/shots/v112-en-dark-day.webp)<br>**Today** → the timeline, appointments and quick timers |
+| ![Coding agents](website/src/assets/shots/v112-en-dark-agents.webp)<br>**Coding agents** → Claude Code and Codex sessions, observation only | ![Settings](website/src/assets/shots/v112-en-dark-settings.webp)<br>**Settings** → categories and search on the left, content on the right |
+| ![Home and bar](website/src/assets/shots/v112-en-dark-homebar.webp)<br>**Home and bar** with widget, quick actions and navigation choices | ![Notification](website/src/assets/shots/v112-notice.webp)<br>**Notifications** → events appear directly in the compact island |
+
+![Expanded Home with destinations, agent sessions and recent demo messages](website/src/assets/shots/v112-en-dark-expanded.webp)
 
 ### Search and productivity
 
 | Command Palette | Workspaces | Shelf | Transfer |
 | --- | --- | --- | --- |
-| ![Command Palette with sample files](website/src/assets/shots/v100-palette-en.webp) | ![Sample workspaces](website/src/assets/shots/v100-workspaces-en.webp) | ![Shelf with sample items](website/src/assets/shots/v100-shelf-en.webp) | ![Transfers with sample data](website/src/assets/shots/v100-transfer-en.webp) |
+| ![Command Palette with sample files](website/src/assets/shots/v112-en-dark-palette.webp) | ![Sample workspaces](website/src/assets/shots/v112-en-dark-workspaces.webp) | ![Shelf with sample items](website/src/assets/shots/v112-en-dark-shelf.webp) | ![Transfers with sample data](website/src/assets/shots/v112-en-dark-share.webp) |
 
 ### Agent usage, GitHub and dictation
 
 | Usage | GitHub | Dictation |
 | --- | --- | --- |
-| ![Agent quotas](docs/assets/screenshots/v080-usage-en.webp) | ![GitHub dashboard](docs/assets/screenshots/v080-github-en.webp) | ![Dictation settings](docs/assets/screenshots/v080-dictation-en.webp) |
+| ![Agent quotas](website/src/assets/shots/v112-en-dark-usage.webp) | ![GitHub dashboard](website/src/assets/shots/v112-en-dark-github.webp) | ![Dictation settings](website/src/assets/shots/v112-en-dark-dictation.webp) |
 
 ### Compact styles
 
 | Premium | Capsule | Indicator |
 |---|---|---|
-| ![Premium style](docs/assets/screenshots/v7-01-compact.webp) | ![Capsule style](docs/assets/screenshots/v7-14-notch-capsule.webp) | ![Indicator style](docs/assets/screenshots/v7-15-notch-indicator.webp) |
+| ![Premium style](website/src/assets/shots/v112-compact-premium.webp) | ![Capsule style](website/src/assets/shots/v112-compact-capsule.webp) | ![Indicator style](website/src/assets/shots/v112-compact-indicator.webp) |
 
 A fourth style, **Adaptive**, changes width with the activities in progress.
 
@@ -130,9 +126,9 @@ A fourth style, **Adaptive**, changes width with the activities in progress.
 
 | | | |
 |---|---|---|
-| ![Blue theme](docs/assets/screenshots/v7-20-theme-blue.webp)<br>Blue | ![Violet theme](docs/assets/screenshots/v7-20-theme-violet.webp)<br>Violet | ![Green theme](docs/assets/screenshots/v7-20-theme-green.webp)<br>Green |
-| ![Red theme](docs/assets/screenshots/v7-20-theme-red.webp)<br>Red | ![Ocean theme](docs/assets/screenshots/v7-20-theme-ocean.webp)<br>Ocean | ![Sunset theme](docs/assets/screenshots/v7-20-theme-sunset.webp)<br>Sunset |
-| ![Glass theme](docs/assets/screenshots/v7-20-theme-glass.webp)<br>Glass (the screenshot cannot show the desktop behind it) | | |
+| ![Blue theme](website/src/assets/shots/v112-it-dark-theme-blue.webp)<br>Blue | ![Violet theme](website/src/assets/shots/v112-it-dark-theme-violet.webp)<br>Violet | ![Green theme](website/src/assets/shots/v112-it-dark-theme-green.webp)<br>Green |
+| ![Red theme](website/src/assets/shots/v112-it-dark-theme-red.webp)<br>Red | ![Ocean theme](website/src/assets/shots/v112-it-dark-theme-ocean.webp)<br>Ocean | ![Sunset theme](website/src/assets/shots/v112-it-dark-theme-sunset.webp)<br>Sunset |
+| ![Glass theme](website/src/assets/shots/v112-it-dark-theme-glass.webp)<br>Glass (the screenshot cannot show the desktop behind it) | | |
 
 ### Dynamic Companion
 
@@ -140,11 +136,11 @@ Sample data only. No account, device or hardware value from a personal PC is sho
 
 | Gaming | Control Deck | StandBy |
 | --- | --- | --- |
-| ![Gaming dashboard with sample data](website/src/assets/shots/v090-gaming-en.webp) | ![Control Deck editor](website/src/assets/shots/v090-deck-en.webp) | ![StandBy in landscape](website/src/assets/shots/v090-standby-en.webp) |
+| ![Gaming dashboard with sample data](website/src/assets/shots/v112-companion-gaming-en.webp) | ![Control Deck editor](website/src/assets/shots/v112-companion-deck-en.webp) | ![StandBy in landscape](website/src/assets/shots/v112-companion-standby-landscape-en.webp) |
 
 | Phone | Tablet |
 |---|---|
-| <img src="website/src/assets/shots/v090-productivity-en.webp" alt="Productivity dashboard on a phone with clocks, timers and calendar" width="300"> | <img src="website/src/assets/shots/v090-tablet-en.webp" alt="Productivity dashboard on a tablet in landscape" width="620"> |
+| <img src="website/src/assets/shots/v112-companion-productivity-en.webp" alt="Productivity dashboard on a phone with clocks, timers and calendar" width="300"> | <img src="website/src/assets/shots/v112-companion-tablet-en.webp" alt="Productivity dashboard on a tablet in landscape" width="620"> |
 
 ## Features
 
