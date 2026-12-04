@@ -8,8 +8,9 @@ icon: panel-top
 ## Aprire e chiudere
 
 - Fai clic sull'isola, oppure premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (globale di default) per mostrarla o nasconderla.
-- <kbd>Esc</kbd> riduce il pannello aperto.
-- La barra di icone in basso contiene fino a nove sezioni, più **Altro**, la ricerca e il microfono.
+- <kbd>Esc</kbd> riduce il pannello aperto. Anche il clic esterno lo riduce. Workspace, Shelf e Trasferimenti restano aperti quando cambi finestra.
+- La barra mostra Home e fino a tre destinazioni fissate. Trovi le altre in **Altro**. Il nome appare solo sulla scheda selezionata. **Parla** resta al centro.
+- **Estendi** mostra tutte le destinazioni e le azioni aggiuntive. **Riduci** torna al pannello standard di 800×460 px.
 
 ## Stile compatto e tema
 
@@ -19,7 +20,7 @@ In **Impostazioni → Aspetto e Home**:
 - **Temi**: dodici temi, cioè Dynamic Original, Blu, Viola, Verde, Rosso, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite e Glass. Glass è traslucido quando gli **Effetti di trasparenza** di Windows sono attivi; se sono disattivati usa un grigio opaco.
 - **Colori** e **Sfondo**: colore d'accento, colore degli occhi e sfondo.
 - **Personaggio dell'isola**, **Sguardo** e **Animazioni degli occhi**: il personaggio, se gli occhi seguono il cursore e quanto sono espressivi.
-- **Barra di navigazione**: fissa, riordina o rimuovi le sezioni della barra.
+- **Home e barra**: scegli Giornata, Meteo, Orologio o nessun widget principale. Puoi nascondere singole azioni rapide e riordinare le destinazioni. Per il meteo scegli tu la città.
 
 ## Posizione e visibilità
 

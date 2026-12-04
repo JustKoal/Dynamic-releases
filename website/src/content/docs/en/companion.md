@@ -20,12 +20,12 @@ Companion is a web page served by Dynamic on your PC and opened in the browser o
 You need Android 10 or later and Dynamic 0.10.1 or later on the PC.
 
 1. Download the APK from the [Download page](../../download/#android) and install it.
-2. On the PC, open **Settings → Companion** and choose **Pair a device**. If you already use Companion in a browser on that phone, open **Accesses and name** on that device and choose **Add another access**: the dashboard, permissions and custom settings stay shared.
+2. On the PC, open **Settings → Companion** and choose **Connect phone**. If you already use Companion in a browser on that phone, open **Access** on that device and choose **Reconnect**: the dashboard, permissions and custom settings stay shared.
 3. In the app, tap **Scan QR code** and point the camera at the code. Pairing starts on its own. There is no certificate to install.
 
 **Without the camera**: enter the secure address and the six-digit code. The app shows the certificate fingerprint. Confirm only if it matches the one in **Settings → Companion** on the PC.
 
-The app trusts only the certificate of the paired PC. If the certificate changes, for example after regenerating it, the app disconnects and asks you to verify it again: use **Add another access** and scan the new QR code. Send files and links to Transfers from the Android Share menu. Check for new versions under **App updates**. Android always asks for confirmation.
+The app trusts only the certificate of the paired PC. If the certificate changes, for example after regenerating it, the app disconnects and asks you to verify it again: use **Reconnect** and scan the new QR code. Send files and links to Transfers from the Android Share menu. Check for new versions under **App updates**. Android always asks for confirmation.
 
 ## Secure connection (HTTPS)
 

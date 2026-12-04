@@ -8,8 +8,9 @@ icon: panel-top
 ## Open and close
 
 - Click the island, or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (global by default) to show or hide it.
-- <kbd>Esc</kbd> reduces the open panel.
-- The icon bar at the bottom holds up to nine sections plus **More**, search and the microphone.
+- <kbd>Esc</kbd> reduces the open panel. Clicking outside also reduces it. Workspace, Shelf and Transfers stay open while you switch windows.
+- The bottom bar shows Home and up to three pinned destinations. Find the others in **More**. Only the selected tab shows its name. **Talk** stays centred.
+- **Expand** shows all destinations and extra controls. **Minimize** returns to the standard 800×460 panel.
 
 ## Compact style and theme
 
@@ -19,7 +20,7 @@ In **Settings → Appearance and Home**:
 - **Themes**: twelve themes, namely Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite and Glass. Glass is translucent when Windows **Transparency effects** are on; with them off it uses an opaque grey.
 - **Colors** and **Background**: accent colour, eye colour and background.
 - **Island character**, **Gaze** and **Eye animations**: the character, whether the eyes follow the cursor and how expressive they are.
-- **Navigation bar**: pin, reorder or remove sections in the icon bar.
+- **Home and bar**: choose Today, Weather, Clock or no main widget. Hide individual quick actions and reorder the destinations. Weather uses the city you choose.
 
 ## Position and visibility
 

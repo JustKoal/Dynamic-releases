@@ -63,7 +63,15 @@ a local voice command that sets a timer, Home and themes, ChatGPT/Gemini chat, m
 assistant, productivity tools, messages and devices, and settings. The interface is recreated from the native V7 build with synthetic data.
 Italian titles, original music.
 
-## Latest release: 0.10.1 — Companion Android
+## Latest release: 0.11.1 — Experience Update
+
+**English.** Dynamic opens into an 800×460 panel with a configurable Home. Choose Today, Weather, Clock or no main widget, and hide any of the four quick actions. Talk stays centred and the active destination shows its name. Under **Settings → Phone and tablet**, open a paired device’s permissions, Dashboard and Control Deck, browser and app access or management. The Android app also has a revised start screen for paired PCs. Version 0.11.1 refines 0.11.0 and reaches existing 0.11.0 installs through the automatic update.
+
+**Italiano.** Dynamic si apre in un pannello di 800×460 px con una Home personalizzabile. Puoi scegliere Giornata, Meteo, Orologio o nessun widget principale e nascondere ciascuna azione rapida. Parla resta al centro e la destinazione attiva mostra il proprio nome. In **Impostazioni → Telefono e tablet** puoi aprire autorizzazioni, Dashboard e Control Deck, accessi o gestione del singolo dispositivo. L’app Android ha una schermata iniziale aggiornata per i PC associati. La 0.11.1 rifinisce la 0.11.0 e arriva con l’aggiornamento automatico anche a chi l’ha già installata.
+
+[Windows 0.11.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.1) · [Android 0.11.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.1) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
+
+## 0.10.1 — Companion Android
 
 **English.** **Dynamic for Android** is the official Companion app for Android 10 and later, as an APK. Scan the QR code shown by Dynamic on your PC and pairing starts on its own: there is no certificate to install, because the app verifies the PC with the fingerprint in the code and trusts only that PC. With **Add another access** on a paired device, the app and browser share the dashboard, permissions and custom settings. Send files and links to Transfers from the Android Share menu. The app has its own signed updates. In Companion, **Refresh** syncs the current page, custom actions update in Control Deck, and multi-file transfer requests stay readable.
 
@@ -91,12 +99,12 @@ agent sessions). No personal account, conversation or device appears.
 
 | | |
 |---|---|
-| ![Home](docs/assets/screenshots/v7-02-home.webp)<br>**Home** → clock, status and three live widgets | ![Chat](docs/assets/screenshots/v7-03-chat.webp)<br>**Chat** → local commands answer even with no AI connected |
+| ![Home](docs/assets/screenshots/v110b-en-home-light.webp)<br>**Home** with Today and quick actions | ![AI chat](docs/assets/screenshots/v110b-en-chat-dark.webp)<br>**AI chat** with local command suggestions |
 | ![Music](docs/assets/screenshots/v7-04-music.webp)<br>**Music** → Windows media sessions with cover, timeline and volume | ![Calendar](docs/assets/screenshots/v7-05-calendar.webp)<br>**Calendar** → read-only ICS feeds, month and agenda |
-| ![Notes](docs/assets/screenshots/v7-06-notes.webp)<br>**Notes** → local, searchable, autosaved | ![Messages](docs/assets/screenshots/v7-07-messages.webp)<br>**Messages** → WhatsApp and Telegram in one place (shown not connected) |
+| ![Notes](docs/assets/screenshots/v110b-en-notes-light.webp)<br>**Notes** → local, searchable, autosaved | ![Messages](docs/assets/screenshots/v7-07-messages.webp)<br>**Messages** → WhatsApp and Telegram in one place (shown not connected) |
 | ![Share file](docs/assets/screenshots/v7-08-share.webp)<br>**Share file** → send a file from the PC to your phone on the local network with a QR code | ![Time](docs/assets/screenshots/v7-09-tempo.webp)<br>**Time** → timers, alarms and reminders |
 | ![Coding agents](docs/assets/screenshots/v7-10-agents.webp)<br>**Coding agents** → Claude Code and Codex sessions, observation only | ![Settings](docs/assets/screenshots/v7-11-settings.webp)<br>**Settings** → categories and search on the left, content on the right |
-| ![Appearance](docs/assets/screenshots/v7-12-settings-appearance.webp)<br>**Personalisation** → twelve themes, island shape and character | ![Notification](docs/assets/screenshots/v7-13-notice.webp)<br>**Notifications** → events appear directly in the compact island |
+| ![Home and bar](docs/assets/screenshots/v110b-en-homebar-dark.webp)<br>**Home and bar** with widget, quick actions and navigation choices | ![Notification](docs/assets/screenshots/v7-13-notice.webp)<br>**Notifications** → events appear directly in the compact island |
 
 ### Search and productivity
 

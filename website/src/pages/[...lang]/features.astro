@@ -23,16 +23,20 @@ import githubIt from "../../assets/shots/v080-github-it.webp";
 import githubEn from "../../assets/shots/v080-github-en.webp";
 import dictationIt from "../../assets/shots/v080-dictation-it.webp";
 import dictationEn from "../../assets/shots/v080-dictation-en.webp";
-import home from "../../assets/shots/v7-02-home.webp";
-import chat from "../../assets/shots/v7-03-chat.webp";
+import homeIt from "../../assets/shots/v110b-it-home-light.webp";
+import homeEn from "../../assets/shots/v110b-en-home-light.webp";
+import chatIt from "../../assets/shots/v110b-it-chat-dark.webp";
+import chatEn from "../../assets/shots/v110b-en-chat-dark.webp";
 import agents from "../../assets/shots/v7-10-agents.webp";
 import calendar from "../../assets/shots/v7-05-calendar.webp";
-import notes from "../../assets/shots/v7-06-notes.webp";
+import notesIt from "../../assets/shots/v110b-it-notes-light.webp";
+import notesEn from "../../assets/shots/v110b-en-notes-light.webp";
 import tempo from "../../assets/shots/v7-09-tempo.webp";
 import share from "../../assets/shots/v7-08-share.webp";
 import music from "../../assets/shots/v7-04-music.webp";
 import messages from "../../assets/shots/v7-07-messages.webp";
-import appearance from "../../assets/shots/v7-12-settings-appearance.webp";
+import homeBarIt from "../../assets/shots/v110b-it-homebar-dark.webp";
+import homeBarEn from "../../assets/shots/v110b-en-homebar-dark.webp";
 import deckit from "../../assets/shots/v090-deck-it.webp";
 import decken from "../../assets/shots/v090-deck-en.webp";
 import standbyit from "../../assets/shots/v090-standby-it.webp";
@@ -63,15 +67,18 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   usage: [{ src: it ? usageIt : usageEn, alt: it ? "Quote e ripristini di Claude Code e Codex con dati dimostrativi" : "Claude Code and Codex quota meters and reset times using demo data" }],
   github: [{ src: it ? githubIt : githubEn, alt: it ? "Dashboard GitHub con build, release e pull request dimostrative" : "GitHub dashboard with sample builds, releases and pull requests" }],
   dictation: [{ src: it ? dictationIt : dictationEn, alt: it ? "Impostazioni della dettatura locale e requisito del riconoscimento offline" : "Local dictation settings and the offline speech recognition requirement" }],
-  island: [{ src: appearance, alt: it ? "Impostazioni → Aspetto: temi, forma dell'isola e personaggio" : "Settings → Appearance: themes, island shape and character" }],
-  voice: [{ src: chat, alt: it ? "Chat: i comandi locali rispondono anche senza AI collegata" : "Chat: local commands answer even with no AI connected" }],
+  island: [
+    { src: it ? homeIt : homeEn, alt: it ? "Home di Dynamic con Giornata, quattro azioni rapide e barra" : "Dynamic Home with Today, four quick actions and the navigation bar" },
+    { src: it ? homeBarIt : homeBarEn, alt: it ? "Home e barra con widget principale e un tasto nascosto" : "Home and bar with the main widget and one hidden quick action" },
+  ],
+  voice: [{ src: it ? chatIt : chatEn, alt: it ? "Chat AI con suggerimenti per i comandi locali" : "AI chat with suggestions for local commands" }],
   agents: [{ src: agents, alt: it ? "Pagina Agenti con sessioni di Claude Code e Codex, una in attesa di autorizzazione" : "Agents page with Claude Code and Codex sessions, one waiting for authorisation" }],
   workspaces: [{ src: it ? workspacesit : workspacesen, alt: it ? "Workspace dimostrativi con app, cartelle e siti" : "Sample workspaces with apps, folders and sites" }],
   shelf: [{ src: it ? shelfit : shelfen, alt: it ? "Dynamic Shelf con file, collegamento e testo dimostrativi" : "Dynamic Shelf with a sample link, text and files" }],
   transfer: [{ src: it ? transferit : transferen, alt: it ? "Trasferimenti con una richiesta in arrivo e un invio in corso, dati dimostrativi" : "Transfers with an incoming request and a transfer in progress, sample data" }],
   productivity: [
     { src: calendar, alt: it ? "Calendario mensile con agenda" : "Monthly calendar with agenda" },
-    { src: notes, alt: it ? "Note locali con ricerca" : "Local notes with search" },
+    { src: it ? notesIt : notesEn, alt: it ? "Note con ricerca e pulsante Nuova nota" : "Notes with search and the New note button" },
     { src: share, alt: it ? "Condividi file con QR sulla rete locale" : "Share file with a QR code on the local network" },
   ],
   time: [
@@ -81,7 +88,6 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   standby: [{ src: it ? standbyit : standbyen, alt: d.companion.gallery[5].alt }],
   audio: [{ src: it ? audioit : audioen, alt: it ? "Profili audio nel Centro audio con dati dimostrativi" : "Audio Profiles in the Audio center with sample data" }, { src: music, alt: it ? "Musica: copertina, avanzamento e controlli della sessione di Windows" : "Music: cover, timeline and controls for the Windows media session" }],
   messages: [{ src: messages, alt: it ? "Messaggi: WhatsApp e Telegram in un unico posto, non collegati" : "Messages: WhatsApp and Telegram in one place, shown not connected" }],
-  system: [{ src: home, alt: it ? "Home con stato dei dispositivi, agenti, musica e timer" : "Home with device status, agents, music and timer" }],
 };
 // Portrait phone screenshots are shown in a device frame.
 const phone: Record<string, { src: ImageMetadata; alt: string }> = {

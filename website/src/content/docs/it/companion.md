@@ -20,12 +20,12 @@ Companion è una pagina web servita da Dynamic sul tuo PC e aperta nel browser d
 Servono Android 10 o successivo e Dynamic 0.10.1 o successiva sul PC.
 
 1. Scarica l’APK dalla [pagina Download](../../download/#android) e installalo.
-2. Sul PC apri **Impostazioni → Companion** e premi **Associa un dispositivo**. Se usi già Companion nel browser dello stesso telefono, apri **Accessi e nome** di quel dispositivo e scegli **Collega un altro accesso**: dashboard, permessi e personalizzazioni restano condivisi.
+2. Sul PC apri **Impostazioni → Companion** e premi **Collega telefono**. Se usi già Companion nel browser dello stesso telefono, apri **Accessi** di quel dispositivo e scegli **Collega di nuovo**: dashboard, permessi e personalizzazioni restano condivisi.
 3. Nell’app tocca **Scansiona QR** e inquadra il codice. L’associazione parte da sola. Non ci sono certificati da installare.
 
 **Senza fotocamera**: scrivi l’indirizzo sicuro e il codice a sei cifre. L’app mostra l’impronta del certificato. Confermala solo se è identica a quella in **Impostazioni → Companion** sul PC.
 
-L’app si fida soltanto del certificato del PC associato. Se il certificato cambia, per esempio dopo una rigenerazione, interrompe il collegamento e chiede una nuova verifica: usa **Collega un altro accesso** e inquadra il nuovo QR. Dal menu Condividi di Android invii file e link a Trasferimenti. Le nuove versioni si controllano in **Aggiornamenti app** e Android chiede sempre conferma.
+L’app si fida soltanto del certificato del PC associato. Se il certificato cambia, per esempio dopo una rigenerazione, interrompe il collegamento e chiede una nuova verifica: usa **Collega di nuovo** e inquadra il nuovo QR. Dal menu Condividi di Android invii file e link a Trasferimenti. Le nuove versioni si controllano in **Aggiornamenti app** e Android chiede sempre conferma.
 
 ## Connessione sicura (HTTPS)
 
