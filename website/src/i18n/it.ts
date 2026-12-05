@@ -179,7 +179,7 @@ const it: Dict = {
     sections: [
       {
         id: "island", icon: "panel-top", title: "L'isola",
-        text: "Dynamic resta in cima al desktop come una pillola piccola e discreta e si apre in due rapidi passaggi in un pannello ampio e basso (860 × 440). In basso, una barra di icone raccoglie fino a nove sezioni a scelta, più «Altro», la ricerca e il microfono.",
+        text: "Dynamic resta in cima al desktop come una pillola piccola e discreta e si apre in due rapidi passaggi in un pannello ampio e basso (800 × 460). In basso, la barra ha cinque icone per lato con Parla al centro: Home e fino a quattro destinazioni fissate a sinistra, poi Altro, Cerca, Impostazioni, Estendi e menu a destra, con il nome sotto la sola scheda attiva.",
         points: [
           "Quattro stili compatti: Premium, Capsula, Indicatore e Adattivo, che cambia larghezza in base alle attività in corso.",
           "Dodici temi, compreso Glass grigio fumo, personaggi dell'isola e gli occhi luminosi del logo. Glass è traslucido con gli effetti di trasparenza di Windows attivi; se sono disattivati usa un grigio opaco.",

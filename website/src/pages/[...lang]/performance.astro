@@ -7,6 +7,12 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const p = d.performance;
+const it = lang === "it";
+const kpis = [
+  { val: "-46%", label: it ? "Processi in gioco" : "Processes while gaming", detail: "13 → 7" },
+  { val: "-63%", label: it ? "Memoria privata" : "Private memory", detail: "509 MB → 177–190 MB" },
+  { val: "0", label: it ? "Driver o overlay iniettati" : "Drivers or overlays", detail: it ? "Solo API di Windows" : "Windows APIs only" },
+];
 ---
 <Base lang={lang} path="performance/" title={p.title} description={p.description}>
   <section class="page-hero">
@@ -49,6 +55,15 @@ const p = d.performance;
         <h2 id="b-t" class="h2">{p.benchTitle}</h2>
         <p class="lead">{p.benchIntro}</p>
       </div>
+      <div class="grid-3 kpi-row">
+        {kpis.map((k) => (
+          <div class="card kpi-card reveal">
+            <strong class="kpi-val num">{k.val}</strong>
+            <span class="kpi-label">{k.label}</span>
+            <span class="kpi-detail muted small num">{k.detail}</span>
+          </div>
+        ))}
+      </div>
       <div class="table-wrap">
         <table>
           <caption class="visually-hidden">{p.benchTitle}</caption>
@@ -81,6 +96,10 @@ const p = d.performance;
 
 <style>
   .gaming { align-items: center; gap: clamp(24px, 5vw, 64px); }
+  .kpi-row { margin-bottom: var(--card-gap); }
+  .kpi-card { display: grid; gap: 4px; }
+  .kpi-val { font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); font-weight: 750; color: var(--accent); letter-spacing: -0.04em; line-height: 1.05; }
+  .kpi-label { font-weight: 600; color: var(--text); }
   td.after { color: var(--text); font-weight: 600; }
   .context { margin: 24px 0 0; display: grid; gap: 16px; }
   .context div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; }

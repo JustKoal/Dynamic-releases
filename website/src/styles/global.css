@@ -137,8 +137,8 @@ kbd {
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header-h);
-  background: rgb(0 0 0 / 0.78); border-bottom: 1px solid var(--border);
-  -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
+  background: rgb(0 0 0 / 0.72); border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 680; font-size: 1.0625rem; letter-spacing: -0.02em; }
@@ -198,7 +198,9 @@ kbd {
 
 /* ---------- cards & bento ---------- */
 .card {
-  position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l);
+  position: relative; background: linear-gradient(180deg, #13151d 0%, var(--surface) 100%);
+  border: 1px solid var(--border); border-radius: var(--r-l);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
   padding: clamp(22px, 2.4vw, 32px); overflow: hidden;
 }
 .card h3 { margin-bottom: 10px; }
@@ -207,9 +209,10 @@ kbd {
 .icon-chip {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px;
   background: var(--accent-soft); color: var(--accent); flex: none;
+  box-shadow: inset 0 0 0 1px rgb(108 196 255 / 0.16);
 }
-a.card { text-decoration: none; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }
-a.card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+a.card { text-decoration: none; transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+a.card:hover { border-color: rgb(108 196 255 / 0.3); background: linear-gradient(180deg, #181b25 0%, var(--surface-2) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 32px rgb(0 0 0 / 0.45); }
 
 .bento { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; }
 .bento > .card { display: flex; flex-direction: column; min-height: 220px; }
@@ -315,8 +318,10 @@ td:first-child, tbody th { color: var(--text); font-weight: 550; }
 .copy-btn {
   flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px;
   border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2); font: 600 0.8125rem var(--font); cursor: pointer;
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .copy-btn:hover { color: var(--text); background: var(--surface-3); }
+.copy-btn.is-copied { border-color: rgb(94 224 143 / 0.45); background: rgb(94 224 143 / 0.14); color: var(--ok); }
 
 /* ---------- details / faq ---------- */
 .faq { display: grid; gap: 12px; }
@@ -340,7 +345,7 @@ td:first-child, tbody th { color: var(--text); font-weight: 550; }
 .footer-support { display: grid; justify-items: start; gap: 8px; margin-top: 20px; }
 .footer-support p { margin: 0; font-size: 0.8125rem; }
 .footer-note { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.8125rem; max-width: 90ch; }
-@media (max-width: 860px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-grid > :first-child { grid-column: 1 / -1; } .footer-grid a { min-height: 44px; } }
 @media (max-width: 540px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- motion (opt-in, reduced-motion safe) ---------- */
@@ -357,9 +362,11 @@ td:first-child, tbody th { color: var(--text); font-weight: 550; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ---------- muted previews ([data-loop], see Loop.astro) ---------- */
-.loop { position: relative; margin: 0; display: grid; }
+.loop { position: relative; margin: 0; display: grid; background: #000; }
 .loop > img, .loop > video { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
-.loop > video { opacity: 0; transition: opacity 0.4s var(--ease); }
+.loop > img { transition: opacity 0.25s var(--ease); }
+.loop > video { opacity: 0; transition: opacity 0.3s var(--ease); }
+.loop.is-playing > img { opacity: 0; pointer-events: none; }
 .loop.is-playing > video { opacity: 1; }
 .loop-toggle {
   position: absolute; right: 12px; bottom: 12px; z-index: 1; display: inline-flex; align-items: center; justify-content: center;

@@ -40,7 +40,7 @@ import decken from "../../assets/shots/v112-companion-deck-en.webp";
 import standbyit from "../../assets/shots/v112-companion-standby-landscape-it.webp";
 import standbyen from "../../assets/shots/v112-companion-standby-landscape-en.webp";
 import androidit from "../../assets/shots/v112-android-it-dark.webp";
-import androiden from "../../assets/shots/v112-android-en-light.webp";
+import androiden from "../../assets/shots/v112-android-en-dark.webp";
 import productivityit from "../../assets/shots/v112-companion-productivity-it.webp";
 import productivityen from "../../assets/shots/v112-companion-productivity-en.webp";
 import compact from "../../assets/shots/v112-compact-premium.webp";
@@ -150,7 +150,6 @@ const themes = [
               <p class="about">{s.text}</p>
               <ul class="checks">{s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
               {s.status && <p class="note"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
-              {demo.includes(s.id) && <p class="small muted demo">{d.common.demoShots}</p>}
               {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
             </div>
             <div class="feature-media reveal">
@@ -160,9 +159,9 @@ const themes = [
                 <Shot src={it ? androidit : androiden} alt={d.companion.android.alt} sizes="(max-width: 900px) 70vw, 320px" widths={[360, 720]} class="shot framed app-shot" />
               ) : s.id === "island" ? (
                 <div class="island-demo">
-                  <Shot src={compact} alt="Premium" sizes="260px" widths={[260, 344]} />
-                  <Shot src={capsule} alt={it ? "Capsula" : "Capsule"} sizes="224px" widths={[224, 296]} />
-                  <Shot src={indicator} alt={it ? "Indicatore" : "Indicator"} sizes="176px" widths={[176, 232]} />
+                  <div class="island-row"><span>Premium</span><Shot src={compact} alt="Premium" sizes="260px" widths={[260, 344]} /></div>
+                  <div class="island-row"><span>{it ? "Capsula" : "Capsule"}</span><Shot src={capsule} alt={it ? "Capsula" : "Capsule"} sizes="224px" widths={[224, 296]} /></div>
+                  <div class="island-row"><span>{it ? "Indicatore" : "Indicator"}</span><Shot src={indicator} alt={it ? "Indicatore" : "Indicator"} sizes="176px" widths={[176, 232]} /></div>
                   <Shot src={notice} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
                 </div>
               ) : s.id === "palette" ? (
@@ -179,6 +178,7 @@ const themes = [
               ) : (
                 <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
               )}
+              {demo.includes(s.id) && <p class="small muted demo">{d.common.demoShots}</p>}
             </div>
           </article>
         ))}
@@ -226,7 +226,7 @@ const themes = [
   .feature-text .h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
   .about { margin: 14px 0 20px; color: var(--text-2); font-size: 1.0625rem; }
   .feature-text .note { margin: 22px 0 0; }
-  .demo { margin: 14px 0 0; }
+  .demo { margin: 12px 0 0; text-align: center; }
   .more { margin-top: 20px; }
   .cards { margin-top: 8px; }
   .cards .checks { margin-top: 18px; }
@@ -237,11 +237,13 @@ const themes = [
   .keys-card td { text-align: right; }
   .keys-card th, .keys-card td { padding: 12px 8px; }
   .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .island-demo { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 56px 20px; border-radius: var(--r-l); background: #000; border: 1px solid var(--border); }
-  .island-demo :global(img:nth-child(1)) { width: min(260px, 70%); }
-  .island-demo :global(img:nth-child(2)) { width: min(224px, 60%); }
-  .island-demo :global(img:nth-child(3)) { width: min(176px, 48%); }
-  .island-demo :global(.notice) { width: min(460px, 100%); margin-top: 16px; }
+  .island-demo { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 20px; border-radius: var(--r-l); background: #000; border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
+  .island-row { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+  .island-row span { color: var(--text-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
+  .island-demo .island-row:nth-child(1) :global(img) { width: min(260px, 70%); }
+  .island-demo .island-row:nth-child(2) :global(img) { width: min(224px, 60%); }
+  .island-demo .island-row:nth-child(3) :global(img) { width: min(176px, 48%); }
+  .island-demo :global(.notice) { width: min(460px, 100%); margin-top: 12px; }
   .feature-media :global(.phone-solo) { width: min(280px, 66%); margin-inline: auto; }
   .themes { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .themes span { display: block; margin-top: 10px; color: var(--text-2); font-size: 0.9375rem; }

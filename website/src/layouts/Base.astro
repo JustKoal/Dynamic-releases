@@ -169,7 +169,8 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
           navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function () {
             var s = c.querySelector("span"), o = s.textContent;
             s.textContent = c.getAttribute("data-copied");
-            setTimeout(function () { s.textContent = o; }, 1800);
+            c.classList.add("is-copied");
+            setTimeout(function () { s.textContent = o; c.classList.remove("is-copied"); }, 1800);
           });
         }
       });
@@ -183,7 +184,9 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
           if (!st.loaded) { st.loaded = true; v.querySelectorAll("source").forEach(function (s) { s.src = s.dataset.src; }); v.load(); }
           var p = v.play(); if (p) p.catch(function () {});
         };
-        v.addEventListener("playing", function () { f.classList.add("is-playing"); });
+        v.addEventListener("playing", function () {
+          requestAnimationFrame(function () { f.classList.add("is-playing"); });
+        });
         b.hidden = false; sync();
         b.addEventListener("click", function () { st.paused = !st.paused; sync(); st.paused ? v.pause() : st.play(); });
         loops.push(st);

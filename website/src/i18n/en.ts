@@ -178,7 +178,7 @@ const en = {
     sections: [
       {
         id: "island", icon: "panel-top", title: "The island",
-        text: "Dynamic sits at the top of the desktop as a small, low-distraction pill and opens into a wide, low panel (860 × 440) in two quick steps. An icon bar at the bottom holds up to nine sections of your choice plus «More», search and the microphone.",
+        text: "Dynamic sits at the top of the desktop as a small, low-distraction pill and opens into a wide, low panel (800 × 460) in two quick steps. At the bottom, the bar places five icons on each side with Talk centred: Home and up to four pinned destinations on the left, then More, Search, Settings, Expand and menu on the right, showing the label under the active tab only.",
         points: [
           "Four compact styles: Premium, Capsule, Indicator and Adaptive, which changes width with the activities in progress.",
           "Twelve themes, including the smoke-grey Glass, island characters and the glowing eyes from the logo. Glass is translucent when Windows transparency effects are on; with them off it uses an opaque grey.",
