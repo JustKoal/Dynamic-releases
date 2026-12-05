@@ -5,6 +5,7 @@ import Shot from "../../components/Shot.astro";
 import Device from "../../components/Device.astro";
 import Loop from "../../components/Loop.astro";
 import DownloadButtons from "../../components/DownloadButtons.astro";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 import { Image } from "astro:assets";
 import { t, url, asset, versioned, langPaths, type Lang } from "../../i18n";
 import { getDownloads, highlightsHtml, formatDate, formatSize, REPO_URL, SUPPORT_URL } from "../../lib/releases";
@@ -14,9 +15,9 @@ import themesPoster from "../../assets/media/clip-themes.webp";
 import chatPoster from "../../assets/media/clip-chat.webp";
 import musicPoster from "../../assets/media/clip-music.webp";
 import tempo from "../../assets/shots/v113-en-oled-day.webp";
-import compact from "../../assets/shots/v112-compact-premium.webp";
-import capsule from "../../assets/shots/v112-compact-capsule.webp";
-import indicator from "../../assets/shots/v112-compact-indicator.webp";
+import compact from "../../assets/shots/v113-compact-premium.webp";
+import capsule from "../../assets/shots/v113-compact-capsule.webp";
+import indicator from "../../assets/shots/v113-compact-indicator.webp";
 import agents from "../../assets/shots/v113-en-oled-agents.webp";
 import androidIt from "../../assets/shots/v112-android-it-dark.webp";
 import androidEn from "../../assets/shots/v112-android-en-dark.webp";
@@ -252,6 +253,10 @@ const jsonLd = {
             <p>{h.bento.audio.text}</p>
           </div>
           <Loop name="clip-music" poster={musicPoster} alt={it ? "Pagina Musica con copertina, avanzamento, controlli e volume" : "Music page with cover art, timeline, controls and volume"} sizes="(max-width: 900px) 92vw, 380px" class="tile-media" {...loopLabels} />
+        </article>
+
+        <article class="tile t-themes reveal">
+          <ThemeSwitcher lang={lang} compact />
         </article>
 
         <article class="tile t-more reveal">
@@ -503,7 +508,8 @@ const jsonLd = {
   .t-voice { grid-column: span 2; grid-row: span 2; }
   .t-ai, .t-agents { grid-column: span 3; }
   .t-palette, .t-system, .t-audio { grid-column: span 2; }
-  .t-more { grid-column: span 6; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .t-themes, .t-more { grid-column: span 6; }
+  .t-more { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   .t-more h3 { flex: 1 1 100%; }
   .linked li { padding: 0; }
   .linked a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: inherit; text-decoration: none; }
@@ -515,9 +521,9 @@ const jsonLd = {
   .styles { grid-area: 1 / 2; align-self: start; display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #000; border: 1px solid var(--border); }
   .style-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .style-label { color: var(--text-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em; }
-  .styles .style-item:nth-child(1) :global(img) { width: 136px; }
-  .styles .style-item:nth-child(2) :global(img) { width: 118px; }
-  .styles .style-item:nth-child(3) :global(img) { width: 92px; }
+  .styles .style-item:nth-child(1) :global(img) { width: 164px; height: auto; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 0 0 12px 12px; }
+  .styles .style-item:nth-child(2) :global(img) { width: 96px; height: auto; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 0 0 12px 12px; }
+  .styles .style-item:nth-child(3) :global(img) { width: 76px; height: auto; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 0 0 10px 10px; }
   .flow { list-style: none; counter-reset: f; margin: 18px 0 0; padding: 0; display: grid; gap: 0; }
   .flow li { counter-increment: f; position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding-bottom: 18px; color: var(--text-2); font-size: 0.9375rem; }
   .flow li::before { content: counter(f); display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-3); color: var(--text); font-size: 0.8125rem; font-weight: 650; }
@@ -545,7 +551,7 @@ const jsonLd = {
   .hw figcaption { margin-top: 8px; }
   @media (max-width: 1080px) {
     .bento6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .t-island, .t-more { grid-column: span 2; grid-row: auto; }
+    .t-island, .t-themes, .t-more { grid-column: span 2; grid-row: auto; }
     .t-voice, .t-ai, .t-agents, .t-palette, .t-system, .t-audio { grid-column: span 1; grid-row: auto; }
     /* Pair tiles of similar height (voice+system, chat+agents, palette+audio) so no row leaves a hole or a tall empty gap.
        Only .t-system moves visually and it holds no focusable element, so the focus order is unchanged. */
@@ -560,7 +566,7 @@ const jsonLd = {
   }
   @media (max-width: 640px) {
     .bento6 { grid-template-columns: minmax(0, 1fr); }
-    .tile, .t-island, .t-more, .t-audio { grid-column: auto; order: 0; }
+    .tile, .t-island, .t-themes, .t-more, .t-audio { grid-column: auto; order: 0; }
     /* stacked cards: media sits inside the card with its own corners instead of bleeding into the bottom edge, so a
        screenshot never reads as the start of the next card */
     .tile :global(.tile-media) { width: 100%; margin: 4px 0 0; padding-top: 0; border-radius: 14px; overflow: hidden; }
