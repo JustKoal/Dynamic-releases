@@ -13,11 +13,11 @@ import heroPoster from "../../assets/media/hero-island.webp";
 import themesPoster from "../../assets/media/clip-themes.webp";
 import chatPoster from "../../assets/media/clip-chat.webp";
 import musicPoster from "../../assets/media/clip-music.webp";
-import tempo from "../../assets/shots/v112-en-dark-day.webp";
+import tempo from "../../assets/shots/v113-en-oled-day.webp";
 import compact from "../../assets/shots/v112-compact-premium.webp";
 import capsule from "../../assets/shots/v112-compact-capsule.webp";
 import indicator from "../../assets/shots/v112-compact-indicator.webp";
-import agents from "../../assets/shots/v112-en-dark-agents.webp";
+import agents from "../../assets/shots/v113-en-oled-agents.webp";
 import androidIt from "../../assets/shots/v112-android-it-dark.webp";
 import androidEn from "../../assets/shots/v112-android-en-light.webp";
 import dashIt from "../../assets/shots/v112-companion-dashboard-it.webp";
@@ -109,7 +109,7 @@ const jsonLd = {
     </div>
     <div class="container">
       <div class="monitor">
-        <Loop name="hero-island" poster={heroPoster} alt={h.heroAlt} sizes="(max-width: 1240px) 94vw, 1160px" widths={[640, 960, 1280]} eager class="screen" {...loopLabels} />
+        <Loop name="hero-island" poster={heroPoster} alt={h.heroAlt} sizes="(max-width: 1240px) 94vw, 1160px" widths={[640, 960, 1280, 1920]} eager class="screen" {...loopLabels} />
         <p class="stage-caption"><span class="dot" aria-hidden="true"></span>{h.heroCaption}</p>
       </div>
       <ul class="facts" aria-label={d.nav.performance}>
@@ -295,7 +295,7 @@ const jsonLd = {
       </div>
       <div class="bridge reveal">
         <figure class="bridge-pc">
-          <Shot src={tempo} alt={it ? "Pagina Tempo di Dynamic con timer, sveglie e promemoria" : "Dynamic's Time page with timers, alarms and reminders"} sizes="(max-width: 900px) 92vw, 420px" widths={[480, 860]} class="panel-mini" />
+          <Shot src={tempo} alt={it ? "Pagina Tempo di Dynamic con timer, sveglie e promemoria" : "Dynamic's Time page with timers, alarms and reminders"} sizes="(max-width: 900px) 92vw, 420px" widths={[480, 860, 1280, 1600]} class="panel-mini" />
           <figcaption><Icon name="monitor" size={16} />{h.companionPc}</figcaption>
         </figure>
         <div class="bridge-link" aria-hidden="true"><span>{h.companionLink}</span></div>

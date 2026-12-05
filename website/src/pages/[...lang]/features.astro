@@ -1,40 +1,40 @@
 ---
-import shelfit from "../../assets/shots/v112-it-dark-shelf.webp";
-import shelfen from "../../assets/shots/v112-en-dark-shelf.webp";
-import transferit from "../../assets/shots/v112-it-dark-share.webp";
-import transferen from "../../assets/shots/v112-en-dark-share.webp";
-import workspacesit from "../../assets/shots/v112-it-dark-workspaces.webp";
-import workspacesen from "../../assets/shots/v112-en-dark-workspaces.webp";
-import paletteit from "../../assets/shots/v112-it-dark-palette.webp";
-import paletteen from "../../assets/shots/v112-en-dark-palette.webp";
-import stopwatchen from "../../assets/shots/v112-en-dark-stopwatch.webp";
-import stopwatchit from "../../assets/shots/v112-it-dark-stopwatch.webp";
+import shelfit from "../../assets/shots/v113-it-oled-shelf.webp";
+import shelfen from "../../assets/shots/v113-en-oled-shelf.webp";
+import transferit from "../../assets/shots/v112-it-dark-transfer-demo.webp";
+import transferen from "../../assets/shots/v112-en-dark-transfer-demo.webp";
+import workspacesit from "../../assets/shots/v113-it-oled-workspaces.webp";
+import workspacesen from "../../assets/shots/v113-en-oled-workspaces.webp";
+import paletteit from "../../assets/shots/v113-it-oled-palette.webp";
+import paletteen from "../../assets/shots/v113-en-oled-palette.webp";
+import stopwatchen from "../../assets/shots/v113-en-oled-stopwatch.webp";
+import stopwatchit from "../../assets/shots/v113-it-oled-stopwatch.webp";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Shot from "../../components/Shot.astro";
 import Device from "../../components/Device.astro";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import type { ImageMetadata } from "astro";
-import usageIt from "../../assets/shots/v112-it-dark-usage.webp";
-import usageEn from "../../assets/shots/v112-en-dark-usage.webp";
-import githubIt from "../../assets/shots/v112-it-dark-github.webp";
-import githubEn from "../../assets/shots/v112-en-dark-github.webp";
-import dictationIt from "../../assets/shots/v112-it-dark-dictation.webp";
-import dictationEn from "../../assets/shots/v112-en-dark-dictation.webp";
-import homeIt from "../../assets/shots/v112-it-light-home.webp";
-import homeEn from "../../assets/shots/v112-en-light-home.webp";
-import chatIt from "../../assets/shots/v112-it-dark-chat.webp";
-import chatEn from "../../assets/shots/v112-en-dark-chat.webp";
-import agents from "../../assets/shots/v112-en-dark-agents.webp";
-import calendar from "../../assets/shots/v112-en-dark-calendar.webp";
-import notesIt from "../../assets/shots/v112-it-light-files-notes.webp";
-import notesEn from "../../assets/shots/v112-en-light-files-notes.webp";
-import tempo from "../../assets/shots/v112-en-dark-day.webp";
-import share from "../../assets/shots/v112-en-dark-share.webp";
-import music from "../../assets/shots/v112-en-dark-music.webp";
-import messages from "../../assets/shots/v112-en-dark-messages.webp";
-import homeBarIt from "../../assets/shots/v112-it-dark-homebar.webp";
-import homeBarEn from "../../assets/shots/v112-en-dark-homebar.webp";
+import usageIt from "../../assets/shots/v113-it-oled-usage.webp";
+import usageEn from "../../assets/shots/v113-en-oled-usage.webp";
+import githubIt from "../../assets/shots/v113-it-oled-github.webp";
+import githubEn from "../../assets/shots/v113-en-oled-github.webp";
+import dictationIt from "../../assets/shots/v113-it-oled-dictation.webp";
+import dictationEn from "../../assets/shots/v113-en-oled-dictation.webp";
+import homeIt from "../../assets/shots/v113-it-oled-home.webp";
+import homeEn from "../../assets/shots/v113-en-oled-home.webp";
+import chatIt from "../../assets/shots/v113-it-oled-chat.webp";
+import chatEn from "../../assets/shots/v113-en-oled-chat.webp";
+import agents from "../../assets/shots/v113-en-oled-agents.webp";
+import calendar from "../../assets/shots/v113-en-oled-calendar.webp";
+import notesIt from "../../assets/shots/v113-it-oled-files-notes.webp";
+import notesEn from "../../assets/shots/v113-en-oled-files-notes.webp";
+import tempo from "../../assets/shots/v113-en-oled-day.webp";
+import share from "../../assets/shots/v113-en-oled-share.webp";
+import music from "../../assets/shots/v113-en-oled-music.webp";
+import messages from "../../assets/shots/v113-en-oled-messages.webp";
+import homeBarIt from "../../assets/shots/v113-it-oled-homebar.webp";
+import homeBarEn from "../../assets/shots/v113-en-oled-homebar.webp";
 import deckit from "../../assets/shots/v112-companion-deck-it.webp";
 import decken from "../../assets/shots/v112-companion-deck-en.webp";
 import standbyit from "../../assets/shots/v112-companion-standby-landscape-it.webp";
@@ -47,12 +47,12 @@ import compact from "../../assets/shots/v112-compact-premium.webp";
 import capsule from "../../assets/shots/v112-compact-capsule.webp";
 import indicator from "../../assets/shots/v112-compact-indicator.webp";
 import notice from "../../assets/shots/v112-notice.webp";
-import blue from "../../assets/shots/v112-it-dark-theme-blue.webp";
-import violet from "../../assets/shots/v112-it-dark-theme-violet.webp";
-import green from "../../assets/shots/v112-it-dark-theme-green.webp";
-import sunset from "../../assets/shots/v112-it-dark-theme-sunset.webp";
-import ocean from "../../assets/shots/v112-it-dark-theme-ocean.webp";
-import red from "../../assets/shots/v112-it-dark-theme-red.webp";
+import blue from "../../assets/shots/v113-it-oled-theme-blue.webp";
+import violet from "../../assets/shots/v113-it-oled-theme-violet.webp";
+import green from "../../assets/shots/v113-it-oled-theme-green.webp";
+import sunset from "../../assets/shots/v113-it-oled-theme-sunset.webp";
+import ocean from "../../assets/shots/v113-it-oled-theme-ocean.webp";
+import red from "../../assets/shots/v113-it-oled-theme-red.webp";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -175,7 +175,7 @@ const themes = [
                   <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only “Show / hide” is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
                 </div></>
               ) : media[s.id].length > 1 ? (
-                <div class:list={["shot-grid", { odd: media[s.id].length % 2 }]}>{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800]} class="shot framed" />)}</div>
+                <div class:list={["shot-grid", { odd: media[s.id].length % 2 }]}>{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800, 1200, 1600]} class="shot framed" />)}</div>
               ) : (
                 <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
               )}
@@ -206,7 +206,7 @@ const themes = [
         <p class="lead">{f.themesSub}</p>
       </div>
       <ul class="themes">
-        {themes.map((th) => <li><Shot src={th.src} alt={it ? `Home di Dynamic con il tema ${th.name}` : `Dynamic Home with the ${th.name} theme`} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 380px" widths={[400, 800]} class="shot framed" /><span>{th.name}</span></li>)}
+        {themes.map((th) => <li><Shot src={th.src} alt={it ? `Home di Dynamic con il tema ${th.name}` : `Dynamic Home with the ${th.name} theme`} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 380px" widths={[400, 800, 1200, 1600]} class="shot framed" /><span>{th.name}</span></li>)}
       </ul>
     </div>
   </section>

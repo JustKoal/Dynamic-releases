@@ -84,7 +84,7 @@ const en = {
     demoTitle: "See Dynamic in action.",
     demoSub: "A 68-second tour of the island at real size, local voice, themes, AI Chat, music, coding agents and Dynamic Companion on Android.",
     demoPlay: "Play the 68-second tour",
-    demoNote: "Dynamic 0.11.2 interface with demo data. Italian on-screen text and English subtitles.",
+    demoNote: "Dynamic 0.11.3 interface in OLED theme with demo data. Italian on-screen text and English subtitles.",
     demoFull: "Full presentation (MP4, 2 min 53 s)",
     demoTranscriptTitle: "What the video shows",
     demoTranscript: [

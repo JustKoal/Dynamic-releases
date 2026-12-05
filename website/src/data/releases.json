@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.3",
+   "version": "0.11.3",
+   "name": "Dynamic 0.11.3",
+   "title": "",
+   "date": "2026-12-05T13:22:46Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.3",
+   "notes": "## Italiano\n\n**Dynamic 0.11.3** rifinisce l'interfaccia minimalista di Windows 11.\n\n- **Musica e Home.** La copertina riempie il player con testo e comandi su gradiente; senza copertina appare il marchio della sorgente e l'avanzamento compare solo quando la durata è nota.\n- **Menu, popup e tasti colorati.** Menu e suggerimenti restano sempre leggibili sopra le schede colorate; i tasti colorati mantengono il loro colore in hover e pressione.\n- **Mixer e Centro audio.** Rimossi «Cambia» ed elenchi di periferiche non usabili; mostrata l'uscita in uso, etichette su due righe e cursori più chiari.\n- **Meno scorrimento e stile uniforme.** Messaggi, Il mio PC, Giornata, Calendario (tutte le settimane visibili), Trasferimenti e Agenti entrano nel pannello; timer, cronometro, note e stati vuoti seguono lo stile minimal.\n- **Barra 5+5 e tema OLED.** L'etichetta della scheda attiva resta nell'evidenziazione; le sezioni aperte da «Altro» vanno a sinistra di Parla senza alterare la barra salvata. Nuovo tema **OLED** (nero assoluto).\n- **Prima apertura.** Prova generale abilitata anche su configurazioni multi-monitor.\n\nAggiornamento automatico per chi ha la 0.11.x su Windows. Companion Android invariato (0.11.2).\n\n## English\n\n**Dynamic 0.11.3** refines the minimal Windows 11 interface.\n\n- **Music & Home.** Album art fills the player with readable text and controls over a gradient; without art the player's brand is shown, and the progress bar appears only when duration is known.\n- **Menus, popovers & coloured keys.** Menus and tooltips stay readable over coloured cards; coloured keys keep their colour on hover and press.\n- **Mixer & Audio center.** Removed Change and unusable device lists; shows the active output, two-line labels, and clearer sliders.\n- **Less scrolling & uniform style.** Messages, My PC, Today, Calendar (all weeks visible), Transfers and Agents fit in the panel; timers, stopwatch, notes and empty states follow the minimal style.\n- **5+5 bar & OLED theme.** Active tab label stays inside its highlight; sections opened from More appear left of Talk without changing saved layout. New **OLED** true-black theme.\n- **First opening.** Rehearsal pre-warming enabled on multi-monitor setups as well.\n\nAutomatic update for 0.11.x on Windows. Android Companion unchanged (0.11.2).",
+   "installer": {
+    "name": "Dynamic_0.11.3_x64-setup.exe",
+    "size": 432293275,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.3/Dynamic_0.11.3_x64-setup.exe",
+    "sha256": "81faed41232c81b332c58aaacbef668e08061573ee8b70880eb4605eb13d26b6"
+   }
+  },
+  {
    "tag": "v0.11.2",
    "version": "0.11.2",
    "name": "Dynamic 0.11.2",

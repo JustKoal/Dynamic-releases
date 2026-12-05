@@ -18,10 +18,10 @@ interface Props {
   playLabel: string;
   class?: string;
 }
-const { name, poster, alt, sizes, widths = [480, 960], eager = false, pauseLabel, playLabel, class: cls } = Astro.props;
+const { name, poster, alt, sizes, widths = [640, 960, 1280, 1600, 1920], eager = false, pauseLabel, playLabel, class: cls } = Astro.props;
 ---
 <figure class:list={["loop", cls]} data-loop>
-  <Image src={poster} alt={alt} widths={widths.filter((w) => w <= poster.width)} sizes={sizes} format="webp" quality={85}
+  <Image src={poster} alt={alt} widths={widths.filter((w) => w <= poster.width)} sizes={sizes} format="webp" quality={92}
     loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="loop-poster" />
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width={poster.width} height={poster.height}>
     <source data-src={versioned(`media/${name}.webm`)} type='video/webm; codecs="vp9"' />

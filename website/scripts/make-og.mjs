@@ -10,7 +10,7 @@ const copy = {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#39;");
 const logo = await sharp("src/assets/logo.png").resize(84).png().toBuffer();
 for (const [lang, c] of Object.entries(copy)) {
-  const screenshot = await sharp(`src/assets/shots/v112-${lang}-dark-home.webp`).resize(680).png().toBuffer();
+  const screenshot = await sharp(`src/assets/shots/v113-${lang}-oled-home.webp`).resize(680).png().toBuffer();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <defs><radialGradient id="g" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="#0c1526"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
     <rect width="100%" height="100%" fill="url(#g)"/>

@@ -85,7 +85,7 @@ const it: Dict = {
     demoTitle: "Guarda Dynamic in azione.",
     demoSub: "68 secondi con l’isola a grandezza reale, la voce locale, i temi, la Chat AI, la musica, gli agenti e Dynamic Companion su Android.",
     demoPlay: "Riproduci il video di 68 secondi",
-    demoNote: "Interfaccia di Dynamic 0.11.2 con dati dimostrativi, testi in italiano e sottotitoli in inglese.",
+    demoNote: "Interfaccia di Dynamic 0.11.3 in tema OLED con dati dimostrativi, testi in italiano e sottotitoli in inglese.",
     demoFull: "Presentazione completa (MP4, 2 min 53 s)",
     demoTranscriptTitle: "Cosa mostra il video",
     demoTranscript: [
