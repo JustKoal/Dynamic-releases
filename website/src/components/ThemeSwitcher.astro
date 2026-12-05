@@ -38,6 +38,8 @@ const themes = [
           role="tab"
           aria-selected={i === 0 ? "true" : "false"}
           data-theme-btn={th.id}
+          data-theme-name={th.name}
+          data-theme-kind={it ? th.kind : th.kindEn}
           tabindex={i === 0 ? "0" : "-1"}
         >
           <span class="ts-swatch" aria-hidden="true" style={`background:${th.bg}`}>
@@ -49,19 +51,28 @@ const themes = [
     </div>
     <p class="small muted ts-note">{it ? "Oltre ai temi con sfondo dedicato ci sono Blu, Viola, Verde, Rosso e Graphite · modo Chiaro, Scuro o OLED." : "Plus accent variants Blue, Violet, Green, Red and Graphite · Light, Dark or OLED mode."}</p>
   </div>
-  <div class="ts-stage">
-    {themes.map((th, i) => (
-      <figure class:list={["ts-shot", { "is-active": i === 0 }]} data-theme-panel={th.id} aria-hidden={i === 0 ? "false" : "true"}>
-        <Image
-          src={th.src}
-          alt={it ? `Home di Dynamic 0.11.3 con tema ${th.name}` : `Dynamic 0.11.3 Home in ${th.name} theme`}
-          widths={[480, 960, 1600]}
-          sizes="(max-width: 900px) 92vw, 660px"
-          loading={i === 0 ? "eager" : "lazy"}
-        />
-        <figcaption><span class="ts-pill-tag">{it ? th.kind : th.kindEn}</span>{th.name}</figcaption>
-      </figure>
-    ))}
+  <div class="ts-preview">
+    <div class="ts-stage">
+      {themes.map((th, i) => (
+        <figure class:list={["ts-shot", { "is-active": i === 0 }]} data-theme-panel={th.id} aria-hidden={i === 0 ? "false" : "true"}>
+          <Image
+            src={th.src}
+            alt={it ? `Home di Dynamic 0.11.3 con tema ${th.name}` : `Dynamic 0.11.3 Home in ${th.name} theme`}
+            widths={[480, 960, 1600]}
+            sizes="(max-width: 900px) 92vw, 660px"
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        </figure>
+      ))}
+    </div>
+    <div class="ts-foot">
+      <span class="ts-active-badge">
+        <span class="ts-pill-tag" data-ts-kind>{it ? themes[0].kind : themes[0].kindEn}</span>
+        <span aria-hidden="true">·</span>
+        <strong data-ts-name>{themes[0].name}</strong>
+      </span>
+      <span class="small muted">800 × 460 px</span>
+    </div>
   </div>
 </div>
 
@@ -69,12 +80,18 @@ const themes = [
   document.querySelectorAll("[data-theme-studio]").forEach(function (root) {
     var btns = Array.prototype.slice.call(root.querySelectorAll("[data-theme-btn]"));
     var panels = Array.prototype.slice.call(root.querySelectorAll("[data-theme-panel]"));
+    var kindEl = root.querySelector("[data-ts-kind]");
+    var nameEl = root.querySelector("[data-ts-name]");
     var select = function (id, focus) {
       btns.forEach(function (b) {
         var on = b.getAttribute("data-theme-btn") === id;
         b.setAttribute("aria-selected", on ? "true" : "false");
         b.tabIndex = on ? 0 : -1;
-        if (on && focus) b.focus();
+        if (on) {
+          if (focus) b.focus();
+          if (kindEl) kindEl.textContent = b.getAttribute("data-theme-kind") || "";
+          if (nameEl) nameEl.textContent = b.getAttribute("data-theme-name") || "";
+        }
       });
       panels.forEach(function (p) {
         var on = p.getAttribute("data-theme-panel") === id;
@@ -124,6 +141,7 @@ const themes = [
   .ts-eyes i { width: 4px; height: 6px; border-radius: 2px; background: var(--c); box-shadow: 0 0 5px var(--c); }
   .ts-note { font-size: 0.8125rem; color: var(--text-3) !important; }
 
+  .ts-preview { display: grid; gap: 10px; }
   .ts-stage {
     position: relative; display: grid; border-radius: 20px; padding: 6px; background: #000;
     border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 28px 80px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.1);
@@ -134,10 +152,10 @@ const themes = [
   }
   .ts-shot.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
   .ts-shot img { width: 100%; height: auto; border-radius: 15px; display: block; }
-  .ts-shot figcaption {
-    position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 999px; background: rgb(0 0 0 / 0.72); border: 1px solid rgb(255 255 255 / 0.14);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 0.75rem; font-weight: 600; color: var(--text);
+  .ts-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 6px; font-size: 0.8125rem; }
+  .ts-active-badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+    background: #08090d; border: 1px solid var(--border-strong); color: var(--text);
   }
   .ts-pill-tag { color: var(--accent); font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .ts-shot { transition: none; } }
