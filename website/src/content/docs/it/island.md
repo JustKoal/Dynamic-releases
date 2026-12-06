@@ -8,7 +8,7 @@ icon: panel-top
 ## Aprire e chiudere
 
 - Fai clic sull'isola, oppure premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (globale di default) per mostrarla o nasconderla.
-- <kbd>Esc</kbd> riduce il pannello aperto. Anche il clic esterno lo riduce. Workspace, Shelf e Trasferimenti restano aperti quando cambi finestra.
+- <kbd>Esc</kbd> riduce il pannello aperto. Anche il clic esterno lo riduce. Workspace e Trasferimenti restano aperti quando cambi finestra.
 - La barra ha cinque icone per lato con **Parla** al centro: Home e fino a quattro destinazioni fissate a sinistra; **Altro**, Cerca, Impostazioni, Estendi e il menu a destra. Trovi le altre destinazioni in **Altro**. Il nome appare solo sulla scheda selezionata («Archivio» rappresenta File e note nella barra).
 - **Estendi** mostra tutte le destinazioni, le sessioni degli agenti quando il monitoraggio è attivo e i messaggi recenti dei servizi abilitati. Sugli schermi più bassi puoi scorrere la sezione estesa. **Riduci** torna al pannello standard di 800×460 px.
 

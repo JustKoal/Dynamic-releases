@@ -11,7 +11,7 @@ Use the search button in the icon bar, **More → Command Palette**, or <kbd>Ctr
 
 ## What you can find
 
-- Files and folders, through the Windows index and only while you search. If the index is off, the search is limited to the main folders and can be cancelled. <kbd>Ctrl</kbd> <kbd>Enter</kbd> shows the folder, <kbd>Shift</kbd> <kbd>Enter</kbd> adds to the Shelf.
+- Files and folders, through the Windows index and only while you search. If the index is off, the search is limited to the main folders and can be cancelled. <kbd>Ctrl</kbd> <kbd>Enter</kbd> shows the folder.
 - [Workspaces](../productivity/), notes, audio profiles, automations and shortcuts.
 - Maths and conversions, such as “25*4” or “10 km to miles”.
 - Every screen of Dynamic and every Settings page and section.

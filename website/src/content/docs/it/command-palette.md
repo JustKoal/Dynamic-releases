@@ -11,7 +11,7 @@ Usa il pulsante di ricerca nella barra di icone, **Altro → Command Palette**, 
 
 ## Cosa puoi trovare
 
-- File e cartelle, tramite l'indice di Windows e solo mentre cerchi. Se l'indice è spento, la ricerca è limitata alle cartelle principali e si può annullare. <kbd>Ctrl</kbd> <kbd>Invio</kbd> mostra la cartella, <kbd>Maiusc</kbd> <kbd>Invio</kbd> aggiunge alla Shelf.
+- File e cartelle, tramite l'indice di Windows e solo mentre cerchi. Se l'indice è spento, la ricerca è limitata alle cartelle principali e si può annullare. <kbd>Ctrl</kbd> <kbd>Invio</kbd> mostra la cartella.
 - [Workspace](../productivity/), note, profili audio, automazioni e collegamenti.
 - Calcoli e conversioni, per esempio «25*4» o «10 km in miglia».
 - Tutte le schermate di Dynamic e tutte le pagine e sezioni delle Impostazioni.

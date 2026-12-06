@@ -6,7 +6,7 @@ icon: sliders-horizontal
 ---
 
 ## Profili audio
-Apri **Centro audio → Profili audio** e salva i livelli correnti o parti da un modello. Puoi includere volume generale, microfono e livelli delle singole app. Se un’app non ha una sessione audio, il livello può essere applicato quando la sessione compare. Il ripristino rispetta le modifiche manuali.
+Apri **Musica → Mixer e profili** (oppure premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>U</kbd>) e salva i livelli correnti o parti da un modello. Puoi includere volume generale, microfono e livelli delle singole app. Se un’app non ha una sessione audio, il livello può essere applicato quando la sessione compare. Il ripristino rispetta le modifiche manuali.
 
 ## Smart Profiles
 In **Impostazioni → Automazioni** crea una regola con condizione e azioni. Per esempio collega Focus a Non disturbare e al passaggio alla pagina Produttività su Companion. L’ordine delle regole ne determina la priorità. Puoi sospenderle quando vuoi.

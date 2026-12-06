@@ -39,7 +39,7 @@
 ## What Dynamic is
 
 Dynamic is a Dynamic Island for Windows 11. It stays at the top of the desktop as a small, low-distraction pill and opens into a wide, low panel only when
-you need it. It brings together local voice commands and dictation, a Command Palette, workspaces, a file shelf, music and audio, calendar, notes, timers,
+you need it. It brings together local voice commands and dictation, a Command Palette, workspaces, unified music and audio controls, calendar, notes, timers,
 messages, coding agents, AI quotas, GitHub, hardware monitoring and automations. Timers, notes, media controls and navigation are deterministic local
 actions: they work without giving an AI permission to operate the PC. Speech recognition and synthesis run on the CPU, and only conversational text is
 sent to the AI provider you choose.
@@ -58,13 +58,13 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 [Historical 0.3.1 presentation (published 13 November 2026)](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.11.5 — Consolidation & Reliability Update
+## Latest release: 0.11.6 — Simplification & Efficiency Update
 
-**English.** Dynamic 0.11.5 focuses on synchronization, multi-monitor drag reliability, security and polish. Fixes `Condvar` cursor/visibility wake-ups (`0 Hz` when hidden), finalizes cross-DPI multi-monitor dragging with clean native region restoration, extends onboarding to a 4-step interactive tour and aligns empty-state icons (`Shelf`, `Workspaces`, `Share`, `AI Chat`, `Messages`) to the flat circular style. Strengthens Companion permission revocation checks during in-flight uploads and downloads, updates `url` to `2.5.9`, enables GitHub Private Vulnerability Reporting, and verifies automated suites across Windows Rust and **Dynamic for Android 0.11.5** (`versionCode 11005`).
+**English.** Dynamic 0.11.6 focuses on simplification, clarity and runtime efficiency ahead of `1.0`. It retires *Shelf* cleanly (idempotent, zero-truncation migration of `shelf.json` into *Notes* with backup, native OLE drag-out moved to *Transfers*, and optional Note saving for incoming texts confirmed only once saved), merges *Music* and *Audio center* into one two-tab view (*Now playing* | *Mixer & profiles*, preserving `Ctrl+Alt+U` and fixing the English mixer “All” label), and consolidates *Connections* into *Settings → Overview*. Lazy-loading, CSS pruning (`248.57 kB`), SVG eye caching, a `0 Hz` `Condvar` voice janitor and `(hwnd, exe)` caching cut warm `compactVisible` CPU by `17.4%` and GPU by `60.9%` vs `0.11.5`. Obsolete local Whisper `.bin` files were removed, and **Dynamic for Android 0.11.6** (`versionCode 11006`) is aligned.
 
-**Italiano.** Dynamic 0.11.5 consolida sincronizzazione, trascinamento multi-monitor, sicurezza e rifinitura visiva. Risolve i risvegli `Condvar` tra cursore e visibilità (`0 Hz` a isola nascosta), completa il trascinamento multi-monitor cross-DPI con ripristino pulito della regione nativa, estende la configurazione guidata a 4 passi con tour rapido e uniforma le icone degli stati vuoti (`Shelf`, `Workspace`, `Condividi`, `Chat AI`, `Messaggi`) allo stile circolare piatto. Rafforza in Companion la revoca immediata dei permessi durante upload e download già avviati, aggiorna `url` a `2.5.9`, attiva GitHub Private Vulnerability Reporting e verifica l'intera suite su Windows e **Dynamic per Android 0.11.5** (`versionCode 11005`).
+**Italiano.** Dynamic 0.11.6 punta su semplificazione, leggerezza ed efficienza in vista della `1.0`. Ritira *Shelf* senza perdite (migrazione automatica idempotente e senza troncamenti di `shelf.json` nelle *Note* con backup `.bak`, drag-out OLE nativo recuperato in *Trasferimenti* e salvataggio su *Note* opzionale per i testi ricevuti, confermato solo a scrittura riuscita), unifica *Musica* e *Centro audio* in due schede (*In riproduzione* | *Mixer e profili*, mantenendo `Ctrl+Alt+U` e correggendo *Tutto → All* in inglese) e accorpa *Connessioni* in *Impostazioni → Panoramica*. Caricamento dinamico, CSS ridotto (`248,57 kB`), cache SVG, janitor vocale a `0 Hz` su `Condvar` e cache `(hwnd, exe)` riducono a caldo del `17,4%` la CPU e del `60,9%` la GPU su `compactVisible` rispetto alla `0.11.5`. Rimossi i vecchi `.bin` Whisper locali inutilizzati; allineata **Dynamic per Android 0.11.6** (`versionCode 11006`).
 
-[Windows 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5) · [Android 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
+[Windows 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.6) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
 
 <p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
@@ -72,6 +72,7 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 | Version | Highlights |
 |---|---|
+| [0.11.5 — Consolidation & Reliability Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5) · [Android 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5) | `Condvar` cursor/visibility sync, cross-DPI multi-monitor drag, 4-step tour onboarding, flat empty states, mid-transfer Companion revocation, Rust/Android CI |
 | [0.11.4 — Stability & Quality Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) | Refined 5+5 bottom bar, flat minimal Companion Web/PWA & Android with OLED theme, atomic Companion persistence, `Condvar` idle cursor wait |
 | [0.11.3](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.3) · [0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2) · [0.11.0](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.0) | Dynamic Signature, 800×460 Home, 5+5 bar, full-bleed Music covers, OLED theme, multi-monitor pre-warming |
 | [0.10.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1) · [0.10.0 — Productivity Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.0) | Dynamic for Android APK, Command Palette 2.0, Workspaces, Shelf, Transfer, custom actions, backup & restore |
@@ -88,9 +89,9 @@ Windows screenshots use an isolated build with demo data. The Companion Web gall
 | | |
 |---|---|
 | ![Home](website/src/assets/shots/v112-en-light-home.webp)<br>**Home** with Today and quick actions | ![AI chat](website/src/assets/shots/v112-en-dark-chat.webp)<br>**AI chat** with local command suggestions |
-| ![Music](website/src/assets/shots/v112-en-dark-music.webp)<br>**Music** → Windows media sessions with cover, timeline and volume | ![Calendar](website/src/assets/shots/v112-en-dark-calendar.webp)<br>**Calendar** → read-only ICS feeds, month and agenda |
+| ![Music and Audio center](website/src/assets/shots/v116-en-oled-music-player.webp)<br>**Music & Audio** → Windows media sessions, cover, master & app volume | ![Calendar](website/src/assets/shots/v112-en-dark-calendar.webp)<br>**Calendar** → read-only ICS feeds, month and agenda |
 | ![Notes](website/src/assets/shots/v112-en-light-files-notes.webp)<br>**Notes** → local, searchable, autosaved | ![Messages](website/src/assets/shots/v112-en-dark-messages.webp)<br>**Messages** → recent WhatsApp and Telegram messages with demo data |
-| ![Transfers](website/src/assets/shots/v112-en-dark-share.webp)<br>**Transfers** → send files and text between the PC and a paired device | ![Today](website/src/assets/shots/v112-en-dark-day.webp)<br>**Today** → the timeline, appointments and quick timers |
+| ![Transfers](website/src/assets/shots/v116-en-oled-transfers.webp)<br>**Transfers** → exchange files and text with paired devices or via QR | ![Today](website/src/assets/shots/v112-en-dark-day.webp)<br>**Today** → the timeline, appointments and quick timers |
 | ![Coding agents](website/src/assets/shots/v112-en-dark-agents.webp)<br>**Coding agents** → Claude Code and Codex sessions, observation only | ![Settings](website/src/assets/shots/v112-en-dark-settings.webp)<br>**Settings** → categories and search on the left, content on the right |
 | ![Home and bar](website/src/assets/shots/v112-en-dark-homebar.webp)<br>**Home and bar** with widget, quick actions and navigation choices | ![Notification](website/src/assets/shots/v112-notice.webp)<br>**Notifications** → events appear directly in the compact island |
 
@@ -98,9 +99,9 @@ Windows screenshots use an isolated build with demo data. The Companion Web gall
 
 ### Search and productivity
 
-| Command Palette | Workspaces | Shelf | Transfer |
-| --- | --- | --- | --- |
-| ![Command Palette with sample files](website/src/assets/shots/v112-en-dark-palette.webp) | ![Sample workspaces](website/src/assets/shots/v112-en-dark-workspaces.webp) | ![Shelf with sample items](website/src/assets/shots/v112-en-dark-shelf.webp) | ![Transfers with sample data](website/src/assets/shots/v112-en-dark-share.webp) |
+| Command Palette | Workspaces | Mixer & Profiles |
+| --- | --- | --- |
+| ![Command Palette with sample files](website/src/assets/shots/v112-en-dark-palette.webp) | ![Sample workspaces](website/src/assets/shots/v112-en-dark-workspaces.webp) | ![Music Mixer and Audio Profiles](website/src/assets/shots/v116-en-oled-music-audio.webp) |
 
 ### Agent usage, GitHub and dictation
 
@@ -149,14 +150,13 @@ Sample data only. No account, device or hardware value from a personal PC is sho
 - **Share files** → pick a file or drag it from File Explorer, start sharing and scan the QR code with your phone on the same network. While this page is open the island stays open even if you click elsewhere, so you can drag files in.
 - **System monitor** → CPU, GPU/VRAM, RAM, physical-network traffic and disks from Windows APIs, with a shared 1/2/5-second sampling interval. CPU temperature can be read from MSI Afterburner or HWiNFO when their shared-memory interface is already available; Dynamic installs no driver.
 - **Dynamic Companion** → multi-page local dashboards, configurable widgets, Control Deck and StandBy on phones and tablets. On Android the official app pairs with a QR code and no certificate to install. Browsers use a local Dynamic CA installed manually on the device; authorised controls include volume, microphone mute, PC timers, Do Not Disturb and quick actions. Plain HTTP remains limited to lower-risk viewing and music on trusted networks.
-- **Audio center and Audio Profiles** → saved levels, master and per-app volume, current outputs and inputs, and microphone level/mute through Windows audio sessions; Windows exposes no supported API for changing the default output.
+- **Music, Audio center and Profiles** → unified view (*Now playing* | *Mixer & profiles*, `Ctrl+Alt+U`) for Windows media sessions, cover art and transport controls, master and per-app volume, current outputs and inputs, microphone level/mute and saved Audio Profiles; Windows exposes no supported API for changing the default output.
 - **Gaming mode** → during a fullscreen app or manual Gaming mode, local wake-word processing is suspended and hidden messaging WebViews are closed, then restored gradually. This reduces background processes and memory; no FPS improvement is claimed.
 - **Coding agents** → optional monitoring for concurrent Claude Code and Codex sessions through local hooks; prompt and tool contents are discarded. Companion can show state and attention requests, but approvals stay on the PC.
 - **Personalisation** → thirteen themes (Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass, OLED), four compact styles, island characters, docking/floating modes, multi-monitor placement and configurable shortcuts.
 - **Command Palette 2.0** → files and folders from the Windows index, workspaces, notes, audio profiles and automations, plus a local calculator and unit conversions.
 - **Workspaces** → open apps, folders and sites together from the page, the palette, voice, Control Deck or automations.
-- **Shelf** → a temporary place for files, links and text. Files stay where they are.
-- **Transfer** → files, text and links between the PC and paired Companion devices over local HTTPS, confirmed on arrival.
+- **Transfer** → files, text and links between the PC and paired Companion devices over local HTTPS, confirmed on arrival; received files support direct drag-out to other apps, and received text can be copied in one click or saved to Notes.
 - **Backup and restore** → selective, versioned, with a safety copy. Never credentials, keys or pairings.
 - **Quick access** → Command Palette with local actions for Gaming, microphone and agents, reorderable favourites and optional shortcuts; audio centre; text-file attachments in the Chat composer.
 - **Fullscreen awareness** → can hide while a fullscreen app occupies the same monitor; no overlay injection or screen capture.

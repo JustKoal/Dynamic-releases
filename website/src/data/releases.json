@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.6",
+   "version": "0.11.6",
+   "name": "Dynamic 0.11.6 — Simplification & Efficiency Update",
+   "title": "Simplification & Efficiency Update",
+   "date": "2026-12-06T23:06:57Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.6",
+   "notes": "## Italiano\n\n**Dynamic 0.11.6** semplifica funzioni e interfaccia e ottimizza l’utilizzo di CPU, GPU e memoria in preparazione alla `1.0`.\n\n- **Rimozione di Shelf senza perdita dati.** Ritirata `Shelf` con migrazione automatica, idempotente e senza troncamenti da `shelf.json` nelle *Note* (divisione dei testi oltre il limite singolo, controlli di capienza con rollback, preservazione di note non salvate e backup `.bak`). Il drag-out OLE nativo è disponibile sui file ricevuti nei *Trasferimenti*; i testi ricevuti restano temporanei in memoria con salvataggio opzionale su *Note* confermato solo a scrittura riuscita.\n- **Unificazione Musica + Centro audio e Panoramica + Connessioni.** *Musica* integra *In riproduzione* e *Mixer e profili* su `800×460 px` senza modale sovrapposta (conservati `Ctrl+Alt+U`, tasto Home e scheda uscita; in inglese corretto *Tutto → All* nel mixer). *Impostazioni → Panoramica* assorbe le verifiche di *Connessioni*.\n- **Efficienza, sicurezza e pulizia pacchetto.** Caricamento on-demand di dizionari/dati mock (`-24%` JS iniziale), CSS ridotto (`248,57 kB`), cache `WeakMap` SVG, janitor vocale a `0 Hz` su `Condvar`, guardia Gaming Boost e cache `(hwnd, exe)` (`-17,4%` CPU e `-60,9%` GPU su `compactVisible` a caldo rispetto alla `0.11.5`); verifiche di autorizzazione più strette in `share.rs` e rimozione dei vecchi file Whisper `.bin` locali inutilizzati.\n\nAggiornamento automatico su Windows da `0.11.x` con verifica **Minisign** (*Impostazioni → Informazioni*). L’installer non ha firma Authenticode: Windows SmartScreen può mostrare un avviso al primo avvio manuale.\n\n## English\n\n**Dynamic 0.11.6** streamlines features and UI while cutting CPU, GPU and memory overhead ahead of `1.0`.\n\n- **Clean Shelf retirement with zero data loss.** Retired `Shelf` with idempotent, zero-truncation migration of `shelf.json` into *Notes* (chunking long entries, capacity checks with rollback, unsaved notes untouched, `.bak` backup preserved). Native OLE drag-out moves to received files in *Transfers*, and incoming text stays temporary in memory with optional *Save to Notes* confirmed only once persisted.\n- **Unified Music + Audio center and Overview + Connections.** *Music* combines *Now playing* and *Mixer & profiles* in `800×460 px` without an overlapping modal (`Ctrl+Alt+U`, Home button and output card preserved; fixed English mixer “Everything” → “All”). *Settings → Overview* absorbs *Connections* diagnostics and integrations.\n- **Efficiency, share hardening & cleanup.** On-demand loading for EN/mock chunks (`-24%` initial JS), trimmed CSS (`248.57 kB`), SVG eye caching, `0 Hz` `Condvar` voice janitor, Gaming Boost guard and `(hwnd, exe)` cache (`-17.4%` CPU and `-60.9%` GPU on warm `compactVisible` vs `0.11.5`); stricter per-read/per-chunk authorization in `share.rs` and removal of obsolete local Whisper `.bin` files.\n\nAutomatic update on Windows from `0.11.x` with **Minisign** verification (*Settings → About*). The installer has no Authenticode signature, so Windows SmartScreen may warn on manual install.\n",
+   "installer": {
+    "name": "Dynamic_0.11.6_x64-setup.exe",
+    "size": 432326181,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.6/Dynamic_0.11.6_x64-setup.exe",
+    "sha256": "3fb9ff67856ad3ce5e7b4fad756141c6e446438310ea7dd8b02cc906b3f31a3d"
+   }
+  },
+  {
    "tag": "v0.11.5",
    "version": "0.11.5",
    "name": "Dynamic 0.11.5",
@@ -716,6 +731,18 @@
   }
  ],
  "android": [
+  {
+   "tag": "android-v0.11.6",
+   "version": "0.11.6",
+   "date": "2026-12-06T23:06:23Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.6.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.6/Dynamic-Companion_0.11.6.apk",
+    "sha256": "427793f560379bb9fa1486c01031b7973e4da0e60d0bc96497b2768aaf5a5c41"
+   }
+  },
   {
    "tag": "android-v0.11.5",
    "version": "0.11.5",

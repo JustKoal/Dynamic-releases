@@ -1,6 +1,4 @@
 ---
-import shelfit from "../../assets/shots/v113-it-oled-shelf.webp";
-import shelfen from "../../assets/shots/v113-en-oled-shelf.webp";
 import transferit from "../../assets/shots/v112-it-dark-transfer-demo.webp";
 import transferen from "../../assets/shots/v112-en-dark-transfer-demo.webp";
 import workspacesit from "../../assets/shots/v113-it-oled-workspaces.webp";
@@ -32,7 +30,8 @@ import notesIt from "../../assets/shots/v113-it-oled-files-notes.webp";
 import notesEn from "../../assets/shots/v113-en-oled-files-notes.webp";
 import tempo from "../../assets/shots/v113-en-oled-day.webp";
 import share from "../../assets/shots/v113-en-oled-share.webp";
-import music from "../../assets/shots/v113-en-oled-music.webp";
+import music from "../../assets/shots/v116-en-oled-music-player.webp";
+import musicAudio from "../../assets/shots/v116-en-oled-music-audio.webp";
 import messages from "../../assets/shots/v113-en-oled-messages.webp";
 import homeBarIt from "../../assets/shots/v113-it-oled-homebar.webp";
 import homeBarEn from "../../assets/shots/v113-en-oled-homebar.webp";
@@ -73,7 +72,6 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   voice: [{ src: it ? chatIt : chatEn, alt: it ? "Chat AI con suggerimenti per i comandi locali" : "AI chat with suggestions for local commands" }],
   agents: [{ src: agents, alt: it ? "Pagina Agenti con sessioni di Claude Code e Codex, una in attesa di autorizzazione" : "Agents page with Claude Code and Codex sessions, one waiting for authorisation" }],
   workspaces: [{ src: it ? workspacesit : workspacesen, alt: it ? "Workspace dimostrativi con app, cartelle e siti" : "Sample workspaces with apps, folders and sites" }],
-  shelf: [{ src: it ? shelfit : shelfen, alt: it ? "Dynamic Shelf con file, collegamento e testo dimostrativi" : "Dynamic Shelf with a sample link, text and files" }],
   transfer: [{ src: it ? transferit : transferen, alt: it ? "Trasferimenti con una richiesta in arrivo e un invio in corso, dati dimostrativi" : "Transfers with an incoming request and a transfer in progress, sample data" }],
   productivity: [
     { src: calendar, alt: it ? "Calendario mensile con agenda" : "Monthly calendar with agenda" },
@@ -85,7 +83,10 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
     { src: tempo, alt: it ? "Tempo: timer, sveglie e promemoria" : "Time: timers, alarms and reminders" },
   ],
   standby: [{ src: it ? standbyit : standbyen, alt: d.companion.gallery[5].alt }],
-  audio: [{ src: music, alt: it ? "Musica con copertina, avanzamento, controlli e volume di Windows" : "Music with cover art, playback controls and Windows volume" }],
+  audio: [
+    { src: music, alt: it ? "Musica e Centro audio: sessioni, copertina e fader di volume" : "Music and Audio center: media sessions, cover art and volume faders" },
+    { src: musicAudio, alt: it ? "Musica → Mixer e profili: dispositivi, microfono e profili audio" : "Music → Mixer & profiles: audio devices, microphone and saved profiles" },
+  ],
   messages: [{ src: messages, alt: it ? "Messaggi: WhatsApp e Telegram in un unico posto, non collegati" : "Messages: WhatsApp and Telegram in one place, shown not connected" }],
 };
 // Portrait phone screenshots are shown in a device frame.
@@ -98,12 +99,12 @@ const links: Record<string, [string, string]> = {
   companion: ["companion/", d.home.companionCta],
   voice: ["docs/voice/", d.common.readGuide], ai: ["docs/ai/", d.common.readGuide], agents: ["docs/ai/", d.common.readGuide], usage: ["docs/ai/", d.common.readGuide],
   palette: ["docs/command-palette/", d.common.readGuide],
-  workspaces: ["docs/productivity/", d.common.readGuide], shelf: ["docs/productivity/", d.common.readGuide], transfer: ["docs/productivity/", d.common.readGuide], backup: ["docs/productivity/", d.common.readGuide],
+  workspaces: ["docs/productivity/", d.common.readGuide], transfer: ["docs/productivity/", d.common.readGuide], backup: ["docs/productivity/", d.common.readGuide],
   automations: ["docs/profiles/", d.common.readGuide], audio: ["docs/profiles/", d.common.readGuide], time: ["docs/profiles/", d.common.readGuide],
   deck: ["docs/companion/", d.common.readGuide],
   system: ["docs/hardware/", d.common.readGuide], gaming: ["performance/#gaming", d.nav.performance], updates: ["download/", d.nav.download],
 };
-const demo = ["audio", "productivity", "time", "workspaces", "shelf", "transfer", "palette", "deck", "standby", "companion"];
+const demo = ["audio", "productivity", "time", "workspaces", "transfer", "palette", "deck", "standby", "companion"];
 // Every feature belongs to exactly one category; an item missing from both lists fails the build.
 const byId = Object.fromEntries(f.sections.map((s) => [s.id, s]));
 const shown = f.groups.flatMap((g) => g.items);
