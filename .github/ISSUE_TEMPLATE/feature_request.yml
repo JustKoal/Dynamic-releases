@@ -1,0 +1,30 @@
+name: Feature or UX feedback / Proposta o feedback
+description: Share feedback, usability ideas, or feature requests (privacy-respecting, no telemetry).
+title: "[Feedback] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dynamic has **no background analytics or telemetry**. Feedback shared here directly guides improvements for 0.11.x and 1.0.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Area
+      options:
+        - Island & UI / Design
+        - Onboarding & Settings
+        - Local Voice / AI Chat
+        - Gaming Mode & Performance
+        - Dynamic Companion (Android / Web)
+        - Website / Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Idea or feedback / Proposta o parere
+      description: What problem does this solve, or what felt confusing/missing during real use?
+    validations:
+      required: true

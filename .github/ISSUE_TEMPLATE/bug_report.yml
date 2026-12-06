@@ -1,0 +1,48 @@
+name: Bug report / Segnalazione di un problema
+description: Report an issue in Dynamic for Windows or Dynamic Companion (Android / Web). Never attach personal tokens, calendar URLs, or sensitive data.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **Dynamic**. Please do **not** attach security vulnerabilities here — see [`SECURITY.md`](../../SECURITY.md) instead.
+        Never share API keys, OAuth tokens, pairing QR codes, `.bin`/`.dpapi` files, or private ICS calendar URLs.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Piattaforma
+      options:
+        - Windows 11 Desktop
+        - Dynamic Companion (Android APK)
+        - Dynamic Companion (Web / iPhone / iPad)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dynamic version & OS build
+      description: Found in Settings -> About (or App updates on Android).
+      placeholder: "e.g. Windows 0.11.4, Windows 11 24H2 / Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / Cosa è successo?
+      description: Clear summary of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Come riprodurlo
+      placeholder: |
+        1. Open ...
+        2. Click / Drag ...
+        3. Observe ...
+  - type: textarea
+    id: environment
+    attributes:
+      label: Display / hardware notes (optional)
+      description: E.g. multi-monitor DPI/refresh rate, fullscreen game, theme (Light/Dark/OLED).

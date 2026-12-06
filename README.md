@@ -54,33 +54,17 @@ sent to the AI provider you choose.
 
 [Watch the 68-second tour with English subtitles](https://justkoal.github.io/Dynamic-releases/#demo) · [Guarda il video in italiano](https://justkoal.github.io/Dynamic-releases/it/#demo) · [Full presentation, 2 min 53 s](https://justkoal.github.io/Dynamic-releases/media/dynamic-promo-1080p.mp4)
 
-The Dynamic 0.11.2 tour opens the 800×460 Home at real scale on a Windows 11 desktop. It shows a local voice timer, themes, AI Chat, music controls, coding agents and the Android app with its Dashboard and Control Deck. The full presentation also covers offline dictation, messages, workspaces, Shelf and transfers. Italian titles, English subtitles for the tour, original music and demo data.
+The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 December 2026; earlier clips are from Dynamic 0.11.2, 4 December 2026) at real scale on a Windows 11 desktop. It shows a local voice timer, themes, AI Chat, music controls, coding agents and the Android app with its Dashboard and Control Deck. Italian titles, English subtitles for the tour, original music and demo data.
 
-[Historical presentation for 0.3.1](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
+[Historical 0.3.1 presentation (published 13 November 2026)](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.11.4 — Stability & Quality Update
+## Latest release: 0.11.5 — Consolidation & Reliability Update
 
-**English.** Dynamic refines the minimal 800×460 Windows 11 experience and brings the same visual language across the entire ecosystem. The symmetric 5+5 bottom bar keeps balanced `6 px` edge padding, uniform selection pills, complete labels («Archivio» / «Files»), and pointer clicks free of stale focus outlines while preserving keyboard navigation and intact expanded-Home geometry. Dynamic Companion Web/PWA and **Dynamic for Android 0.11.4** adopt flat surfaces, circular coloured icons, full pure-black **OLED** theme support, and clean small-screen spacing. Under the hood, Companion disk persistence is atomic with I/O rollback, the idle cursor monitor waits on events (`Condvar`, `0 Hz` when hidden), and `FormSync` avoids redundant window updates.
+**English.** Dynamic 0.11.5 focuses on synchronization, multi-monitor drag reliability, security and polish. Fixes `Condvar` cursor/visibility wake-ups (`0 Hz` when hidden), finalizes cross-DPI multi-monitor dragging with clean native region restoration, extends onboarding to a 4-step interactive tour and aligns empty-state icons (`Shelf`, `Workspaces`, `Share`, `AI Chat`, `Messages`) to the flat circular style. Strengthens Companion permission revocation checks during in-flight uploads and downloads, updates `url` to `2.5.9`, enables GitHub Private Vulnerability Reporting, and verifies automated suites across Windows Rust and **Dynamic for Android 0.11.5** (`versionCode 11005`).
 
-**Italiano.** Dynamic rifinisce l’esperienza minimalista da 800×460 px su Windows 11 e uniforma l’intero ecosistema. La barra simmetrica 5+5 mantiene margini laterali da `6 px`, riquadri uniformi, etichette complete («Archivio» / «Files»), nessun focus residuo con il mouse preservando l’accessibilità da tastiera e una resa integra anche nella Home estesa. Dynamic Companion Web/PWA e **Dynamic per Android 0.11.4** adottano superfici piatte, icone circolari colorate, supporto completo al tema **OLED** nero assoluto e layout leggibili anche sugli schermi compatti. Sotto il cofano, la persistenza Companion è atomica con rollback su errore I/O, il controllo del cursore usa attese ad eventi (`Condvar`, `0 Hz` da nascosto) e `FormSync` evita chiamate finestra superflue.
+**Italiano.** Dynamic 0.11.5 consolida sincronizzazione, trascinamento multi-monitor, sicurezza e rifinitura visiva. Risolve i risvegli `Condvar` tra cursore e visibilità (`0 Hz` a isola nascosta), completa il trascinamento multi-monitor cross-DPI con ripristino pulito della regione nativa, estende la configurazione guidata a 4 passi con tour rapido e uniforma le icone degli stati vuoti (`Shelf`, `Workspace`, `Condividi`, `Chat AI`, `Messaggi`) allo stile circolare piatto. Rafforza in Companion la revoca immediata dei permessi durante upload e download già avviati, aggiorna `url` a `2.5.9`, attiva GitHub Private Vulnerability Reporting e verifica l'intera suite su Windows e **Dynamic per Android 0.11.5** (`versionCode 11005`).
 
-[Windows 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
-
-### Previous 0.11.x: 0.11.2 — Experience Update
-
-**English.** Dynamic opens into an 800×460 panel with a configurable Home. Choose Today, Weather, Clock or no main widget, and hide any of the four quick actions. The bar has five icons per side with Talk centred, and only the active destination shows its name. Under **Settings → Phone and tablet**, open a paired device’s permissions, Dashboard and Control Deck, browser and app access or management. The Android app also has a revised start screen for paired PCs. Version 0.11.2 balances the bar, aligns Settings with the minimal design and makes the eye animation levels clearly distinct; 0.11.0 and 0.11.1 installs receive it through the automatic update.
-
-**Italiano.** Dynamic si apre in un pannello di 800×460 px con una Home personalizzabile. Puoi scegliere Giornata, Meteo, Orologio o nessun widget principale e nascondere ciascuna azione rapida. La barra ha cinque icone per lato con Parla al centro e solo la destinazione attiva mostra il proprio nome. In **Impostazioni → Telefono e tablet** puoi aprire autorizzazioni, Dashboard e Control Deck, accessi o gestione del singolo dispositivo. L’app Android ha una schermata iniziale aggiornata per i PC associati. La 0.11.2 bilancia la barra, uniforma le Impostazioni al design minimal e rende distinguibili i livelli di animazione degli occhi; arriva con l’aggiornamento automatico da 0.11.0 e 0.11.1.
-
-[Windows 0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2) · [Android 0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.2) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
-
-## 0.10.1 — Companion Android
-
-**English.** **Dynamic for Android** is the official Companion app for Android 10 and later, as an APK. Scan the QR code shown by Dynamic on your PC and pairing starts on its own: there is no certificate to install, because the app verifies the PC with the fingerprint in the code and trusts only that PC. With **Add another access** on a paired device, the app and browser share the dashboard, permissions and custom settings. Send files and links to Transfers from the Android Share menu. The app has its own signed updates. In Companion, **Refresh** syncs the current page, custom actions update in Control Deck, and multi-file transfer requests stay readable.
-
-**Italiano.** **Dynamic per Android** è l’app ufficiale di Companion per Android 10 e versioni successive, in APK. Inquadri il QR di Dynamic sul PC e l’associazione parte da sola: non ci sono certificati da installare, perché l’app verifica il PC con l’impronta contenuta nel codice e si fida solo di quello. Con **Collega un altro accesso** su un dispositivo associato, app e browser condividono dashboard, permessi e personalizzazioni. Dal menu Condividi di Android invii file e link a Trasferimenti. L’app ha aggiornamenti propri e firmati. In Companion, **Aggiorna** rilegge la pagina corrente, le azioni personalizzate si riallineano nel Control Deck e le richieste di trasferimento con più file restano leggibili.
-
-[Release notes / Note di rilascio](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1) · [App and guide](https://justkoal.github.io/Dynamic-releases/android/) · [App e guida](https://justkoal.github.io/Dynamic-releases/it/android/)
+[Windows 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5) · [Android 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
 
 <p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
@@ -88,7 +72,9 @@ The Dynamic 0.11.2 tour opens the 800×460 Home at real scale on a Windows 11 de
 
 | Version | Highlights |
 |---|---|
-| [0.10.0 — Productivity Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.0) | Command Palette 2.0, Workspaces, Shelf, Transfer, custom actions, backup and restore |
+| [0.11.4 — Stability & Quality Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) | Refined 5+5 bottom bar, flat minimal Companion Web/PWA & Android with OLED theme, atomic Companion persistence, `Condvar` idle cursor wait |
+| [0.11.3](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.3) · [0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2) · [0.11.0](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.0) | Dynamic Signature, 800×460 Home, 5+5 bar, full-bleed Music covers, OLED theme, multi-monitor pre-warming |
+| [0.10.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.1) · [0.10.0 — Productivity Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.10.0) | Dynamic for Android APK, Command Palette 2.0, Workspaces, Shelf, Transfer, custom actions, backup & restore |
 | [0.9.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.9.1) · [0.9.0 — Companion Revolution](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.9.0) | Multi-page dashboards, Control Deck, StandBy, Audio Profiles, Smart Profiles, stopwatch and Focus |
 | [0.8.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.8.1) · [0.8.0 — Intelligence Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.8.0) | Agent usage, GitHub dashboard, offline dictation |
 | [0.7.0 — International Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.7.0) | Interface, installer, voice commands and Companion in English and Italian |
@@ -246,8 +232,7 @@ profile, accounts, notes, calendars, paired devices and WebView sessions.
 
 - The Windows Firewall prompt for Share file has not been observed on a clean PC.
 - **Glass needs Windows transparency effects** to be translucent; with them off it uses an opaque smoke grey.
-- **Codex hooks.** A real Codex CLI session verified delivery of `SessionStart`, `UserPromptSubmit` and `Stop` on Dynamic 0.8.1. **Settings → AI agents → Check in Codex** reports detected, enabled and trusted entries separately. In `/hooks`, review definitions that changed since approval. End-to-end use in Codex Desktop and VS Code remains to be tested.
-- **Hook Codex.** Una sessione reale di Codex CLI ha verificato la ricezione di `SessionStart`, `UserPromptSubmit` e `Stop` su Dynamic 0.8.1. **Impostazioni → Agenti AI → Verifica in Codex** distingue le voci rilevate, abilitate e autorizzate. Rivedi in `/hooks` le definizioni cambiate dopo l’approvazione. Restano da verificare Codex Desktop e VS Code.
+- **Codex hooks.** A real Codex CLI session verified delivery of `SessionStart`, `UserPromptSubmit` and `Stop` on Dynamic 0.8.1. **Settings → AI agents → Check in Codex** reports detected, enabled and trusted entries separately. In `/hooks`, review definitions that changed since approval. End-to-end use in Codex Desktop and VS Code remains to be tested. ([Guida in italiano](https://justkoal.github.io/Dynamic-releases/it/docs/troubleshooting/))
 - **PawnIO (experimental, optional, off by default) is not yet validated on real hardware.** If you don't use MSI Afterburner or HWiNFO, Dynamic can read the CPU die temperature through [PawnIO](https://pawnio.eu/), if you installed it yourself: AMD Ryzen Zen–Zen 5 (Tctl/Tdie) and Intel (CPU Package). Dynamic never installs PawnIO and ships none of its modules: only when you press **Prepare** does it download the pinned official namazso/PawnIO.Modules release from GitHub, used only if the SHA-256 hashes match. Windows asks once to set up a small read-only helper in Program Files and again at each authorization (shown as an unknown publisher: no Authenticode signature). Dynamic itself never runs as administrator. Some anti-cheat software may flag kernel drivers of this kind. MSI Afterburner was verified with live shared-memory data; HWiNFO parsing was verified without completing a live HWiNFO session.
 - The Android app is distributed as an APK and is not on the Play Store.
 - WhatsApp group and sender details depend on what WhatsApp Web puts in its notifications.
@@ -256,6 +241,14 @@ profile, accounts, notes, calendars, paired devices and WebView sessions.
 - Windows offers no public API for apps to change the default audio output: Dynamic tells you which output is in use and points to Win+Ctrl+V.
 - Chat attachments accept text files only and have not been sent to a real ChatGPT or Gemini account yet.
 - The installer has a valid updater minisign signature but no Authenticode certificate; SmartScreen may warn.
+
+## Feedback & Security
+
+Dynamic collects **no background analytics or telemetry**. Feedback stays voluntary:
+
+- **Report a bug:** open a [Bug report](https://github.com/JustKoal/Dynamic-releases/issues/new?template=bug_report.yml) with your Dynamic version (`Settings -> About`), OS build, and steps to reproduce.
+- **Share feedback or ideas:** open a [Feedback / feature request](https://github.com/JustKoal/Dynamic-releases/issues/new?template=feature_request.yml).
+- **Security vulnerabilities:** **never** open a public issue — report privately via [`SECURITY.md`](SECURITY.md).
 
 ## Support
 

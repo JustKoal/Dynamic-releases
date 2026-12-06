@@ -7,9 +7,9 @@ icon: list-checks
 
 ## La configurazione guidata
 
-Al primo avvio Dynamic propone la **Configurazione guidata**, che ti accompagna nelle scelte principali: provider AI, microfono e voce, aspetto dell'isola. Ogni passaggio si può saltare e modificare in seguito.
+Al primo avvio Dynamic propone una breve configurazione guidata saltabile. In quattro passaggi presenta le funzioni principali (comandi vocali locali, Command Palette, modalità Gaming, Companion), la scelta facoltativa del provider AI, microfono/lingua e collegamento del telefono. Ogni passaggio si può saltare e modificare in seguito.
 
-Puoi riaprirla in qualsiasi momento da **Impostazioni → Generale → Riapri la configurazione guidata**.
+Puoi riaprirla in qualsiasi momento da **Impostazioni → Generale → Riapri la configurazione guidata**, e raggiungere le guide online da **Impostazioni → Informazioni → Guide online**.
 
 ## Cosa funziona senza configurare nulla
 

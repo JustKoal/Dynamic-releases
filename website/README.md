@@ -30,10 +30,7 @@ node scripts/check-links.mjs   # fails on broken internal links, missing lang/ca
 ## Releases
 
 Windows and Android versions, titles, dates, download links, sizes, SHA-256, the home page "latest release" card and the changelog come from the GitHub Releases API **at build time**; the browser never calls the API.
-Publishing, editing or deleting a release starts the workflow, but the `github-pages` environment currently allows deployments from
-`main` only: the run on the release tag builds and is then rejected. Until a `v*` tag rule is added to that environment, run the
-workflow manually after a release (`gh workflow run website.yml --ref main`). If the API is unreachable, the committed snapshot is used
-(refresh it with `node scripts/update-snapshot.mjs`). The workflow only reads releases: it never changes `latest.json`, `android-feed`, installers or signatures.
+When a release is published, edited, or deleted, [`.github/workflows/website.yml`](../.github/workflows/website.yml) automatically runs a `redispatch` job on `main` (`gh workflow run website.yml --ref main`) so GitHub Pages always deploys from the protected `main` branch. You can still trigger `workflow_dispatch` on `main` manually if needed. If the API is unreachable, the committed snapshot is used (refresh it with `node scripts/update-snapshot.mjs`). The workflow only reads releases: it never changes `latest.json`, `android-feed`, installers or signatures.
 
 - `normalize()` keeps stable `v*` releases (Windows) and `android-v*` pre-releases with an APK (Android): the two versions are independent.
   Never hard-code a version, date, size or link in the pages. Only "Dynamic 0.10.1 or later", the minimum for the Android app, is fixed text.
