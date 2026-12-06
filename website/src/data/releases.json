@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.5",
+   "version": "0.11.5",
+   "name": "Dynamic 0.11.5",
+   "title": "",
+   "date": "2026-12-06T18:10:10Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5",
+   "notes": "## Italiano\n\n**Dynamic 0.11.5** consolida sincronizzazione nativa, trascinamento multi-monitor, configurazione guidata e sicurezza Companion su Windows 11 e Android.\n\n- **Sincronizzazione nativa e multi-monitor.** Risolta la potenziale lost wake-up su `Condvar` nel thread del cursore unificando stato abilitato e visibilità su un unico mutex con notifica sincrona; completato il trascinamento multi-monitor cross-DPI sospendendo `SetWindowRgn` durante il drag, serializzando `save_pending` fino al ripristino della regione e introducendo il ripiego anti-area-invisibile in `restore_drag_rgn_with`.\n- **Onboarding e grafica minimal.** Configurazione guidata rapida estesa a 4 passaggi con tour interattivo ad alto contrasto in Chiaro, Scuro e OLED, accesso rapido alle guide e riapertura da *Impostazioni → Generale*; uniformate al formato circolare piatto (`48×48 px`) le icone vuote di Shelf, Workspace, Share, Chat AI e Cronologia messaggi.\n- **Sicurezza Companion e dipendenze.** Rafforzati i controlli di revoca/permesso `transfer` in `upload` e `download` prima e subito dopo le letture bloccanti e alla chiusura, con pulizia dei provvisori; aggiornato `url` (`2.5.8 → 2.5.9`), aggiornato `org.json:json` nei test Android (`20260719`) ed estesa la CI con runner Windows Rust (Clippy, test, `cargo audit`) e Android.\n\nAggiornamento automatico su Windows da 0.11.x (`minisign`) e su Android dal feed dedicato (`0.11.5`, `versionCode 11005`).\n\n## English\n\n**Dynamic 0.11.5** consolidates native synchronization, cross-DPI multi-monitor dragging, onboarding and Companion security on Windows 11 and Android.\n\n- **Native synchronization & multi-monitor.** Resolved a potential `Condvar` lost wake-up in the cursor thread by unifying enabled and visibility state behind a single mutex with synchronous notification; finalized cross-DPI multi-monitor dragging by suspending `SetWindowRgn` during drags, serializing `save_pending` until region restoration and adding a resize fallback when region restoration fails.\n- **Onboarding & flat minimal icons.** Extended quick onboarding to a 4-step tour legible across Light, Dark and OLED themes with quick guide links and Settings reopening; aligned empty-state icons across Shelf, Workspaces, Share, AI Chat and Message History to the flat circular style (`48×48 px`).\n- **Companion security & dependencies.** Strengthened `transfer` permission/revocation checks in `upload` and `download` before and immediately after blocking I/O and before completion with clean partial cleanup; updated `url` to `2.5.9`, updated Android test `org.json:json` to `20260719`, and expanded CI across Windows Rust (Clippy, unit tests, `cargo audit`) and Android.\n\nAutomatic update on Windows from 0.11.x (`minisign`) and on Android via the dedicated update feed (`0.11.5`, `versionCode 11005`).",
+   "installer": {
+    "name": "Dynamic_0.11.5_x64-setup.exe",
+    "size": 432308028,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.5/Dynamic_0.11.5_x64-setup.exe",
+    "sha256": "4e2e64e3bd9575c4210e75c1037c57359efc25ca2bb938dcc80e2e5c0a8f8866"
+   }
+  },
+  {
    "tag": "v0.11.4",
    "version": "0.11.4",
    "name": "Dynamic 0.11.4",
@@ -701,6 +716,18 @@
   }
  ],
  "android": [
+  {
+   "tag": "android-v0.11.5",
+   "version": "0.11.5",
+   "date": "2026-12-06T18:10:28Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.5.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.5/Dynamic-Companion_0.11.5.apk",
+    "sha256": "3a6eeb4650702447a209641d0cfdc16d28d881a218159dd70651e01061291d85"
+   }
+  },
   {
    "tag": "android-v0.11.4",
    "version": "0.11.4",
