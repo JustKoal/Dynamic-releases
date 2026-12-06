@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.4",
+   "version": "0.11.4",
+   "name": "Dynamic 0.11.4",
+   "title": "",
+   "date": "2026-12-06T12:50:16Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4",
+   "notes": "## Italiano\n\n**Dynamic 0.11.4** rifinisce barra di navigazione, ecosistema Companion, affidabilità e reattività su Windows 11 e Android.\n\n- **Barra di navigazione 5+5.** Margini simmetrici ai bordi (`6 px`), riquadri uniformi (`66×48 px`), Parla centrato, etichette complete («Archivio» / «Files») leggibili in ogni tema, nessun focus residuo con il mouse preservando l'accessibilità da tastiera e resa integra nella Home estesa.\n- **Ecosistema Companion uniformato.** Companion Web/PWA e app Android 0.11.4 adottano lo stile piatto minimal con icone circolari colorate, tema OLED completo e layout leggibili senza abbreviazioni superflue su schermi compatti.\n- **Affidabilità Companion e persistenza.** Scrittura atomica su disco prima della conferma di associazioni e revoche, rollback in memoria su errore I/O (`HTTP 503`) e parser HTTP limitato (`8 KiB`).\n- **Prestazioni, sincronizzazione e finiture.** Risveglio su `Condvar` (`0 Hz` a isola nascosta), `FormSync` limitato senza chiamate finestra superflue, animazione in pausa a isola nascosta e etichette IT/EN riallineate.\n\nAggiornamento automatico su Windows da 0.11.x (`minisign`) e su Android dal feed dedicato (`0.11.4`, `versionCode 11004`).\n\n## English\n\n**Dynamic 0.11.4** refines the navigation bar, the Companion ecosystem, persistence reliability and responsiveness on Windows 11 and Android.\n\n- **5+5 navigation bar.** Symmetric edge padding (`6 px`), uniform `66×48 px` slots, centred Talk, complete labels (“Archivio” / “Files”) readable across every theme, pointer clicks free of stale focus outlines while preserving keyboard navigation, and unclipped geometry in expanded Home.\n- **Unified Companion ecosystem.** Companion Web/PWA and Android 0.11.4 adopt the flat minimal style with circular coloured icons, full OLED theme support and unabbreviated labels on compact screens.\n- **Companion persistence reliability.** Atomic disk persistence before confirming pairings or revocations, in-memory rollback on I/O failure (`HTTP 503`) and hardened `8 KiB` HTTP header parsing.\n- **Performance, sync and polish.** Event-driven `Condvar` cursor wait (`0 Hz` when hidden), bounded `FormSync` avoiding redundant window calls, paused idle animation when hidden and aligned IT/EN labels.\n\nAutomatic update on Windows from 0.11.x (`minisign`) and on Android via the dedicated update feed (`0.11.4`, `versionCode 11004`).",
+   "installer": {
+    "name": "Dynamic_0.11.4_x64-setup.exe",
+    "size": 432310823,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.4/Dynamic_0.11.4_x64-setup.exe",
+    "sha256": "df85cb6d4df596ca8a28949833b931e2213577c4675f6aa429d2192484896a2d"
+   }
+  },
+  {
    "tag": "v0.11.3",
    "version": "0.11.3",
    "name": "Dynamic 0.11.3",
@@ -686,6 +701,18 @@
   }
  ],
  "android": [
+  {
+   "tag": "android-v0.11.4",
+   "version": "0.11.4",
+   "date": "2026-12-06T12:50:21Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4",
+   "apk": {
+    "name": "Dynamic-Companion_0.11.4.apk",
+    "size": 3636951,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/android-v0.11.4/Dynamic-Companion_0.11.4.apk",
+    "sha256": "e8997068f9a2a6e87bd52719f42f00771e6b3ab5f004505eb129a3db1e663465"
+   }
+  },
   {
    "tag": "android-v0.11.2",
    "version": "0.11.2",
