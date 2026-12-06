@@ -101,7 +101,7 @@ const en = {
     bentoTitle: "Built around what you do every day.",
     bentoSub: "Dynamic pairs an AI chat with local, deterministic actions. Timers, notes, music and navigation work without giving the AI permission to operate your PC.",
     bento: {
-      island: { title: "The island, your way", text: "A small pill at the top edge that opens into a wide panel. Four compact styles, twelve themes including Glass, docked or floating, on the monitor you choose." },
+      island: { title: "The island, your way", text: "A small pill at the top edge that opens into a wide 800×460 panel. Four compact styles, thirteen themes including Glass and pure-black OLED, docked or floating, on the monitor you choose." },
       voice: { title: "Talk to your PC", text: "Speech recognition and synthesis run on the CPU. Timers, reminders, notes, music and volume are handled locally, never by the AI.", quote: "“Hey Dynamic, set a timer for 10 minutes”", note: "Voice commands in English and Italian.", flow: ["You say “Hey Dynamic” or press the microphone", "Parakeet Ultra transcribes on the CPU", "Dynamic starts the timer itself: no AI involved"] },
       ai: { title: "AI chat with your own account", text: "ChatGPT through Sign in with ChatGPT, or Gemini with your own key. Attach text files; local commands never reach the provider." },
       agents: { title: "Claude Code and Codex at a glance", text: "Follow concurrent sessions and get an alert in the island when one needs you. Observation only: approvals stay on the PC." },
@@ -181,7 +181,7 @@ const en = {
         text: "Dynamic sits at the top of the desktop as a small, low-distraction pill and opens into a wide, low panel (800 × 460) in two quick steps. At the bottom, the bar places five icons on each side with Talk centred: Home and up to four pinned destinations on the left, then More, Search, Settings, Expand and menu on the right, showing the label under the active tab only.",
         points: [
           "Four compact styles: Premium, Capsule, Indicator and Adaptive, which changes width with the activities in progress.",
-          "Twelve themes, including the smoke-grey Glass, island characters and the glowing eyes from the logo. Glass is translucent when Windows transparency effects are on; with them off it uses an opaque grey.",
+          "Thirteen themes, including the smoke-grey Glass and pure-black OLED, island characters and the glowing eyes from the logo. Glass is translucent when Windows transparency effects are on; with them off it uses an opaque grey.",
           "Docked or floating, multi-monitor placement and configurable shortcuts.",
           "Can hide while a fullscreen app is on the same monitor. No overlay injection or screen capture.",
           "Notifications appear directly in the compact island.",
@@ -227,8 +227,8 @@ const en = {
         ],
         status: "",
       },
-      {"id":"android","icon":"smartphone","title":"Dynamic for Android","text":"The official companion app for Android 10 and later, as a free APK. Point the camera at the QR code on the PC and you are connected.","points":["Live QR scanner, with no certificate to install.","The same dashboards, Control Deck and transfers as Companion in a browser.","Local network only, with updates checked from the app.","It works together with Dynamic on the PC and does not replace it."],"status":""},
-      {"id":"companion","icon":"monitor-smartphone","title":"Companion dashboards","text":"Multi-page dashboards for your PC, in the Android app or in the browser of an iPhone, iPad, Android device or another computer.","points":["Widgets for hardware, agents, music, audio, batteries, timers and quick actions, with pages, stacks and templates.","Authorised controls for volume, microphone, PC timers and Do Not Disturb, only over HTTPS.","Several accesses for the same device, each revocable on its own.","Off by default, local network only. On iPhone and iPad, add it to the Home screen."],"status":""},
+      {"id":"android","icon":"smartphone","title":"Dynamic for Android","text":"The official companion app for Android 10 and later, as a free APK. Flat minimal design aligned with Desktop, OLED theme and instant QR pairing.","points":["Live QR scanner, with no certificate to install.","The same dashboards, circular coloured icons, Control Deck and transfers as Companion in a browser.","Local network only, with updates checked from the app.","It works together with Dynamic on the PC and does not replace it."],"status":""},
+      {"id":"companion","icon":"monitor-smartphone","title":"Companion dashboards","text":"Multi-page minimal dashboards for your PC, in the Android app or in the browser of an iPhone, iPad, Android device or another computer.","points":["Widgets with circular coloured icons for hardware, agents, music, audio, batteries, timers and quick actions, with Light, Dark and OLED themes.","Authorised controls for volume, microphone, PC timers and Do Not Disturb, only over HTTPS.","Several accesses for the same device, each revocable on its own.","Off by default, local network only. On iPhone and iPad, add it to the Home screen."],"status":""},
       {"id":"deck","icon":"layout-grid","title":"Control Deck and custom actions","text":"Turn a phone into a deck of buttons for your PC.","points":["Buttons and folders built from the Command Palette catalogue, filtered by the permissions of each device.","Custom actions for apps, folders, sites, workspaces and audio profiles, with name, icon and colour.","Changes made on the PC arrive without pairing again. Arbitrary commands stay unavailable."],"status":""},
       {"id":"standby","icon":"moon","title":"StandBy","text":"Use a phone as a desk or bedside display, with clocks, time zones and up to three widgets.","points":["Night mode and small shifts to help reduce OLED burn-in.","Updates pause while the page is hidden. Keeping the screen awake depends on the browser and system."],"status":""},
       {"id":"transfer","icon":"arrow-left-right","title":"Dynamic Transfer","text":"Exchange files, text and links between the PC and paired Companion devices, in both directions over the local network.","points":["HTTPS only, with a dedicated per-device permission and a confirmation for every arrival.","Progress, cancellation and no partial files if the connection drops.","Up to 50 files per transfer, 4 GB per file and 8 GB in total. Received files keep the Windows origin mark.","Share with QR remains available for devices that are not paired."],"status":"Verified over real HTTPS with a browser on the PC. Testing on physical phones and tablets is still to be completed."},
@@ -251,8 +251,8 @@ const en = {
       {"id":"backup","icon":"archive-restore","title":"Backup and restore","text":"Save the settings you choose to a file and restore them when you want, from Settings → Backup and restore.","points":["Preview the contents and choose by category: appearance, preferences, voice, shortcuts, automations, audio profiles, workspaces, Companion, notes and alarms.","Dynamic creates a safety copy before every restore and keeps the last five.","The file contains no credentials, tokens, keys, certificates or paired devices."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Signed updates","text":"Dynamic checks its update feed and shows new versions in Settings → About. They install only after you choose.","points":["Installers are verified with a minisign signature.","Settings, data and paired devices are kept.","The Android app has its own feed and Android always asks for confirmation."],"status":""},
     ],
-    themesTitle: "Twelve themes",
-    themesSub: "Six of the twelve themes, captured from the native build with synthetic data.",
+    themesTitle: "Thirteen themes",
+    themesSub: "A selection of the thirteen themes, including true-black OLED, captured from the native build with synthetic data.",
     compactTitle: "Compact styles",
   },
   companion: {
@@ -406,7 +406,7 @@ const en = {
     principles: [
       { icon: "cog", title: "Rust backend", text: "Windows integration, audio, hardware sampling, the Companion server and the updater are written in Rust on top of Tauri 2." },
       { icon: "power", title: "Services on demand", text: "Share file, Companion and the hardware sampler start only when something needs them and stop when it no longer does." },
-      { icon: "bell", title: "Event-driven updates", text: "Volume, media, IP-address and session changes arrive as Windows notifications instead of constant polling." },
+      { icon: "bell", title: "Event-driven updates", text: "Volume, media, IP-address and session changes arrive as Windows notifications, and the cursor monitor sleeps on events (0 Hz when hidden)." },
       { icon: "layers", title: "Shared providers", text: "One hardware sampler serves both the System page and every Companion device; one stream per device carries only the widgets on screen." },
       { icon: "recycle", title: "Unused resources released", text: "Speech models are released when listening pauses; Companion streams close when the page goes to the background." },
       { icon: "hard-drive", title: "No new drivers", text: "Hardware data comes from Windows APIs. Temperatures come from tools you already run. Dynamic installs no driver; optional PawnIO support uses the driver only if you installed it yourself." },

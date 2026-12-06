@@ -58,7 +58,15 @@ The Dynamic 0.11.2 tour opens the 800×460 Home at real scale on a Windows 11 de
 
 [Historical presentation for 0.3.1](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.11.2 — Experience Update
+## Latest release: 0.11.4 — Stability & Quality Update
+
+**English.** Dynamic refines the minimal 800×460 Windows 11 experience and brings the same visual language across the entire ecosystem. The symmetric 5+5 bottom bar keeps balanced `6 px` edge padding, uniform selection pills, complete labels («Archivio» / «Files»), and pointer clicks free of stale focus outlines while preserving keyboard navigation and intact expanded-Home geometry. Dynamic Companion Web/PWA and **Dynamic for Android 0.11.4** adopt flat surfaces, circular coloured icons, full pure-black **OLED** theme support, and clean small-screen spacing. Under the hood, Companion disk persistence is atomic with I/O rollback, the idle cursor monitor waits on events (`Condvar`, `0 Hz` when hidden), and `FormSync` avoids redundant window updates.
+
+**Italiano.** Dynamic rifinisce l’esperienza minimalista da 800×460 px su Windows 11 e uniforma l’intero ecosistema. La barra simmetrica 5+5 mantiene margini laterali da `6 px`, riquadri uniformi, etichette complete («Archivio» / «Files»), nessun focus residuo con il mouse preservando l’accessibilità da tastiera e una resa integra anche nella Home estesa. Dynamic Companion Web/PWA e **Dynamic per Android 0.11.4** adottano superfici piatte, icone circolari colorate, supporto completo al tema **OLED** nero assoluto e layout leggibili anche sugli schermi compatti. Sotto il cofano, la persistenza Companion è atomica con rollback su errore I/O, il controllo del cursore usa attese ad eventi (`Condvar`, `0 Hz` da nascosto) e `FormSync` evita chiamate finestra superflue.
+
+[Windows 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/)
+
+### Previous 0.11.x: 0.11.2 — Experience Update
 
 **English.** Dynamic opens into an 800×460 panel with a configurable Home. Choose Today, Weather, Clock or no main widget, and hide any of the four quick actions. The bar has five icons per side with Talk centred, and only the active destination shows its name. Under **Settings → Phone and tablet**, open a paired device’s permissions, Dashboard and Control Deck, browser and app access or management. The Android app also has a revised start screen for paired PCs. Version 0.11.2 balances the bar, aligns Settings with the minimal design and makes the eye animation levels clearly distinct; 0.11.0 and 0.11.1 installs receive it through the automatic update.
 
@@ -144,7 +152,7 @@ Sample data only. No account, device or hardware value from a personal PC is sho
 
 ## Features
 
-- **The island** → a wide, low panel (860 × 440) that opens in two quick steps, an icon bar at the bottom with up to nine sections of your choice plus «More», search and the microphone, and a header with only the date, the eyes and the Settings gear.
+- **The island** → a wide, low panel (800 × 460) that opens in two quick steps, a symmetric 5+5 bottom icon bar with Talk centred (Home, four chosen destinations, «More», search, Settings, expand and menu), and a header with only the date, the eyes and the Settings gear.
 - **Home** → large clock, status chips for connected wireless devices (Bluetooth or USB receivers) and the AI, and three widgets: assistant or agents, now playing, timer.
 - **AI assistant** → ChatGPT through *Sign in with ChatGPT* when the account plan permits it, or Gemini through your own Google AI Studio key. No automatic paid-API fallback. The chat is temporary and kept in memory only.
 - **Local voice** → Parakeet Ultra speech-to-text and Piper speech synthesis, both on the CPU. A single Parakeet model detects Italian or English automatically. Choose the UI under Settings → General and the speaking voice under Settings → Voice. Serena is included and English Kristin downloads on demand.
@@ -158,7 +166,7 @@ Sample data only. No account, device or hardware value from a personal PC is sho
 - **Audio center and Audio Profiles** → saved levels, master and per-app volume, current outputs and inputs, and microphone level/mute through Windows audio sessions; Windows exposes no supported API for changing the default output.
 - **Gaming mode** → during a fullscreen app or manual Gaming mode, local wake-word processing is suspended and hidden messaging WebViews are closed, then restored gradually. This reduces background processes and memory; no FPS improvement is claimed.
 - **Coding agents** → optional monitoring for concurrent Claude Code and Codex sessions through local hooks; prompt and tool contents are discarded. Companion can show state and attention requests, but approvals stay on the PC.
-- **Personalisation** → twelve themes (Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass), four compact styles, island characters, docking/floating modes, multi-monitor placement and configurable shortcuts.
+- **Personalisation** → thirteen themes (Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass, OLED), four compact styles, island characters, docking/floating modes, multi-monitor placement and configurable shortcuts.
 - **Command Palette 2.0** → files and folders from the Windows index, workspaces, notes, audio profiles and automations, plus a local calculator and unit conversions.
 - **Workspaces** → open apps, folders and sites together from the page, the palette, voice, Control Deck or automations.
 - **Shelf** → a temporary place for files, links and text. Files stay where they are.
@@ -260,7 +268,7 @@ Dynamic is completely free and will stay that way. If you find it useful, you ca
 - [Official website](https://justkoal.github.io/Dynamic-releases/) · [italiano](https://justkoal.github.io/Dynamic-releases/it/)
 - [Latest release and download](https://github.com/JustKoal/Dynamic-releases/releases/latest)
 - [All releases, notes and checksums](https://github.com/JustKoal/Dynamic-releases/releases)
-- [Android app releases](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.10.1)
+- [Android app releases](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4)
 - [Windows update feed (`latest.json`)](https://github.com/JustKoal/Dynamic-releases/releases/latest/download/latest.json)
 
 ---

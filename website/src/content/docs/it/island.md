@@ -9,7 +9,7 @@ icon: panel-top
 
 - Fai clic sull'isola, oppure premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd> (globale di default) per mostrarla o nasconderla.
 - <kbd>Esc</kbd> riduce il pannello aperto. Anche il clic esterno lo riduce. Workspace, Shelf e Trasferimenti restano aperti quando cambi finestra.
-- La barra ha cinque icone per lato con **Parla** al centro: Home e fino a quattro destinazioni fissate a sinistra; **Altro**, Cerca, Impostazioni, Estendi e il menu a destra. Trovi le altre destinazioni in **Altro**. Il nome appare solo sulla scheda selezionata.
+- La barra ha cinque icone per lato con **Parla** al centro: Home e fino a quattro destinazioni fissate a sinistra; **Altro**, Cerca, Impostazioni, Estendi e il menu a destra. Trovi le altre destinazioni in **Altro**. Il nome appare solo sulla scheda selezionata («Archivio» rappresenta File e note nella barra).
 - **Estendi** mostra tutte le destinazioni, le sessioni degli agenti quando il monitoraggio è attivo e i messaggi recenti dei servizi abilitati. Sugli schermi più bassi puoi scorrere la sezione estesa. **Riduci** torna al pannello standard di 800×460 px.
 
 ## Stile compatto e tema
@@ -17,7 +17,7 @@ icon: panel-top
 In **Impostazioni → Aspetto**:
 
 - **Forma dell'isola**: Premium, Capsula, Indicatore o Adattiva, che cambia larghezza in base alle attività in corso.
-- **Temi**: dodici temi, cioè Dynamic Original, Blu, Viola, Verde, Rosso, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite e Glass. Glass è traslucido quando gli **Effetti di trasparenza** di Windows sono attivi; se sono disattivati usa un grigio opaco.
+- **Temi**: tredici temi, cioè Dynamic Original, Blu, Viola, Verde, Rosso, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass e OLED (nero assoluto). Glass è traslucido quando gli **Effetti di trasparenza** di Windows sono attivi; se sono disattivati usa un grigio opaco.
 - **Colori** e **Sfondo**: colore d'accento, colore degli occhi e sfondo.
 - **Personaggio dell'isola**, **Sguardo** e **Animazioni degli occhi**: il personaggio, se gli occhi seguono il cursore e quanto sono espressivi.
 - **Home e barra**: scegli Giornata, Meteo, Orologio o nessun widget principale. Puoi nascondere singole azioni rapide e riordinare le destinazioni. Per il meteo scegli tu la città.

@@ -27,7 +27,7 @@ const themes = [
 ---
 <div class:list={["theme-studio", { compact }]} data-theme-studio>
   <div class="ts-info">
-    <span class="ts-badge">{it ? "Anteprima interattiva · 0.11.3" : "Interactive preview · 0.11.3"}</span>
+    <span class="ts-badge">{it ? "Anteprima interattiva · 0.11.4" : "Interactive preview · 0.11.4"}</span>
     <h3 class={compact ? "h3" : "h2"}>{it ? "Cambia sfondo, luce e carattere" : "Switch background, glow and mood"}</h3>
     <p>{it ? "Tocca un tema o una modalità per vedere cambiare tutta la superficie della vera Home 800×460: nero OLED, sfumati, Glass e modalità chiara." : "Select any theme or mode to preview the real 800×460 Home changing its full background, accents and eyes—from pure OLED black to gradients, Glass and Light."}</p>
     <div class="ts-chips" role="tablist" aria-label={it ? "Selettore temi di Dynamic" : "Dynamic theme selector"}>
@@ -57,7 +57,7 @@ const themes = [
         <figure class:list={["ts-shot", { "is-active": i === 0 }]} data-theme-panel={th.id} aria-hidden={i === 0 ? "false" : "true"}>
           <Image
             src={th.src}
-            alt={it ? `Home di Dynamic 0.11.3 con tema ${th.name}` : `Dynamic 0.11.3 Home in ${th.name} theme`}
+            alt={it ? `Home di Dynamic 0.11.4 con tema ${th.name}` : `Dynamic 0.11.4 Home in ${th.name} theme`}
             widths={[480, 960, 1600]}
             sizes="(max-width: 900px) 92vw, 660px"
             loading={i === 0 ? "eager" : "lazy"}

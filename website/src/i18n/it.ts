@@ -102,7 +102,7 @@ const it: Dict = {
     bentoTitle: "Pensata per ciò che fai ogni giorno.",
     bentoSub: "Dynamic affianca alla chat AI azioni locali e deterministiche. Timer, note, musica e navigazione funzionano senza dare all'AI il permesso di comandare il PC.",
     bento: {
-      island: { title: "L'isola, come la vuoi tu", text: "Una piccola pillola sul bordo superiore che si apre in un pannello ampio. Quattro stili compatti, dodici temi compreso Glass, ancorata o mobile, sul monitor che preferisci." },
+      island: { title: "L'isola, come la vuoi tu", text: "Una piccola pillola sul bordo superiore che si apre in un pannello ampio da 800×460 px. Quattro stili compatti, tredici temi compresi Glass e OLED nero assoluto, ancorata o mobile, sul monitor che preferisci." },
       voice: { title: "Parla con il tuo PC", text: "Riconoscimento e sintesi vocale funzionano sulla CPU. Timer, promemoria, note, musica e volume sono gestiti in locale, mai dall'AI.", quote: "«Ehi Dynamic, imposta un timer di 10 minuti»", note: "Comandi vocali in italiano e inglese.", flow: ["Dici «Ehi Dynamic» o premi il microfono", "Parakeet Ultra trascrive sulla CPU", "Dynamic avvia il timer da sola: nessuna AI coinvolta"] },
       ai: { title: "Chat AI con il tuo account", text: "ChatGPT tramite «Accedi con ChatGPT» o Gemini con la tua chiave. Puoi allegare file di testo; i comandi locali non arrivano mai al provider." },
       agents: { title: "Claude Code e Codex a colpo d'occhio", text: "Segui più sessioni insieme e ricevi un avviso nell'isola quando una ti aspetta. Solo osservazione: le autorizzazioni restano sul PC." },
@@ -182,7 +182,7 @@ const it: Dict = {
         text: "Dynamic resta in cima al desktop come una pillola piccola e discreta e si apre in due rapidi passaggi in un pannello ampio e basso (800 × 460). In basso, la barra ha cinque icone per lato con Parla al centro: Home e fino a quattro destinazioni fissate a sinistra, poi Altro, Cerca, Impostazioni, Estendi e menu a destra, con il nome sotto la sola scheda attiva.",
         points: [
           "Quattro stili compatti: Premium, Capsula, Indicatore e Adattivo, che cambia larghezza in base alle attività in corso.",
-          "Dodici temi, compreso Glass grigio fumo, personaggi dell'isola e gli occhi luminosi del logo. Glass è traslucido con gli effetti di trasparenza di Windows attivi; se sono disattivati usa un grigio opaco.",
+          "Tredici temi, compresi Glass grigio fumo e OLED nero assoluto, personaggi dell'isola e gli occhi luminosi del logo. Glass è traslucido con gli effetti di trasparenza di Windows attivi; se sono disattivati usa un grigio opaco.",
           "Ancorata o mobile, posizionamento su più monitor e scorciatoie configurabili.",
           "Può nascondersi quando un'app a schermo intero occupa lo stesso monitor. Nessun overlay iniettato, nessuna cattura dello schermo.",
           "Le notifiche compaiono direttamente nell'isola compatta.",
@@ -228,8 +228,8 @@ const it: Dict = {
         ],
         status: "",
       },
-      {"id":"android","icon":"smartphone","title":"Dynamic per Android","text":"L’app companion ufficiale per Android 10 e versioni successive, in APK gratuito. Inquadri il QR sul PC e sei collegato.","points":["Scanner QR in tempo reale, senza certificati da installare.","Le stesse dashboard, il Control Deck e i trasferimenti di Companion nel browser.","Solo rete locale, con aggiornamenti controllati dall’app.","Lavora insieme a Dynamic sul PC e non lo sostituisce."],"status":""},
-      {"id":"companion","icon":"monitor-smartphone","title":"Dashboard Companion","text":"Dashboard multipagina del tuo PC, nell’app Android o nel browser di iPhone, iPad, Android e altri computer.","points":["Widget per hardware, agenti, musica, audio, batterie, timer e azioni rapide, con pagine, pile e modelli.","Controlli autorizzati per volume, microfono, timer del PC e Non disturbare, solo su HTTPS.","Più accessi per lo stesso dispositivo, ognuno revocabile da solo.","Spento di default, solo rete locale. Su iPhone e iPad puoi aggiungerlo alla schermata Home."],"status":""},
+      {"id":"android","icon":"smartphone","title":"Dynamic per Android","text":"L’app companion ufficiale per Android 10 e versioni successive, in APK gratuito. Stile minimal uniforme a Desktop, tema OLED e QR istantaneo.","points":["Scanner QR in tempo reale, senza certificati da installare.","Le stesse dashboard, icone circolari colorate, Control Deck e trasferimenti di Companion nel browser.","Solo rete locale, con aggiornamenti controllati dall’app.","Lavora insieme a Dynamic sul PC e non lo sostituisce."],"status":""},
+      {"id":"companion","icon":"monitor-smartphone","title":"Dashboard Companion","text":"Dashboard multipagina minimal del tuo PC, nell’app Android o nel browser di iPhone, iPad, Android e altri computer.","points":["Widget con icone circolari colorate per hardware, agenti, musica, audio, batterie, timer e azioni rapide, con temi Chiaro, Scuro e OLED.","Controlli autorizzati per volume, microfono, timer del PC e Non disturbare, solo su HTTPS.","Più accessi per lo stesso dispositivo, ognuno revocabile da solo.","Spento di default, solo rete locale. Su iPhone e iPad puoi aggiungerlo alla schermata Home."],"status":""},
       {"id":"deck","icon":"layout-grid","title":"Control Deck e azioni personalizzate","text":"Trasforma il telefono in una pulsantiera per il PC.","points":["Pulsanti e cartelle dal catalogo della Command Palette, filtrato in base ai permessi del dispositivo.","Azioni personalizzate per app, cartelle, siti, workspace e profili audio, con nome, icona e colore.","Le modifiche fatte sul PC arrivano senza riassociare. I comandi arbitrari restano esclusi."],"status":""},
       {"id":"standby","icon":"moon","title":"StandBy","text":"Il telefono diventa un display da scrivania o da comodino, con orologi, fusi orari e fino a tre widget.","points":["Modalità notte e piccoli spostamenti anti burn-in OLED.","Gli aggiornamenti si sospendono quando la pagina non è visibile. Lo schermo acceso dipende dal browser e dal sistema."],"status":""},
       {"id":"transfer","icon":"arrow-left-right","title":"Dynamic Transfer","text":"Scambia file, testi e collegamenti fra il PC e i dispositivi Companion associati, nei due sensi e sulla rete locale.","points":["Solo HTTPS, con un permesso dedicato per dispositivo e una conferma a ogni arrivo.","Avanzamento, annullamento e nessun file parziale se la connessione cade.","Fino a 50 file per invio, 4 GB per file e 8 GB in totale. I file ricevuti mantengono il contrassegno di provenienza di Windows.","Condividi con QR resta disponibile per i dispositivi non associati."],"status":"Verificato su HTTPS reale con un browser sul PC. La prova su telefoni e tablet fisici resta da completare."},
@@ -252,8 +252,8 @@ const it: Dict = {
       {"id":"backup","icon":"archive-restore","title":"Backup e ripristino","text":"Salva le configurazioni che scegli in un file e ripristinale quando vuoi, da Impostazioni → Backup e ripristino.","points":["Anteprima del contenuto e scelta per categoria: aspetto, preferenze, voce, scorciatoie, automazioni, profili audio, workspace, Companion, note e sveglie.","Prima di ogni ripristino Dynamic crea una copia di sicurezza. Conserva le ultime cinque.","Il file non contiene credenziali, token, chiavi, certificati o dispositivi associati."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Aggiornamenti firmati","text":"Dynamic controlla il proprio feed e mostra le nuove versioni in Impostazioni → Informazioni. Si installano solo dopo la tua scelta.","points":["La firma minisign dell’installer viene sempre verificata.","Impostazioni, dati e dispositivi associati vengono conservati.","L’app Android ha un feed proprio e Android chiede sempre conferma."],"status":""},
     ],
-    themesTitle: "Dodici temi",
-    themesSub: "Sei dei dodici temi, catturati dalla build nativa con dati dimostrativi.",
+    themesTitle: "Tredici temi",
+    themesSub: "Una selezione dei tredici temi, incluso OLED nero assoluto, catturata dalla build nativa con dati dimostrativi.",
     compactTitle: "Stili compatti",
   },
   companion: {
@@ -407,7 +407,7 @@ const it: Dict = {
     principles: [
       { icon: "cog", title: "Backend in Rust", text: "Integrazione con Windows, audio, campionamento hardware, server di Companion e aggiornamenti sono scritti in Rust su Tauri 2." },
       { icon: "power", title: "Servizi su richiesta", text: "Condivisione file, Companion e campionatore hardware partono solo quando qualcosa li richiede e si fermano quando non servono più." },
-      { icon: "bell", title: "Aggiornamenti basati sugli eventi", text: "Cambi di volume, musica, indirizzo IP e sessione arrivano come notifiche di Windows, senza controlli continui." },
+      { icon: "bell", title: "Aggiornamenti basati sugli eventi", text: "Cambi di volume, musica, indirizzo IP e sessione arrivano come notifiche di Windows; il controllo del cursore attende ad eventi (0 Hz a isola nascosta)." },
       { icon: "layers", title: "Provider condivisi", text: "Un solo campionatore hardware serve la pagina Sistema e tutti i dispositivi Companion; un solo flusso per dispositivo trasporta solo i widget visibili." },
       { icon: "recycle", title: "Risorse rilasciate", text: "I modelli vocali vengono rilasciati quando l'ascolto è in pausa; i flussi di Companion si chiudono quando la pagina passa in background." },
       { icon: "hard-drive", title: "Nessun nuovo driver", text: "I dati hardware arrivano dalle API di Windows. Le temperature arrivano da strumenti che usi già. Dynamic non installa driver; il supporto facoltativo a PawnIO usa il driver solo se lo hai installato tu." },
