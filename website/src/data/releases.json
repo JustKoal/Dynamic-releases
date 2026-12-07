@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.7",
+   "version": "0.11.7",
+   "name": "Dynamic 0.11.7 — Visual Refresh",
+   "title": "Visual Refresh",
+   "date": "2026-12-07T16:05:39Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.7",
+   "notes": "## Italiano\n\n**Dynamic 0.11.7** rinnova l'aspetto di Home, Musica, isola compatta e Meteo.\n\n- **Player più espressivo.** Sfondo esteso della copertina in Home e Musica con palette adattiva (tinta, accento, base e bagliore) e colore dell'app come ripiego; logo dell'app accanto al nome del player.\n- **Barra ondulata.** Nuova barra di avanzamento animata solo durante la riproduzione con l'isola visibile; ferma in pausa o a isola nascosta. Il seek funziona come prima.\n- **Compatta multimediale.** Composizione simmetrica logo app — occhi — equalizzatore (statico in pausa o con movimento ridotto); un clic apre *Musica* anche in pausa.\n- **Meteo e orologio.** Illustrazione vettoriale del cielo e scheda adattiva alle fasce orarie (*Alba*, *Tramonto*, *Notte*) con arco della giornata, senza timer aggiuntivi.\n\nSolo Windows: Dynamic per Android resta alla `0.11.6`. Aggiornamento automatico per chi ha la 0.11.x.\n\n## English\n\n**Dynamic 0.11.7** refreshes Home, Music, the compact island and Weather.\n\n- **Richer player.** Extended cover backdrop in Home and Music with an adaptive palette and the app's colour as fallback; app logo next to the player name.\n- **Wavy progress bar.** Animates only while playing with the island visible; still when paused or hidden. Seeking works as before.\n- **Compact media.** Symmetric app logo — eyes — equalizer layout (static when paused or with reduced motion); one click opens *Music*, even when paused.\n- **Weather & clock.** Vector sky illustration and a time-of-day card (*Dawn*, *Sunset*, *Night*) with a day-progress arc, no extra timers.\n\nWindows only: Dynamic for Android stays at `0.11.6`. Automatic update for 0.11.x users.\n",
+   "installer": {
+    "name": "Dynamic_0.11.7_x64-setup.exe",
+    "size": 432312887,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.7/Dynamic_0.11.7_x64-setup.exe",
+    "sha256": "9ddc726269dee60c88d210b44e6933b4164738c4f217755c58a0b4ed7c3d362b"
+   }
+  },
+  {
    "tag": "v0.11.6",
    "version": "0.11.6",
    "name": "Dynamic 0.11.6 — Simplification & Efficiency Update",
