@@ -2376,7 +2376,7 @@ semver@1.0.28
 serde-untagged@0.1.9
 serde@1.0.229
 serde_core@1.0.229
-serde_json@1.0.154
+serde_json@1.0.157
 servo_arc@0.4.3
 thiserror@2.0.21
 typed-path@0.13.0
@@ -2525,7 +2525,7 @@ semver@1.0.28
 serde-untagged@0.1.9
 serde@1.0.229
 serde_core@1.0.229
-serde_json@1.0.154
+serde_json@1.0.157
 serde_urlencoded@0.7.1
 thiserror@2.0.21
 typed-path@0.13.0
