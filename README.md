@@ -58,13 +58,13 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 [Historical 0.3.1 presentation (published 13 November 2026)](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.11.7 — Visual Refresh
+## Latest release: 0.11.8 — Visual Polish & CI
 
-**English.** Dynamic 0.11.7 refreshes the look of Home, Music, the compact island and Weather: an extended cover backdrop with an adaptive palette (the app's colour as fallback), the app logo next to the player, a wavy progress bar that animates only while playing, a symmetric compact media layout (app logo — eyes — equalizer, static when paused) and a time-of-day clock/weather card with a day-progress arc. Windows only; **Dynamic for Android** stays at `0.11.6`.
+**English.** Dynamic 0.11.8 polishes the Home widgets: a new organic, volumetric wave progress bar shared by Home and Music (animated only while playing), the cover backdrop now filling the whole Home music card with readable text on light covers, an atmospheric time-of-day clock (dawn, day, sunset, night) without the box, arc or percentage, and refined weather typography and wide layout. Windows only; **Dynamic for Android** stays at `0.11.6`.
 
-**Italiano.** Dynamic 0.11.7 rinnova l'aspetto di Home, Musica, isola compatta e Meteo: sfondo esteso della copertina con palette adattiva (colore dell'app come ripiego), logo dell'app accanto al player, barra di avanzamento ondulata animata solo in riproduzione, compatta multimediale simmetrica logo — occhi — equalizzatore (statica in pausa) e scheda orologio/meteo adattiva alle fasce orarie con arco della giornata. Solo Windows; **Dynamic per Android** resta alla `0.11.6`.
+**Italiano.** Dynamic 0.11.8 rifinisce i widget della Home: nuova barra musicale a onda volumetrica uguale in Home e Musica (animata solo in riproduzione), sfondo della copertina esteso su tutta la scheda musicale con testi leggibili anche su copertine chiare, orologio atmosferico per fasce orarie (alba, giorno, tramonto, notte) senza riquadro, arco né percentuale, e meteo con tipografia e layout largo rifiniti. Solo Windows; **Dynamic per Android** resta alla `0.11.6`.
 
-[Windows 0.11.7](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.7) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
+[Windows 0.11.8](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.8) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
 
 <p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 

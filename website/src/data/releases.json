@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.11.8",
+   "version": "0.11.8",
+   "name": "Dynamic 0.11.8 — Visual Polish & CI",
+   "title": "Visual Polish & CI",
+   "date": "2026-12-07T17:39:41Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.8",
+   "notes": "## Italiano\n\n**Dynamic 0.11.8** rifinisce i widget della Home e consolida il processo di rilascio.\n\n- **Barra musicale a onda.** Nuova onda volumetrica organica, uguale in Home e Musica: riempimento a gradiente che segue i colori della copertina, bagliore leggero e indicatore luminoso. Si muove solo in riproduzione con l'isola visibile; resta ferma in pausa, a isola nascosta e con movimento ridotto. Seek, tastiera e accessibilità funzionano come prima.\n- **Copertina su tutta la scheda.** In Home lo sfondo della copertina copre ora l'intera scheda musicale, con sfumature più leggere e testi leggibili anche con copertine chiare.\n- **Orologio atmosferico.** Spariti riquadro, arco e percentuale: il cielo cambia con l'ora (*Alba*, *Giorno*, *Tramonto*, *Notte* con luna e stelle), con composizioni diverse affiancato e a tutta larghezza. Nessun timer aggiuntivo.\n- **Meteo rifinito.** Tipografia coerente con l'orologio, località più evidente, minime e massime più leggibili, illustrazioni più integrate e layout largo rivisto. Nessuna nuova richiesta di rete.\n\nSolo Windows: Dynamic per Android resta alla `0.11.6`. Aggiornamento automatico per chi ha la 0.11.x.\n\n## English\n\n**Dynamic 0.11.8** polishes the Home widgets and hardens the release process.\n\n- **Wave progress bar.** A new organic, volumetric wave shared by Home and Music: a gradient fill that follows the cover colours, a soft glow and a luminous position marker. It moves only while playing with the island visible; it stays still when paused, hidden or with reduced motion. Seeking, keyboard and accessibility work as before.\n- **Full-card cover.** The cover backdrop now fills the whole Home music card, with lighter gradients and readable text even on light covers.\n- **Atmospheric clock.** The box, arc and percentage are gone: the sky follows the time of day (*Dawn*, *Day*, *Sunset*, *Night* with moon and stars), with distinct side-by-side and full-width compositions. No extra timers.\n- **Refined weather.** Typography matching the clock, a more prominent location, clearer highs and lows, more integrated illustrations and a revised wide layout. No new network requests.\n\nWindows only: Dynamic for Android stays at `0.11.6`. Automatic update for 0.11.x users.\n",
+   "installer": {
+    "name": "Dynamic_0.11.8_x64-setup.exe",
+    "size": 432322484,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.11.8/Dynamic_0.11.8_x64-setup.exe",
+    "sha256": "dbe11e3d41e9c03f65d568cf202892d3ddd601df49311955e7a9fe4acd7fd7a1"
+   }
+  },
+  {
    "tag": "v0.11.7",
    "version": "0.11.7",
    "name": "Dynamic 0.11.7 — Visual Refresh",
