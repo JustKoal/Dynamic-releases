@@ -132,7 +132,7 @@ const en = {
     statesTitle: "During a fullscreen game",
     states: [
       { label: "«Ehi Dynamic» wake word", before: "Listening", after: "Paused, models released" },
-      { label: "Hidden WhatsApp and Telegram views", before: "Loaded", after: "Closed, session kept" },
+      { label: "Hidden WhatsApp view", before: "Loaded", after: "Closed, session kept" },
       { label: "Global shortcuts", before: "Active", after: "Can pause" },
       { label: "The island", before: "Visible", after: "Can hide" },
     ],
@@ -219,7 +219,7 @@ const en = {
       {"id":"time","icon":"timer","title":"Timers, stopwatch and Focus","text":"Timers, alarms and reminders on the PC, plus a stopwatch with laps and 25-minute Focus sessions.","points":["Start a timer by voice, from the Command Palette or from Companion.","Focus sessions can trigger automations, such as Do Not Disturb."],"status":""},
       {
         id: "messages", icon: "message-circle", title: "Messages and notifications",
-        text: "WhatsApp Web and Telegram Web run in their own isolated WebView2 profiles, with notifications and an optional encrypted local history.",
+        text: "WhatsApp Web runs in its own isolated WebView2 profile and Telegram uses the official TDLib library, with notifications and an optional encrypted local history.",
         points: [
           "Events show up in the compact island without opening a window.",
           "Hidden messaging views can be closed during games to free memory, with the session kept intact.",
@@ -246,7 +246,7 @@ const en = {
       {"id": "usage", "icon": "gauge", "title": "Agent usage", "text": "See five-hour and weekly quotas, reset times, model, context and tokens when available. Enable optional alerts and local history. Quotas also appear on Home and in the Companion Agents widget.", "points": ["If the Claude Code status line is already connected, Agents → Usage shows whether Dynamic is waiting for data, the last update, and any active limits. For Codex, use Read now."], "status": ""},
       {"id": "github", "icon": "git-pull-request", "title": "GitHub dashboard", "text": "Follow Actions, builds, deployments, releases, pull requests and issues across up to eight repositories, including private ones. Use browser-based sign-in or a fine-grained personal access token. Access is read-only.", "points": ["Only the authorised repositories you select. Windows DPAPI encrypts the token. GitHub receives no requests while the feature is off. Alerts are optional and checks pause during gaming. The dashboard does not report local Git folder status."], "status": ""},
       {"id":"system","icon":"gauge","title":"Hardware and devices","text":"The System page shows CPU, GPU and VRAM, RAM, physical network traffic and disks from Windows APIs, with a shared 1, 2 or 5-second interval.","points":["CPU temperature from MSI Afterburner or HWiNFO shared memory, when already available. Experimental and off by default: PawnIO, if you installed it yourself.","Bluetooth and USB-receiver devices with battery level when Windows exposes it.","On battery, power saving slows active hardware readings."],"status":"HWiNFO parsing was verified without a live HWiNFO session; MSI Afterburner was verified with live data. PawnIO reading is not yet validated on real hardware."},
-      {"id":"gaming","icon":"gamepad-2","title":"Gaming mode","text":"During a fullscreen app the wake word pauses and hidden WhatsApp and Telegram views close, then return gradually.","points":["Manual mode for windowed games.","The island can hide and global shortcuts can pause.","No code injection and no overlay. No FPS improvement is claimed."],"status":""},
+      {"id":"gaming","icon":"gamepad-2","title":"Gaming mode","text":"During a fullscreen app the wake word pauses and the hidden WhatsApp view closes, then returns.","points":["Manual mode for windowed games.","The island can hide and global shortcuts can pause.","No code injection and no overlay. No FPS improvement is claimed."],"status":""},
       {"id":"backup","icon":"archive-restore","title":"Backup and restore","text":"Save the settings you choose to a file and restore them when you want, from Settings → Backup and restore.","points":["Preview the contents and choose by category: appearance, preferences, voice, shortcuts, automations, audio profiles, workspaces, Companion, notes and alarms.","Dynamic creates a safety copy before every restore and keeps the last five.","The file contains no credentials, tokens, keys, certificates or paired devices."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Signed updates","text":"Dynamic checks its update feed and shows new versions in Settings → About. They install only after you choose.","points":["Installers are verified with a minisign signature.","Settings, data and paired devices are kept.","The Android app has its own feed and Android always asks for confirmation."],"status":""},
     ],
@@ -403,7 +403,7 @@ const en = {
     sub: "Dynamic is meant to stay open all day next to games, editors and browsers. These are the architectural choices that keep it light, and the measurements we have actually taken.",
     principlesTitle: "How Dynamic stays light",
     principles: [
-      { icon: "cog", title: "Rust backend", text: "Windows integration, audio, hardware sampling, the Companion server and the updater are written in Rust on top of Tauri 2." },
+      { icon: "cog", title: "Rust backend", text: "Windows integration, audio, hardware sampling, the Companion server and the updater are written in Rust; the interface is native Windows (WinUI 3)." },
       { icon: "power", title: "Services on demand", text: "Share file, Companion and the hardware sampler start only when something needs them and stop when it no longer does." },
       { icon: "bell", title: "Event-driven updates", text: "Volume, media, IP-address and session changes arrive as Windows notifications, and the cursor monitor sleeps on events (0 Hz when hidden)." },
       { icon: "layers", title: "Shared providers", text: "One hardware sampler serves both the System page and every Companion device; one stream per device carries only the widgets on screen." },
@@ -416,7 +416,7 @@ const en = {
     gamingText: "When a fullscreen app occupies Dynamic's monitor, two preferences (on by default, in Settings → “General → Full screen and games”) take effect:",
     gamingPoints: [
       "The wake word pauses: the microphone closes and the speech models are released.",
-      "Hidden WhatsApp and Telegram views close with their profile intact, then reopen in the background one at a time when the game ends.",
+      "The hidden WhatsApp view closes with its profile intact, then reopens in the background when the game ends.",
       "Global shortcuts can pause automatically, and the island can hide.",
       "Dynamic does not inject code into games or draw overlays.",
     ],
@@ -454,7 +454,7 @@ const en = {
     claimsTitle: "What we do not claim",
     claims: [
       "No FPS increase is claimed: Gaming mode reduces background processes and memory, nothing more.",
-      "Dynamic is not «zero impact»: it is a desktop app with a WebView2 interface, and it uses some memory and CPU.",
+      "Dynamic is not «zero impact»: it is a desktop app, and it uses some memory and CPU.",
       "Compatibility with every anti-cheat system has not been verified, even though Dynamic does not inject code into games.",
     ],
   },
@@ -644,7 +644,7 @@ const en = {
       ["ChatGPT (OpenAI)", "Sign-in through your browser, then the text of chat messages that are not local commands, plus text files you attach and send."],
       ["Gemini (Google AI Studio)", "The same chat text, sent with your personal API key."],
       ["Calendar feeds", "Dynamic downloads the ICS addresses you add (for example Google or Outlook). It never writes to your calendar."],
-      ["WhatsApp Web and Telegram Web", "Loaded in isolated WebView2 profiles, exactly like in a browser."],
+      ["WhatsApp Web and Telegram", "WhatsApp Web runs in an isolated WebView2 profile, like in a browser; Telegram connects through its official TDLib library."],
       ["GitHub updates", "Windows and Android update checks read their public feeds; files download from GitHub Releases."],
       ["GitHub dashboard", "Read-only requests for the repositories you select. The token is encrypted with Windows DPAPI. No requests while the feature is off."],
       ["Hugging Face", "Only if you choose to download the Parakeet Ultra speech model."],

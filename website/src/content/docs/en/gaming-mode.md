@@ -10,7 +10,7 @@ Gaming mode starts automatically when a fullscreen app occupies Dynamic's monito
 ## What happens
 
 - The **“Hey Dynamic”** or **“Ehi Dynamic”** wake word pauses: the microphone closes and the speech models are released. It resumes after the game.
-- Hidden **WhatsApp and Telegram** views close, keeping your session and profile. When the game ends they reopen in the background, one every few seconds. A messaging window you left visible stays open.
+- The hidden **WhatsApp** view closes, keeping your session and profile. When the game ends it reopens in the background.
 - Optionally, global shortcuts pause and the island hides.
 
 Dynamic does not inject code into games and draws no overlay.

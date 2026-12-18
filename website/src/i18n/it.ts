@@ -133,7 +133,7 @@ const it: Dict = {
     statesTitle: "Durante un gioco a schermo intero",
     states: [
       { label: "Parola di attivazione «Ehi Dynamic»", before: "In ascolto", after: "In pausa, modelli rilasciati" },
-      { label: "WebView nascoste di WhatsApp e Telegram", before: "Caricate", after: "Chiuse, sessione mantenuta" },
+      { label: "WebView nascosta di WhatsApp", before: "Caricata", after: "Chiusa, sessione mantenuta" },
       { label: "Scorciatoie globali", before: "Attive", after: "Possono sospendersi" },
       { label: "L'isola", before: "Visibile", after: "Può nascondersi" },
     ],
@@ -220,7 +220,7 @@ const it: Dict = {
       {"id":"time","icon":"timer","title":"Timer, cronometro e Focus","text":"Timer, sveglie e promemoria sul PC, più il cronometro con tempi parziali e le sessioni Focus da 25 minuti.","points":["Avvia un timer a voce, dalla Command Palette o da Companion.","Le sessioni Focus possono attivare le automazioni, per esempio Non disturbare."],"status":""},
       {
         id: "messages", icon: "message-circle", title: "Messaggi e notifiche",
-        text: "WhatsApp Web e Telegram Web funzionano in profili WebView2 isolati, con notifiche e una cronologia locale cifrata facoltativa.",
+        text: "WhatsApp Web funziona in un profilo WebView2 isolato e Telegram usa la libreria ufficiale TDLib, con notifiche e una cronologia locale cifrata facoltativa.",
         points: [
           "Gli eventi compaiono nell'isola compatta senza aprire finestre.",
           "Durante i giochi le WebView nascoste della messaggistica possono chiudersi per liberare memoria, mantenendo la sessione.",
@@ -247,7 +247,7 @@ const it: Dict = {
       {"id": "usage", "icon": "gauge", "title": "Utilizzo degli agenti", "text": "Controlla quote a 5 ore e settimanali, ripristini, modello, contesto e token quando disponibili. Attiva avvisi e storico locale facoltativo. Le quote compaiono anche in Home e nel widget Agenti di Companion.", "points": ["Se la status line di Claude Code è già collegata, Agenti → Utilizzo mostra se Dynamic attende i dati, l’ultimo aggiornamento e le quote ancora valide. Per Codex usa Leggi ora."], "status": ""},
       {"id": "github", "icon": "git-pull-request", "title": "Dashboard GitHub", "text": "Segui Actions, build, deployment, release, pull request e issue di un massimo di otto repository, anche privati. Accesso guidato dal browser o token personale a grana fine. Permessi di sola lettura.", "points": ["Solo ai repository autorizzati e selezionati. Il token è cifrato con Windows DPAPI. Quando la funzione è spenta non ci sono richieste a GitHub. Gli avvisi sono facoltativi e i controlli si sospendono durante il gioco. La dashboard non legge lo stato delle cartelle Git locali."], "status": ""},
       {"id":"system","icon":"gauge","title":"Hardware e dispositivi","text":"La pagina Sistema mostra CPU, GPU e VRAM, RAM, traffico di rete fisico e dischi dalle API di Windows, con un intervallo condiviso di 1, 2 o 5 secondi.","points":["Temperatura CPU dalla memoria condivisa di MSI Afterburner o HWiNFO, quando già disponibile. Sperimentale e spento di default: PawnIO, se lo hai installato tu.","Dispositivi Bluetooth e con ricevitore USB, con il livello della batteria quando Windows lo espone.","A batteria, il profilo Risparmio rallenta le letture hardware attive."],"status":"La lettura di HWiNFO è stata verificata senza una sessione HWiNFO dal vivo; MSI Afterburner è stato verificato con dati reali. La lettura tramite PawnIO non è ancora validata su hardware reale."},
-      {"id":"gaming","icon":"gamepad-2","title":"Modalità Gaming","text":"Con un’app a schermo intero la parola di attivazione va in pausa e le WebView nascoste di WhatsApp e Telegram si chiudono, poi tornano gradualmente.","points":["Modalità manuale per i giochi in finestra.","L’isola può nascondersi e le scorciatoie globali possono sospendersi.","Nessun codice iniettato, nessun overlay. Nessun aumento degli FPS viene dichiarato."],"status":""},
+      {"id":"gaming","icon":"gamepad-2","title":"Modalità Gaming","text":"Con un’app a schermo intero la parola di attivazione va in pausa e la WebView nascosta di WhatsApp si chiude, poi torna.","points":["Modalità manuale per i giochi in finestra.","L’isola può nascondersi e le scorciatoie globali possono sospendersi.","Nessun codice iniettato, nessun overlay. Nessun aumento degli FPS viene dichiarato."],"status":""},
       {"id":"backup","icon":"archive-restore","title":"Backup e ripristino","text":"Salva le configurazioni che scegli in un file e ripristinale quando vuoi, da Impostazioni → Backup e ripristino.","points":["Anteprima del contenuto e scelta per categoria: aspetto, preferenze, voce, scorciatoie, automazioni, profili audio, workspace, Companion, note e sveglie.","Prima di ogni ripristino Dynamic crea una copia di sicurezza. Conserva le ultime cinque.","Il file non contiene credenziali, token, chiavi, certificati o dispositivi associati."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Aggiornamenti firmati","text":"Dynamic controlla il proprio feed e mostra le nuove versioni in Impostazioni → Informazioni. Si installano solo dopo la tua scelta.","points":["La firma minisign dell’installer viene sempre verificata.","Impostazioni, dati e dispositivi associati vengono conservati.","L’app Android ha un feed proprio e Android chiede sempre conferma."],"status":""},
     ],
@@ -404,7 +404,7 @@ const it: Dict = {
     sub: "Dynamic è pensata per restare aperta tutto il giorno accanto a giochi, editor e browser. Ecco le scelte architetturali che la mantengono leggera e le misure che abbiamo davvero effettuato.",
     principlesTitle: "Come Dynamic resta leggera",
     principles: [
-      { icon: "cog", title: "Backend in Rust", text: "Integrazione con Windows, audio, campionamento hardware, server di Companion e aggiornamenti sono scritti in Rust su Tauri 2." },
+      { icon: "cog", title: "Backend in Rust", text: "Integrazione con Windows, audio, campionamento hardware, server di Companion e aggiornamenti sono scritti in Rust; l’interfaccia è Windows nativa (WinUI 3)." },
       { icon: "power", title: "Servizi su richiesta", text: "Condivisione file, Companion e campionatore hardware partono solo quando qualcosa li richiede e si fermano quando non servono più." },
       { icon: "bell", title: "Aggiornamenti basati sugli eventi", text: "Cambi di volume, musica, indirizzo IP e sessione arrivano come notifiche di Windows; il controllo del cursore attende ad eventi (0 Hz a isola nascosta)." },
       { icon: "layers", title: "Provider condivisi", text: "Un solo campionatore hardware serve la pagina Sistema e tutti i dispositivi Companion; un solo flusso per dispositivo trasporta solo i widget visibili." },
@@ -417,7 +417,7 @@ const it: Dict = {
     gamingText: "Quando un'app a schermo intero occupa il monitor di Dynamic, si attivano due preferenze (attive di default, in Impostazioni → «Generale → Schermo intero e giochi»):",
     gamingPoints: [
       "La parola di attivazione «Ehi Dynamic» va in pausa: il microfono si chiude e i modelli vocali vengono rilasciati.",
-      "Le WebView nascoste di WhatsApp e Telegram si chiudono mantenendo il profilo, poi si riaprono in background una alla volta a fine partita.",
+      "La WebView nascosta di WhatsApp si chiude mantenendo il profilo, poi si riapre in background a fine partita.",
       "Le scorciatoie globali possono sospendersi automaticamente e l'isola può nascondersi.",
       "Dynamic non inietta codice nei giochi e non disegna overlay.",
     ],
@@ -455,7 +455,7 @@ const it: Dict = {
     claimsTitle: "Cosa non dichiariamo",
     claims: [
       "Nessun aumento degli FPS: la modalità Gaming riduce processi in background e memoria, nient'altro.",
-      "Dynamic non è a «impatto zero»: è un'app desktop con interfaccia WebView2 e usa un po' di memoria e CPU.",
+      "Dynamic non è a «impatto zero»: è un'app desktop e usa un po' di memoria e CPU.",
       "La compatibilità con ogni sistema anti-cheat non è stata verificata, anche se Dynamic non inietta codice nei giochi.",
     ],
   },
@@ -645,7 +645,7 @@ const it: Dict = {
       ["ChatGPT (OpenAI)", "Accesso tramite il browser, poi il testo dei messaggi di chat che non sono comandi locali, più i file di testo che alleghi e invii."],
       ["Gemini (Google AI Studio)", "Lo stesso testo della chat, inviato con la tua chiave API personale."],
       ["Feed dei calendari", "Dynamic scarica gli indirizzi ICS che aggiungi (per esempio Google o Outlook). Non scrive mai nel tuo calendario."],
-      ["WhatsApp Web e Telegram Web", "Caricati in profili WebView2 isolati, esattamente come in un browser."],
+      ["WhatsApp Web e Telegram", "WhatsApp Web funziona in un profilo WebView2 isolato, come in un browser; Telegram si collega con la libreria ufficiale TDLib."],
       ["Aggiornamenti da GitHub", "I controlli per Windows e Android leggono i rispettivi feed pubblici; i file si scaricano da GitHub Releases."],
       ["Dashboard GitHub", "Richieste di sola lettura per i repository che scegli. Il token è cifrato con Windows DPAPI. Nessuna richiesta a funzione spenta."],
       ["Hugging Face", "Solo se scegli di scaricare il modello vocale Parakeet Ultra."],

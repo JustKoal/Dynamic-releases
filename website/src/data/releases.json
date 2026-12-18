@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.12.1",
+   "version": "0.12.1",
+   "name": "Dynamic 0.12.1 — Dynamic Native & Visual Experience",
+   "title": "Dynamic Native & Visual Experience",
+   "date": "2026-12-18T22:59:39Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.1",
+   "notes": "## Italiano\n\n**Dynamic 0.12.1 — Dynamic Native & Visual Experience.** L'interfaccia di Dynamic è stata riscritta in Windows nativo (WinUI 3) e ridisegnata.\n\n- **Dynamic Native.** L'interfaccia web è sostituita da un'applicazione Windows nativa, compilata in anticipo, con lo stesso motore in Rust. Impostazioni, temi e profilo della 0.11.8 vengono mantenuti.\n- **Visual Experience.** Icone e forme vettoriali ricalcolate quando cambia la scala dello schermo, animazioni sul compositore, temi Cyber, Nebula ed Ember e una pagina Aspetto con anteprime.\n- **Estendi e Riduci ovunque.** Disponibile in ogni pagina, Impostazioni comprese, con la Configurazione guidata sempre a portata di mano.\n- **Pagine rinnovate.** Monitor con vista semplificata e avanzata, Timer e Tempo ridisegnati, batterie delle periferiche, notifiche raggruppate, Command Palette e Agenti AI.\n- **Telegram nativo.** Usa la libreria ufficiale TDLib: è facoltativo e richiede un nuovo accesso.\n- **Companion.** L'app Android 0.11.6 e Companion Web restano compatibili e le associazioni vengono conservate. Se Windows chiede l'accesso alla rete, consenti le reti private.\n\nL'aggiornamento automatico rimuove i file della vecchia versione e conserva i tuoi. Il programma di installazione non ha una firma Authenticode: Windows può chiedere conferma per un file scaricato a mano; gli aggiornamenti automatici restano verificati con la firma di Dynamic.\n\n## English\n\n**Dynamic 0.12.1 — Dynamic Native & Visual Experience.** Dynamic's interface has been rebuilt as a native Windows app (WinUI 3) and redesigned.\n\n- **Dynamic Native.** The web interface is replaced by a native, ahead-of-time compiled Windows app on the same Rust engine. Settings, themes and profile from 0.11.8 are kept.\n- **Visual Experience.** Vector icons and shapes redrawn when the display scale changes, compositor animations, the Cyber, Nebula and Ember themes and an Appearance page with previews.\n- **Expand and collapse everywhere.** Available on every page, Settings included, with the Setup guide always one step away.\n- **Refreshed pages.** Monitor with simple and advanced views, redesigned Timers and Time, peripheral batteries, grouped notifications, Command Palette and AI Agents.\n- **Native Telegram.** Uses the official TDLib library: it is optional and requires signing in again.\n- **Companion.** The Android app 0.11.6 and Companion Web stay compatible and paired devices are kept. If Windows asks for network access, allow private networks.\n\nThe automatic update removes the old version's files and keeps yours. The installer has no Authenticode signature: Windows may ask for confirmation for a manually downloaded file; automatic updates are still verified with Dynamic's signature.",
+   "installer": {
+    "name": "Dynamic_0.12.1_x64-setup.exe",
+    "size": 481301075,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.12.1/Dynamic_0.12.1_x64-setup.exe",
+    "sha256": "07faa9656d0cc271f570141ad8f9ce98b44b95252fb0701f64636f0e072cc0a0"
+   }
+  },
+  {
    "tag": "v0.11.8",
    "version": "0.11.8",
    "name": "Dynamic 0.11.8 — Visual Polish & CI",

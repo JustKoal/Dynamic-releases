@@ -10,7 +10,7 @@ La modalità Gaming si attiva da sola quando un'app a schermo intero occupa il m
 ## Cosa succede
 
 - La parola di attivazione **«Ehi Dynamic»** va in pausa: il microfono si chiude e i modelli vocali vengono rilasciati. Riprende a fine partita.
-- Le WebView nascoste di **WhatsApp e Telegram** si chiudono, mantenendo sessione e profilo. A fine partita si riaprono in background, una ogni pochi secondi. Una finestra di messaggistica lasciata visibile resta aperta.
+- La WebView nascosta di **WhatsApp** si chiude, mantenendo sessione e profilo. A fine partita si riapre in background.
 - Facoltativamente, le scorciatoie globali si sospendono e l'isola si nasconde.
 
 Dynamic non inietta codice nei giochi e non disegna overlay.

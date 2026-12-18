@@ -58,13 +58,15 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 [Historical 0.3.1 presentation (published 13 November 2026)](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.11.8 — Visual Polish & CI
+## Latest release: 0.12.1 — Dynamic Native & Visual Experience
 
-**English.** Dynamic 0.11.8 polishes the Home widgets: a new organic, volumetric wave progress bar shared by Home and Music (animated only while playing), the cover backdrop now filling the whole Home music card with readable text on light covers, an atmospheric time-of-day clock (dawn, day, sunset, night) without the box, arc or percentage, and refined weather typography and wide layout. Windows only; **Dynamic for Android** stays at `0.11.6`.
+**English.** Dynamic's interface has been rebuilt as a native Windows app (WinUI 3, compiled ahead of time) on the same Rust engine, and redesigned: vector icons and shapes redrawn when the display scale changes, compositor animations, new themes, expand/collapse on every page and a refreshed Monitor page. Settings and profile are kept; Telegram now uses TDLib and requires signing in again. The Android app 0.11.6 and Companion Web stay compatible.
 
-**Italiano.** Dynamic 0.11.8 rifinisce i widget della Home: nuova barra musicale a onda volumetrica uguale in Home e Musica (animata solo in riproduzione), sfondo della copertina esteso su tutta la scheda musicale con testi leggibili anche su copertine chiare, orologio atmosferico per fasce orarie (alba, giorno, tramonto, notte) senza riquadro, arco né percentuale, e meteo con tipografia e layout largo rifiniti. Solo Windows; **Dynamic per Android** resta alla `0.11.6`.
+**Italiano.** L'interfaccia di Dynamic è stata riscritta in Windows nativo (WinUI 3, compilata in anticipo) sullo stesso motore Rust e ridisegnata: icone e forme vettoriali ricalcolate quando cambia la scala dello schermo, animazioni sul compositore, nuovi temi, Estendi/Riduci in ogni pagina e la pagina Monitor rinnovata. Impostazioni e profilo restano; Telegram ora usa TDLib e richiede un nuovo accesso. L'app Android 0.11.6 e Companion Web restano compatibili.
 
-[Windows 0.11.8](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.8) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
+_Screenshots and videos below still show the 0.11 interface. · Schermate e video qui sotto mostrano ancora l'interfaccia 0.11._
+
+[Windows 0.12.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.1) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
 
 <p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
@@ -72,6 +74,7 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 | Version | Highlights |
 |---|---|
+| [0.11.8 — Visual Polish & CI](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.8) | Wave progress bar, full-card cover backdrop, atmospheric clock, refined Weather |
 | [0.11.5 — Consolidation & Reliability Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5) · [Android 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5) | `Condvar` cursor/visibility sync, cross-DPI multi-monitor drag, 4-step tour onboarding, flat empty states, mid-transfer Companion revocation, Rust/Android CI |
 | [0.11.4 — Stability & Quality Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) | Refined 5+5 bottom bar, flat minimal Companion Web/PWA & Android with OLED theme, atomic Companion persistence, `Condvar` idle cursor wait |
 | [0.11.3](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.3) · [0.11.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.2) · [0.11.0](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.0) | Dynamic Signature, 800×460 Home, 5+5 bar, full-bleed Music covers, OLED theme, multi-monitor pre-warming |
@@ -146,7 +149,7 @@ Sample data only. No account, device or hardware value from a personal PC is sho
 - **Local actions** → deterministic commands for time and dates, timers, reminders, notes, calendar, music, Windows volume, folders, devices, quiet mode, notifications and navigation. AI replies are never interpreted as commands; sensitive actions ask for confirmation.
 - **Music** → Windows media sessions with cover, timeline, transport and per-player volume; can open, start and close Spotify, Apple Music or TIDAL.
 - **Calendar** → read-only Google/Outlook ICS feeds with recurring events, time zones, reminders and an encrypted offline cache; the month stays visible even before a calendar is connected. Creating or editing an event opens the browser.
-- **Messages** → WhatsApp Web and Telegram Web, each in its own isolated WebView2 profile, with notifications and an optional DPAPI-encrypted local history.
+- **Messages** → WhatsApp Web in its own isolated WebView2 profile and Telegram through the official TDLib library, with notifications and an optional DPAPI-encrypted local history.
 - **Share files** → pick a file or drag it from File Explorer, start sharing and scan the QR code with your phone on the same network. While this page is open the island stays open even if you click elsewhere, so you can drag files in.
 - **System monitor** → CPU, GPU/VRAM, RAM, physical-network traffic and disks from Windows APIs, with a shared 1/2/5-second sampling interval. CPU temperature can be read from MSI Afterburner or HWiNFO when their shared-memory interface is already available; Dynamic installs no driver.
 - **Dynamic Companion** → multi-page local dashboards, configurable widgets, Control Deck and StandBy on phones and tablets. On Android the official app pairs with a QR code and no certificate to install. Browsers use a local Dynamic CA installed manually on the device; authorised controls include volume, microphone mute, PC timers, Do Not Disturb and quick actions. Plain HTTP remains limited to lower-risk viewing and music on trusted networks.
@@ -266,7 +269,7 @@ Dynamic is completely free and will stay that way. If you find it useful, you ca
 
 ---
 
-<sub>Windows 11 x64 · Tauri 2 · Rust · React · TypeScript · Parakeet · Piper</sub>
+<sub>Windows 11 x64 · WinUI 3 (NativeAOT) · Rust · Parakeet · Piper · TDLib</sub>
 
 ## License / Licenza
 
