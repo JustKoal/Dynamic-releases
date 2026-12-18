@@ -16,6 +16,14 @@ terms. Each one is listed with its exact version, next to its license text, in `
 Circa 290 crate Rust e 4 pacchetti JavaScript con licenze MIT, Apache-2.0, BSD, ISC, Zlib, Unicode, Unlicense, CC0/MIT-0, BSL-1.0 e
 MPL-2.0. Ognuno è elencato con la versione esatta, accanto al testo della licenza, in `THIRD-PARTY-LICENSES.txt`.
 
+The native edition (WinUI 3) also includes the .NET runtime (MIT, compiled into the executable by NativeAOT), the Windows App SDK and
+Windows ML runtimes (Microsoft Software License Terms, redistributable files), the WebView2 SDK (BSD-3-Clause) and the Windows SDK WinRT
+projection (`Microsoft.Windows.SDK.NET.Ref`, © Microsoft Corporation, distributed under the Distributable Code terms of the Microsoft Windows SDK license and its REDIST.TXT list; full terms in `THIRD-PARTY-LICENSES.txt`). Versions and full texts are in `THIRD-PARTY-LICENSES.txt`.
+
+L'edizione nativa (WinUI 3) include anche il runtime .NET (MIT, compilato nell'eseguibile da NativeAOT), i runtime di Windows App SDK e
+Windows ML (condizioni di licenza Microsoft, file ridistribuibili), l'SDK di WebView2 (BSD-3-Clause) e la proiezione WinRT dell'SDK di
+Windows (`Microsoft.Windows.SDK.NET.Ref`, © Microsoft Corporation, distribuita secondo le condizioni «Distributable Code» della licenza del Windows SDK e il suo elenco REDIST.TXT; termini integrali in `THIRD-PARTY-LICENSES.txt`). Versioni e testi integrali sono in `THIRD-PARTY-LICENSES.txt`.
+
 | Component / Componente | Version | License / Licenza | Notes / Note |
 | --- | --- | --- | --- |
 | Tauri (wry, tao, updater, single-instance) | 2 | MIT OR Apache-2.0 | https://github.com/tauri-apps/tauri |
