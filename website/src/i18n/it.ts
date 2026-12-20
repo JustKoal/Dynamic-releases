@@ -249,7 +249,7 @@ const it: Dict = {
       {"id":"system","icon":"gauge","title":"Hardware e dispositivi","text":"La pagina Sistema mostra CPU, GPU e VRAM, RAM, traffico di rete fisico e dischi dalle API di Windows, con un intervallo condiviso di 1, 2 o 5 secondi.","points":["Temperatura CPU dalla memoria condivisa di MSI Afterburner o HWiNFO, quando già disponibile. Sperimentale e spento di default: PawnIO, se lo hai installato tu.","Dispositivi Bluetooth e con ricevitore USB, con il livello della batteria quando Windows lo espone.","A batteria, il profilo Risparmio rallenta le letture hardware attive."],"status":"La lettura di HWiNFO è stata verificata senza una sessione HWiNFO dal vivo; MSI Afterburner è stato verificato con dati reali. La lettura tramite PawnIO non è ancora validata su hardware reale."},
       {"id":"gaming","icon":"gamepad-2","title":"Modalità Gaming","text":"Con un’app a schermo intero la parola di attivazione va in pausa e la WebView nascosta di WhatsApp si chiude, poi torna.","points":["Modalità manuale per i giochi in finestra.","L’isola può nascondersi e le scorciatoie globali possono sospendersi.","Nessun codice iniettato, nessun overlay. Nessun aumento degli FPS viene dichiarato."],"status":""},
       {"id":"backup","icon":"archive-restore","title":"Backup e ripristino","text":"Salva le configurazioni che scegli in un file e ripristinale quando vuoi, da Impostazioni → Backup e ripristino.","points":["Anteprima del contenuto e scelta per categoria: aspetto, preferenze, voce, scorciatoie, automazioni, profili audio, workspace, Companion, note e sveglie.","Prima di ogni ripristino Dynamic crea una copia di sicurezza. Conserva le ultime cinque.","Il file non contiene credenziali, token, chiavi, certificati o dispositivi associati."],"status":""},
-      {"id":"updates","icon":"refresh-cw","title":"Aggiornamenti firmati","text":"Dynamic controlla il proprio feed e mostra le nuove versioni in Impostazioni → Informazioni. Si installano solo dopo la tua scelta.","points":["La firma minisign dell’installer viene sempre verificata.","Impostazioni, dati e dispositivi associati vengono conservati.","L’app Android ha un feed proprio e Android chiede sempre conferma."],"status":""},
+      {"id":"updates","icon":"refresh-cw","title":"Aggiornamenti firmati","text":"Le nuove versioni compaiono in Impostazioni → Generale → Aggiornamenti. La pagina mostra l’avanzamento del download e la verifica della firma.","points":["La firma Minisign dell’installer viene verificata prima dell’installazione.","Impostazioni, dati e dispositivi associati vengono conservati.","L’app Android ha un feed proprio e Android chiede sempre conferma."],"status":""},
     ],
     themesTitle: "Tredici temi",
     themesSub: "Una selezione dei tredici temi, incluso OLED nero assoluto, catturata dalla build nativa con dati dimostrativi.",
@@ -503,7 +503,7 @@ const it: Dict = {
       "Facoltativo: scarica Parakeet Ultra (circa 550 MB) da Impostazioni → Voce per il riconoscimento vocale locale.",
     ],
     updatesTitle: "Aggiornamenti su Windows",
-    updates: "Dynamic controlla il feed degli aggiornamenti poco dopo l'avvio e poi periodicamente, se i controlli automatici sono attivi. La nuova versione compare in Impostazioni → Informazioni e si installa solo dopo la tua scelta. La firma minisign dell'installer viene verificata con la chiave integrata nell'app e impostazioni e dati vengono conservati.",
+    updates: "Apri Impostazioni e premi Controlla aggiornamenti. Dalla 0.12.2 il pulsante si trova in Generale → Aggiornamenti. Se attivi il controllo automatico, Dynamic cerca nuove versioni anche dopo l’avvio e poi periodicamente. L’installazione richiede la tua conferma e la verifica della firma Minisign. Impostazioni e dati vengono conservati.",
     android: {
       title: "Dynamic per Android",
       system: "Android 10 e versioni successive",
@@ -557,7 +557,7 @@ const it: Dict = {
         title: "Installazione e aggiornamenti",
         items: [
           { q: "Perché Windows SmartScreen mostra un avviso?", a: "L'installer non ha ancora un certificato Authenticode. Scaricalo solo dalla release ufficiale e, se vuoi, confronta il checksum SHA-256 nella pagina Download. Gli aggiornamenti sono verificati con una firma minisign." },
-          { q: "Come funzionano gli aggiornamenti?", a: "Su Windows Dynamic controlla il feed firmato degli aggiornamenti su GitHub. Quando esce una nuova versione compare in Impostazioni → Informazioni e si installa solo dopo la tua conferma. Impostazioni e dati vengono conservati. L’app Android ha un proprio feed in «Aggiornamenti app»." },
+          { q: "Come funzionano gli aggiornamenti?", a: "Su Windows apri Impostazioni e premi Controlla aggiornamenti. Dalla 0.12.2 il pulsante si trova in Generale → Aggiornamenti. Dynamic scarica l’installer da GitHub e ne verifica la firma Minisign prima di installarlo. Impostazioni e dati vengono conservati. L’app Android ha un proprio feed in «Aggiornamenti app»." },
           { q: "Come disinstallo Dynamic?", a: "Apri Impostazioni di Windows → App → App installate, cerca Dynamic e scegli Disinstalla." },
         ],
       },

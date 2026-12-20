@@ -248,7 +248,7 @@ const en = {
       {"id":"system","icon":"gauge","title":"Hardware and devices","text":"The System page shows CPU, GPU and VRAM, RAM, physical network traffic and disks from Windows APIs, with a shared 1, 2 or 5-second interval.","points":["CPU temperature from MSI Afterburner or HWiNFO shared memory, when already available. Experimental and off by default: PawnIO, if you installed it yourself.","Bluetooth and USB-receiver devices with battery level when Windows exposes it.","On battery, power saving slows active hardware readings."],"status":"HWiNFO parsing was verified without a live HWiNFO session; MSI Afterburner was verified with live data. PawnIO reading is not yet validated on real hardware."},
       {"id":"gaming","icon":"gamepad-2","title":"Gaming mode","text":"During a fullscreen app the wake word pauses and the hidden WhatsApp view closes, then returns.","points":["Manual mode for windowed games.","The island can hide and global shortcuts can pause.","No code injection and no overlay. No FPS improvement is claimed."],"status":""},
       {"id":"backup","icon":"archive-restore","title":"Backup and restore","text":"Save the settings you choose to a file and restore them when you want, from Settings → Backup and restore.","points":["Preview the contents and choose by category: appearance, preferences, voice, shortcuts, automations, audio profiles, workspaces, Companion, notes and alarms.","Dynamic creates a safety copy before every restore and keeps the last five.","The file contains no credentials, tokens, keys, certificates or paired devices."],"status":""},
-      {"id":"updates","icon":"refresh-cw","title":"Signed updates","text":"Dynamic checks its update feed and shows new versions in Settings → About. They install only after you choose.","points":["Installers are verified with a minisign signature.","Settings, data and paired devices are kept.","The Android app has its own feed and Android always asks for confirmation."],"status":""},
+      {"id":"updates","icon":"refresh-cw","title":"Signed updates","text":"New versions appear in Settings → General → Updates. The page shows download progress and signature verification.","points":["Dynamic verifies the installer’s Minisign signature before installation.","Settings, data and paired devices are kept.","The Android app has its own feed and Android always asks for confirmation."],"status":""},
     ],
     themesTitle: "Thirteen themes",
     themesSub: "A selection of the thirteen themes, including true-black OLED, captured from the native build with synthetic data.",
@@ -502,7 +502,7 @@ const en = {
       "Optional: download Parakeet Ultra (about 550 MB) from Settings → Voice for local speech recognition.",
     ],
     updatesTitle: "Windows updates",
-    updates: "Dynamic checks the update feed shortly after startup and then periodically, if automatic checks are on. A new version appears in Settings → About; it installs only after you choose it. The installer's minisign signature is verified against the key built into the app, and your settings and data are kept.",
+    updates: "Open Settings and select Check for updates. Starting with 0.12.2, the button is under General → Updates. With automatic checks on, Dynamic also looks for new versions shortly after startup and then periodically. Installation requires your confirmation and Minisign verification. Your settings and data are kept.",
     android: {
       title: "Dynamic for Android",
       system: "Android 10 and later",
@@ -556,7 +556,7 @@ const en = {
         title: "Installation and updates",
         items: [
           { q: "Why does Windows SmartScreen show a warning?", a: "The installer does not have an Authenticode certificate yet. Download it only from the official release, and if you like, compare its SHA-256 checksum on the Download page. Updates are verified with a minisign signature." },
-          { q: "How do updates work?", a: "On Windows, Dynamic checks the signed update feed on GitHub. When a new version is available it appears in Settings → About and installs only after you confirm. Your settings and data are kept. The Android app has its own feed under “App updates”." },
+          { q: "How do updates work?", a: "On Windows, open Settings and select Check for updates. Starting with 0.12.2, the button is under General → Updates. Dynamic downloads the installer from GitHub and verifies its Minisign signature before installation. Your settings and data are kept. The Android app has its own feed under “App updates”." },
           { q: "How do I uninstall Dynamic?", a: "Open Windows Settings → Apps → Installed apps, find Dynamic and choose Uninstall." },
         ],
       },

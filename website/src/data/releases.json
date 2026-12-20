@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.12.2",
+   "version": "0.12.2",
+   "name": "Dynamic 0.12.2",
+   "title": "",
+   "date": "2026-12-20T08:15:02Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.2",
+   "notes": "## Italiano\n\n**Dynamic 0.12.2 — Impostazioni e correzioni.** Le Impostazioni hanno un indice per categoria e una schermata per ogni sottosezione. La Configurazione guidata è in cima, Aggiornamenti ha una pagina dedicata e la ricerca apre direttamente i controlli trovati.\n\n- **Isola.** Trascinamento, rilascio in posizione flottante e riaggancio corretti, anche tra monitor con scale diverse.\n- **Navigazione.** Monitor, Musica e Calendario si aprono da Altro. Il menu è allineato al suo pulsante e i controlli attivi restano leggibili al passaggio del mouse.\n- **Voce.** L'isola compatta mostra ascolto, elaborazione e risposta. Dopo la revisione della dettatura puoi tornare alla schermata da cui eri partito.\n- **Aggiornamenti.** La pagina mostra percentuale di download e stato della verifica della firma. Il testo dell'opzione di aggiornamento pulito è leggibile per intero nell'installer italiano e inglese.\n\nPer cercare aggiornamenti, apri **Impostazioni** e seleziona **Controlla aggiornamenti**. Dalla 0.12.2 il pulsante si trova in **Generale → Aggiornamenti**. Dynamic per Android resta alla versione 0.11.6. Companion Web continua a usare le associazioni esistenti.\n\n## English\n\n**Dynamic 0.12.2 — Settings and fixes.** Settings now has an overview for each category and a dedicated screen for each subsection. Setup guide is at the top, Updates has its own page, and search takes you directly to matching controls.\n\n- **Island.** Fixed dragging, floating placement and docking, including when moving between displays with different scaling.\n- **Navigation.** Monitor, Music and Calendar open from More. The menu aligns with its button, and active controls stay readable on hover.\n- **Voice.** The compact island shows listening, processing and replies. After reviewing dictation, you can return to the screen you started from.\n- **Updates.** The page shows the download percentage and signature verification status. The clean update option is fully readable in the English and Italian installer.\n\nTo look for updates, open **Settings** and select **Check for updates**. Starting with 0.12.2, the button is under **General → Updates**. Dynamic for Android stays at version 0.11.6. Companion Web continues to use existing pairings.",
+   "installer": {
+    "name": "Dynamic_0.12.2_x64-setup.exe",
+    "size": 481376361,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.12.2/Dynamic_0.12.2_x64-setup.exe",
+    "sha256": "6b1f074608db948ab21083042c1da4e60451721c15fe28c2f21035f8ef67c762"
+   }
+  },
+  {
    "tag": "v0.12.1",
    "version": "0.12.1",
    "name": "Dynamic 0.12.1 — Dynamic Native & Visual Experience",

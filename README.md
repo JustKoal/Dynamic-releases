@@ -58,15 +58,15 @@ The 68-second tour showcases Dynamic 0.11.3 in the OLED theme (recorded 5 Decemb
 
 [Historical 0.3.1 presentation (published 13 November 2026)](https://github.com/JustKoal/Dynamic-releases/releases/download/v0.3.1/Dynamic-Promo-1080p.mp4)
 
-## Latest release: 0.12.1 — Dynamic Native & Visual Experience
+## Latest release: 0.12.2 — Settings and fixes
 
-**English.** Dynamic's interface has been rebuilt as a native Windows app (WinUI 3, compiled ahead of time) on the same Rust engine, and redesigned: vector icons and shapes redrawn when the display scale changes, compositor animations, new themes, expand/collapse on every page and a refreshed Monitor page. Settings and profile are kept; Telegram now uses TDLib and requires signing in again. The Android app 0.11.6 and Companion Web stay compatible.
+**English.** Settings now has category overviews, dedicated subsections and search that opens matching controls. Updates has its own page with download progress and signature verification. This release fixes island dragging and docking across displays, navigation from More and hover contrast. The compact island displays listening, processing and voice replies. Android 0.11.6 and Companion Web stay compatible.
 
-**Italiano.** L'interfaccia di Dynamic è stata riscritta in Windows nativo (WinUI 3, compilata in anticipo) sullo stesso motore Rust e ridisegnata: icone e forme vettoriali ricalcolate quando cambia la scala dello schermo, animazioni sul compositore, nuovi temi, Estendi/Riduci in ogni pagina e la pagina Monitor rinnovata. Impostazioni e profilo restano; Telegram ora usa TDLib e richiede un nuovo accesso. L'app Android 0.11.6 e Companion Web restano compatibili.
+**Italiano.** Le Impostazioni hanno indici per categoria, sottosezioni dedicate e una ricerca che apre direttamente i controlli trovati. Aggiornamenti ha una pagina propria con avanzamento del download e verifica della firma. Corrette le interazioni di trascinamento e riaggancio tra monitor, l'apertura delle schermate da Altro e il contrasto al passaggio del mouse. L'isola compatta mostra ascolto, elaborazione e risposta vocale. Android 0.11.6 e Companion Web restano compatibili.
 
 _Screenshots and videos below still show the 0.11 interface. · Schermate e video qui sotto mostrano ancora l'interfaccia 0.11._
 
-[Windows 0.12.1](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.1) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
+[Windows 0.12.2](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.2) · [Android 0.11.6](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.6) · [Island guide](https://justkoal.github.io/Dynamic-releases/docs/island/) · [Guida all’isola](https://justkoal.github.io/Dynamic-releases/it/docs/island/) · [Android guide](https://justkoal.github.io/Dynamic-releases/android/)
 
 <p align="center"><img src="website/src/assets/shots/v112-android-en-light.webp" alt="Dynamic app on Android, Connect to your PC screen" width="300"></p>
 
@@ -74,6 +74,7 @@ _Screenshots and videos below still show the 0.11 interface. · Schermate e vide
 
 | Version | Highlights |
 |---|---|
+| [0.12.1 — Dynamic Native & Visual Experience](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.12.1) | Native WinUI 3 interface, refreshed Monitor, new themes and native Telegram |
 | [0.11.8 — Visual Polish & CI](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.8) | Wave progress bar, full-card cover backdrop, atmospheric clock, refined Weather |
 | [0.11.5 — Consolidation & Reliability Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.5) · [Android 0.11.5](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.5) | `Condvar` cursor/visibility sync, cross-DPI multi-monitor drag, 4-step tour onboarding, flat empty states, mid-transfer Companion revocation, Rust/Android CI |
 | [0.11.4 — Stability & Quality Update](https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.11.4) · [Android 0.11.4](https://github.com/JustKoal/Dynamic-releases/releases/tag/android-v0.11.4) | Refined 5+5 bottom bar, flat minimal Companion Web/PWA & Android with OLED theme, atomic Companion persistence, `Condvar` idle cursor wait |
