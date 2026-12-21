@@ -13,7 +13,7 @@ Gaming mode starts automatically when a fullscreen app occupies Dynamic's monito
 - The hidden **WhatsApp** view closes, keeping your session and profile. When the game ends it reopens in the background.
 - Optionally, global shortcuts pause and the island hides.
 
-Dynamic does not inject code into games and draws no overlay.
+Dynamic does not inject code into games and does not draw inside them. The island is an ordinary always-on-top window.
 
 ## Configure
 

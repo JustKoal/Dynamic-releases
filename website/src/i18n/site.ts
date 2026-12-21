@@ -13,6 +13,11 @@ const en = {
     alsoAndroid: "Android app",
     alsoWeb: "Companion Web, no install",
     caption: "Dynamic 0.12.2 · the compact island opens into the Home panel",
+    states: {
+      compact: { tag: "Compact", text: "A small pill at the top edge of the screen. It shows the time, music, timers and notifications, then stays out of the way.", alt: "The compact island: two eyes, a music glyph and a sound indicator" },
+      open: { tag: "Open", text: "Home, your widgets, every destination and the bottom bar, in an 800 × 460 px panel.", alt: "The open Home panel with weather, quick actions, all destinations and the bottom bar" },
+      link: "Click the island or press Ctrl Alt D",
+    },
   },
   tour: {
     eyebrow: "One island, every destination",
@@ -35,7 +40,7 @@ const en = {
     facts: [
       { icon: "mic", title: "Microphone audio is processed locally", text: "It is not written to disk. The optional “Hey Dynamic” wake word runs locally too." },
       { icon: "shield-check", title: "AI replies are never commands", text: "Only text typed to the chat goes to the provider you choose. Sensitive actions ask for confirmation." },
-      { icon: "eye-off", title: "No screen capture, no overlay", text: "Dynamic does not capture the screen, inspect other apps or inject code. No analytics, no telemetry." },
+      { icon: "eye-off", title: "No screen capture, no game injection", text: "Dynamic does not capture your screen, inspect other apps or inject code into games. The island is an ordinary always-on-top window. No analytics, no telemetry." },
     ],
     more: "Privacy and security",
   },
@@ -44,8 +49,9 @@ const en = {
     title: "One product, three ways to use it.",
     lead: "The Windows app is the heart of Dynamic. Your phone or tablet connects to it over your own network. There is no cloud relay.",
     windows: { name: "Dynamic for Windows", tag: "The complete app", text: "The island, voice, search, music, agents, monitoring and automations. Installs for your user, no administrator rights.", cta: "Download", more: "About the Windows app" },
-    android: { name: "Companion for Android", tag: "Free APK · Android 10+", text: "Pairs with a QR code, shows your dashboards, Control Deck and StandBy. It connects to Dynamic on the PC and does not replace it.", cta: "Download APK", more: "About the Android app" },
-    web: { name: "Companion Web", tag: "No install · any browser", text: "Open it from the PC on iPhone, iPad, Android or another computer on the same network. Served by the PC itself.", cta: "How to open it", more: "About Companion Web" },
+    android: { name: "Companion for Android", tag: "Free APK · app {apk} · Android 10+", text: "Pairs with a QR code, shows your dashboards, Control Deck and StandBy. It connects to Dynamic on the PC and does not replace it.", cta: "Download APK", more: "About the Android app" },
+    web: { name: "Companion Web", tag: "No install · served by your PC", text: "Open it from the PC on iPhone, iPad, Android or another computer on the same network. Served by the PC itself.", cta: "How to open it", more: "About Companion Web" },
+    status: "Versions: Windows app {win} · Android app {apk} · Companion Web always matches the Dynamic installed on your PC. Companion screenshots show the real page with synthetic data in a browser at phone and tablet size. The Android app {apk} has not yet been verified against Dynamic {win} on a physical phone, and no specific phone or browser is certified.",
   },
   look: {
     eyebrow: "Make it yours",
@@ -151,6 +157,11 @@ const it: typeof en = {
     alsoAndroid: "App Android",
     alsoWeb: "Companion Web, senza installare",
     caption: "Dynamic 0.12.2 · l’isola compatta si apre nel pannello Home",
+    states: {
+      compact: { tag: "Compatta", text: "Una piccola pillola sul bordo superiore dello schermo. Mostra ora, musica, timer e notifiche, poi si fa da parte.", alt: "L’isola compatta: due occhi, un glifo musicale e un indicatore del suono" },
+      open: { tag: "Aperta", text: "Home, widget, tutte le destinazioni e la barra inferiore in un pannello da 800 × 460 px.", alt: "Il pannello Home aperto con meteo, azioni rapide, tutte le destinazioni e la barra inferiore" },
+      link: "Clic sull’isola o Ctrl Alt D",
+    },
   },
   tour: {
     eyebrow: "Un’isola, ogni destinazione",
@@ -173,7 +184,7 @@ const it: typeof en = {
     facts: [
       { icon: "mic", title: "L’audio del microfono è elaborato in locale", text: "Non viene scritto su disco. Anche la parola di attivazione «Ehi Dynamic», facoltativa, funziona in locale." },
       { icon: "shield-check", title: "Le risposte AI non sono mai comandi", text: "Solo il testo scritto nella chat va al provider che scegli. Le azioni sensibili chiedono conferma." },
-      { icon: "eye-off", title: "Nessuna cattura dello schermo, nessun overlay", text: "Dynamic non cattura lo schermo, non ispeziona altre app e non inietta codice. Nessuna analisi d’uso, nessuna telemetria." },
+      { icon: "eye-off", title: "Nessuna cattura dello schermo, nessuna iniezione nei giochi", text: "Dynamic non cattura lo schermo, non ispeziona altre app e non inietta codice nei giochi. L’isola è una normale finestra sempre in primo piano. Nessuna analisi d’uso, nessuna telemetria." },
     ],
     more: "Privacy e sicurezza",
   },
@@ -182,8 +193,9 @@ const it: typeof en = {
     title: "Un prodotto, tre modi per usarlo.",
     lead: "L’app Windows è il cuore di Dynamic. Telefono e tablet si collegano a lei attraverso la tua rete. Non c’è nessun relay cloud.",
     windows: { name: "Dynamic per Windows", tag: "L’app completa", text: "L’isola, la voce, la ricerca, la musica, gli agenti, il monitoraggio e le automazioni. Si installa per il tuo utente, senza diritti di amministratore.", cta: "Scarica", more: "L’app Windows" },
-    android: { name: "Companion per Android", tag: "APK gratuito · Android 10+", text: "Si associa con un QR, mostra dashboard, Control Deck e StandBy. Si collega a Dynamic sul PC e non lo sostituisce.", cta: "Scarica l’APK", more: "L’app Android" },
-    web: { name: "Companion Web", tag: "Senza installare · qualsiasi browser", text: "Si apre dal PC su iPhone, iPad, Android o un altro computer nella stessa rete. Lo serve il PC stesso.", cta: "Come aprirlo", more: "Companion Web" },
+    android: { name: "Companion per Android", tag: "APK gratuito · app {apk} · Android 10+", text: "Si associa con un QR, mostra dashboard, Control Deck e StandBy. Si collega a Dynamic sul PC e non lo sostituisce.", cta: "Scarica l’APK", more: "L’app Android" },
+    web: { name: "Companion Web", tag: "Senza installare · servito dal tuo PC", text: "Si apre dal PC su iPhone, iPad, Android o un altro computer nella stessa rete. Lo serve il PC stesso.", cta: "Come aprirlo", more: "Companion Web" },
+    status: "Versioni: app Windows {win} · app Android {apk} · Companion Web corrisponde sempre al Dynamic installato sul PC. Le schermate di Companion mostrano la pagina vera con dati sintetici in un browser a dimensione di telefono e tablet. L’app Android {apk} non è ancora stata verificata con Dynamic {win} su un telefono fisico e nessun telefono o browser specifico è certificato.",
   },
   look: {
     eyebrow: "Rendilo tuo",

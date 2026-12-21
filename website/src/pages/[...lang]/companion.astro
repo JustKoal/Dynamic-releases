@@ -1,31 +1,33 @@
 ---
+import { S } from "../../i18n/site";
+import { getDownloads } from "../../lib/releases";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Device from "../../components/Device.astro";
 import Shot from "../../components/Shot.astro";
-import actionsit from "../../assets/shots/v112-companion-actions-it.webp";
-import actionsen from "../../assets/shots/v112-companion-actions-en.webp";
-import dashboardit from "../../assets/shots/v112-companion-dashboard-it.webp";
-import dashboarden from "../../assets/shots/v112-companion-dashboard-en.webp";
-import gamingit from "../../assets/shots/v112-companion-gaming-it.webp";
-import gamingen from "../../assets/shots/v112-companion-gaming-en.webp";
-import editit from "../../assets/shots/v112-companion-edit-it.webp";
-import editen from "../../assets/shots/v112-companion-edit-en.webp";
-import deckit from "../../assets/shots/v112-companion-deck-it.webp";
-import decken from "../../assets/shots/v112-companion-deck-en.webp";
-import standbyit from "../../assets/shots/v112-companion-standby-landscape-it.webp";
-import standbyen from "../../assets/shots/v112-companion-standby-landscape-en.webp";
-import tabletit from "../../assets/shots/v112-companion-tablet-it.webp";
-import tableten from "../../assets/shots/v112-companion-tablet-en.webp";
-import productivityit from "../../assets/shots/v112-companion-productivity-it.webp";
-import productivityen from "../../assets/shots/v112-companion-productivity-en.webp";
+import actionsit from "../../assets/shots/p123-actions-it.webp";
+import actionsen from "../../assets/shots/p123-actions-en.webp";
+import dashboardit from "../../assets/shots/p123-phone-dashboard-it.webp";
+import dashboarden from "../../assets/shots/p123-phone-dashboard-en.webp";
+import gamingit from "../../assets/shots/p123-gaming-it.webp";
+import gamingen from "../../assets/shots/p123-gaming-en.webp";
+import editit from "../../assets/shots/p123-edit-it.webp";
+import editen from "../../assets/shots/p123-edit-en.webp";
+import deckit from "../../assets/shots/p123-deck-it.webp";
+import decken from "../../assets/shots/p123-deck-en.webp";
+import standbyit from "../../assets/shots/p123-standby-it.webp";
+import standbyen from "../../assets/shots/p123-standby-en.webp";
+import tabletit from "../../assets/shots/p123-productivity-tablet-it.webp";
+import tableten from "../../assets/shots/p123-productivity-tablet-en.webp";
+import productivityit from "../../assets/shots/p123-productivity-phone-it.webp";
+import productivityen from "../../assets/shots/p123-productivity-phone-en.webp";
 import androidIt from "../../assets/shots/v112-android-it-dark.webp";
 import androidEn from "../../assets/shots/v112-android-en-dark.webp";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import languageEn from "../../assets/shots/companion-language-en.webp";
 import languageIt from "../../assets/shots/companion-language-it.webp";
-import androidShotIt from "../../assets/shots/v112-companion-gaming-it.webp";
-import androidShotEn from "../../assets/shots/v112-companion-gaming-en.webp";
+import androidShotIt from "../../assets/shots/p123-gaming-it.webp";
+import androidShotEn from "../../assets/shots/p123-gaming-en.webp";
 import ipadP from "../../assets/shots/companion-ipad-portrait.webp";
 
 export const getStaticPaths = langPaths;
@@ -33,6 +35,7 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const c = d.companion;
 const it = lang === "it";
+const dl = await getDownloads();
 const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : decken, it ? actionsit : actionsen, it ? dashboardit : dashboarden, it ? standbyit : standbyen];
 ---
 <Base lang={lang} path="companion/" title={c.title} description={c.description}>
@@ -49,6 +52,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
         <Device kind="phone" src={it ? productivityit : productivityen} alt={it ? "Dashboard Produttività su smartphone" : "Productivity dashboard on a phone"} sizes="(max-width: 700px) 30vw, 230px" class="d-iphone" />
       </div>
       <p class="small muted center" style="margin-top:20px">{c.syntheticNote}</p>
+      <p class="small muted center" style="margin-top:8px;max-width:78ch;margin-inline:auto">{S(lang).platforms.status.replaceAll("{win}", dl.windows.version).replaceAll("{apk}", dl.android?.version ?? "")}</p>
     </div>
   </section>
 

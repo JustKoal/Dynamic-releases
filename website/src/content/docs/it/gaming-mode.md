@@ -13,7 +13,7 @@ La modalità Gaming si attiva da sola quando un'app a schermo intero occupa il m
 - La WebView nascosta di **WhatsApp** si chiude, mantenendo sessione e profilo. A fine partita si riapre in background.
 - Facoltativamente, le scorciatoie globali si sospendono e l'isola si nasconde.
 
-Dynamic non inietta codice nei giochi e non disegna overlay.
+Dynamic non inietta codice nei giochi e non disegna al loro interno. L’isola è una normale finestra sempre in primo piano.
 
 ## Configurazione
 

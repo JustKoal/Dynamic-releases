@@ -14,7 +14,7 @@ const logo = await sharp("src/assets/logo.png").resize(72).png().toBuffer();
 const bg = (W, H, glowX = 0.7) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
     <radialGradient id="a" cx="${glowX}" cy="0" r="0.9"><stop offset="0" stop-color="#1b3556" stop-opacity="0.75"/><stop offset="0.55" stop-color="#0c1220" stop-opacity="0.6"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="1" cy="1" r="0.7"><stop offset="0" stop-color="#3a2a78" stop-opacity="0.45"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="1" cy="1" r="0.7"><stop offset="0" stop-color="#123a72" stop-opacity="0.45"/><stop offset="1" stop-color="#07080b" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="100%" height="100%" fill="#050407"/><rect width="100%" height="100%" fill="url(#a)"/><rect width="100%" height="100%" fill="url(#b)"/></svg>`);
 
@@ -62,7 +62,7 @@ const og = {
 };
 for (const [lang, c] of Object.entries(og)) {
   const W = 1200, H = 630; CANVAS = [W, H];
-  const panel = await place(null, app(lang, "homeTall"), 560, 590, 0);
+  const panel = await place(null, app(lang, "wide_home"), 540, 640, 160, { blur: 26, dy: 20, opacity: 0.6 });
   await sharp(bg(W, H, 0.78)).composite([
     { input: logo, left: 72, top: 70 },
     panel,
@@ -80,7 +80,7 @@ for (const [lang, c] of Object.entries(og)) {
 // ---------- README banner (English), 1600 x 640 ----------
 {
   const W = 1600, H = 640; CANVAS = [W, H];
-  const panel = await place(null, app("en", "homeTall"), 690, 780, 0, { blur: 28, dy: 26, opacity: 0.6 });
+  const panel = await place(null, app("en", "wide_home"), 770, 800, 100, { blur: 28, dy: 26, opacity: 0.6 });
   const pill = await withShadow(app("en", "compact"), 192, { blur: 10, dy: 8 });
   await sharp(bg(W, H, 0.72)).composite([
     { input: logo, left: 96, top: 92 },
@@ -110,7 +110,7 @@ for (const [lang, c] of Object.entries(og)) {
   const labels = items.map((it, i) => ({ x: x0 + (i % 3) * (pw + gx) + pw / 2, y: 120 + ((i / 3) | 0) * pitch + ph + 42, anchor: "middle", size: 22, weight: 600, text: it[1], fill: "#b8c0cd" }));
   await sharp(bg(W, H, 0.5)).composite([
     ...layers,
-    { input: text(W, H, [{ x: W / 2, y: 68, anchor: "middle", size: 34, weight: 700, text: "The real Dynamic 0.12.2 interface, in the OLED theme", spacing: -0.5 }, ...labels]) },
+    { input: text(W, H, [{ x: W / 2, y: 68, anchor: "middle", size: 34, weight: 700, text: "Dynamic 0.12.2 in the OLED theme · synthetic demo data", spacing: -0.5 }, ...labels]) },
   ]).png({ compressionLevel: 9 }).toFile("../docs/assets/readme/overview.png");
   console.log("../docs/assets/readme/overview.png");
 }
@@ -119,26 +119,22 @@ for (const [lang, c] of Object.entries(og)) {
 {
   const W = 1600, H = 800; CANVAS = [W, H];
   const win = await place(null, app("en", "pcSummary"), 800, 60, 150, { blur: 20, dy: 16 });
-  const a = await rounded("src/assets/shots/v112-android-en-dark.webp", 230, 28);
-  // Companion Web: the PC status and gauges area of the dashboard (English content only), cropped from the real capture.
-  const webFile = "src/assets/shots/v112-companion-gaming-en.webp";
-  const wm = await sharp(webFile).metadata();
-  const crop = await sharp(webFile).extract({ left: 0, top: Math.round(wm.height * 0.07), width: wm.width, height: Math.round(wm.height * 0.292) }).resize({ width: 300, kernel: "lanczos3" }).ensureAlpha().png().toBuffer();
-  const wcm = await sharp(crop).metadata();
-  const webCard = await sharp(crop).composite([{ input: roundMask(wcm.width, wcm.height, 20), blend: "dest-in" }]).png().toBuffer();
+  const a = await rounded("src/assets/shots/p123-phone-controls-en.webp", 230, 28);
+  // Companion Web: the real tablet dashboard capture (synthetic data), rounded.
+  const webCard = (await rounded("src/assets/shots/p123-tablet-dashboard-en.webp", 440, 22)).buf;
   const ly = 712;
   await sharp(bg(W, H, 0.4)).composite([
     win,
-    { input: a.buf, left: 930, top: 140 },
-    { input: webCard, left: 1240, top: 200 },
+    { input: a.buf, left: 880, top: 140 },
+    { input: webCard, left: 1130, top: 250 },
     { input: text(W, H, [
       { x: 60, y: 78, size: 34, weight: 700, text: "One product, three ways to use it", spacing: -0.5 },
       { x: 460, y: ly, anchor: "middle", size: 26, weight: 700, text: "Windows app" },
       { x: 460, y: ly + 34, anchor: "middle", size: 20, text: "The complete product · Windows 11 x64", fill: "#9aa5b5" },
-      { x: 1045, y: ly, anchor: "middle", size: 26, weight: 700, text: "Companion for Android" },
-      { x: 1045, y: ly + 34, anchor: "middle", size: 20, text: "Free APK · Android 10+", fill: "#9aa5b5" },
-      { x: 1390, y: ly, anchor: "middle", size: 26, weight: 700, text: "Companion Web" },
-      { x: 1390, y: ly + 34, anchor: "middle", size: 20, text: "No install · any browser", fill: "#9aa5b5" },
+      { x: 995, y: ly, anchor: "middle", size: 26, weight: 700, text: "Companion for Android" },
+      { x: 995, y: ly + 34, anchor: "middle", size: 20, text: "Free APK · Android 10+", fill: "#9aa5b5" },
+      { x: 1350, y: ly, anchor: "middle", size: 26, weight: 700, text: "Companion Web" },
+      { x: 1350, y: ly + 34, anchor: "middle", size: 20, text: "No install · served by your PC", fill: "#9aa5b5" },
     ]) },
   ]).png({ compressionLevel: 9 }).toFile("../docs/assets/readme/platforms.png");
   console.log("../docs/assets/readme/platforms.png");
@@ -148,13 +144,13 @@ for (const [lang, c] of Object.entries(og)) {
 {
   // wide 1600 x 900, square 1080 x 1080, portrait 1080 x 1350
   const specs = [
-    ["social-wide", 1600, 900, 760, 0.7, [{ x: 100, y: 430, size: 84, weight: 780, text: "A Dynamic Island", spacing: -2.5 }, { x: 100, y: 524, size: 84, weight: 780, text: "for Windows 11.", fill: "#7cc8ff", spacing: -2.5 }, { x: 100, y: 610, size: 30, text: "Free · Companion for Android and the web", fill: "#9aa5b5" }], 880],
+    ["social-wide", 1600, 900, 720, 0.7, [{ x: 100, y: 430, size: 84, weight: 780, text: "A Dynamic Island", spacing: -2.5 }, { x: 100, y: 524, size: 84, weight: 780, text: "for Windows 11.", fill: "#7cc8ff", spacing: -2.5 }, { x: 100, y: 610, size: 30, text: "Free · Companion for Android and the web", fill: "#9aa5b5" }], 880],
     ["social-square", 1080, 1080, 760, 0.5, [{ x: 540, y: 150, anchor: "middle", size: 68, weight: 780, text: "A Dynamic Island", spacing: -2 }, { x: 540, y: 230, anchor: "middle", size: 68, weight: 780, text: "for Windows 11.", fill: "#7cc8ff", spacing: -2 }], 300],
     ["social-portrait", 1080, 1350, 820, 0.5, [{ x: 540, y: 170, anchor: "middle", size: 74, weight: 780, text: "A Dynamic Island", spacing: -2 }, { x: 540, y: 256, anchor: "middle", size: 74, weight: 780, text: "for Windows 11.", fill: "#7cc8ff", spacing: -2 }, { x: 540, y: 1250, anchor: "middle", size: 30, text: "Free · justkoal.github.io/Dynamic-releases", fill: "#9aa5b5" }], 340],
   ];
   for (const [name, W, H, pw, gx, items, py] of specs) {
     CANVAS = [W, H];
-    const panel = await place(null, app("en", name === "social-wide" ? "homeTall" : "wide_home"), pw, name === "social-wide" ? 740 : (W - pw) / 2, name === "social-wide" ? 0 : py, { blur: 26, dy: 22, opacity: 0.6 });
+    const panel = await place(null, app("en", "wide_home"), pw, name === "social-wide" ? 820 : (W - pw) / 2, name === "social-wide" ? 240 : py, { blur: 26, dy: 22, opacity: 0.6 });
     await sharp(bg(W, H, gx)).composite([panel, { input: text(W, H, items) }]).png({ compressionLevel: 9 }).toFile(`public/social/${name}.png`);
     console.log(`public/social/${name}.png`);
   }

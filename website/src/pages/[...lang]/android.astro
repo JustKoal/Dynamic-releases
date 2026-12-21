@@ -6,16 +6,17 @@ import Shot from "../../components/Shot.astro";
 import DownloadButtons from "../../components/DownloadButtons.astro";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import { getDownloads, formatSize } from "../../lib/releases";
+import { S } from "../../i18n/site";
 import setupIt from "../../assets/shots/v112-android-it-dark.webp";
 import setupEn from "../../assets/shots/v112-android-en-dark.webp";
-import dashboardIt from "../../assets/shots/v112-android-paired-it.webp";
-import dashboardEn from "../../assets/shots/v112-android-paired-en.webp";
+import dashboardIt from "../../assets/shots/p123-phone-controls-it.webp";
+import dashboardEn from "../../assets/shots/p123-phone-controls-en.webp";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const a = d.android;
-const { android } = await getDownloads();
+const { android, windows: latestWin } = await getDownloads();
 const it = lang === "it";
 const jsonLd = android && {
   "@context": "https://schema.org",
@@ -48,6 +49,7 @@ const jsonLd = android && {
           <a class="link" href={url(lang, `docs/companion/#${it ? "app-per-android" : "android-app"}`)}><Icon name="book-open" size={16} />{a.guide}</a>
         </p>
         <p class="note info"><Icon name="monitor" size={18} /><span>{a.requires} <a class="inline" href={url(lang, "download/#windows")}>{d.download.windows.title}</a></span></p>
+        <p class="note"><Icon name="info" size={18} /><span>{S(lang).platforms.status.replaceAll("{win}", latestWin.version).replaceAll("{apk}", android?.version ?? "")}</span></p>
       </div>
       <div class="shots">
         <figure><Shot src={it ? setupIt : setupEn} alt={d.companion.android.alt} sizes="(max-width: 600px) 46vw, 300px" widths={[320, 480, 720]} eager class="app" /><figcaption>{a.shotSetup}</figcaption></figure>

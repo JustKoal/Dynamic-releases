@@ -1,12 +1,16 @@
 // Turns a native-shell capture taken on the magenta control backdrop (desktop/native/tests/smoke.ps1) into a transparent WebP:
 // the magenta around the window is removed with alpha un-mixing, so the rounded corners stay smooth on any background.
 // The pixels of the application itself are never resampled or retouched (unless --scale is given). Usage:
-//   node scripts/keyshot.mjs <input.png> <output.webp> [--scale 1]
+//   node scripts/keyshot.mjs <input.png> <output.webp> [--scale 1] [--neutral]
+// --neutral: the window material is ~94% opaque, so the magenta backdrop leaks a violet cast (about 15,0,15 on pure black) into the dark
+// interior. This removes that backdrop leak from dark interior pixels (red/blue excess over green), giving the neutral blacks the app has
+// over a dark wallpaper. Edge pixels, bright UI colours and the geometry are untouched.
 import sharp from "sharp";
 
 const [input, output, ...rest] = process.argv.slice(2);
 if (!input || !output) throw new Error("usage: keyshot.mjs <input.png> <output.webp>");
-const scale = Number(rest[rest.indexOf("--scale") + 1] || 1);
+const scale = rest.includes("--scale") ? Number(rest[rest.indexOf("--scale") + 1]) : 1;
+const neutral = rest.includes("--neutral");
 
 const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width: W, height: H } = info;
@@ -20,6 +24,7 @@ for (let i = 0; i < W * H; i++) {
   const excess = Math.min(r, b) - g;
   if (excess < 24) {
     out[o + 3] = 255;
+    if (neutral && excess > 0 && Math.max(r, b) < 120) { out[o] = r - excess; out[o + 2] = b - excess; }
   } else {
     // The window is dark (red/blue about 28 at the edge): solve c = a*fg + (1-a)*backdrop for the coverage a.
     const a = Math.max(0, Math.min(1, 1 - (Math.min(r, b) - 28) / (255 - 28)));

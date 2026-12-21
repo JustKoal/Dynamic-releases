@@ -32,7 +32,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-![The real Dynamic 0.12.2 interface: Home, Monitor, Music, coding agents, Messages and Settings in the OLED theme](docs/assets/readme/overview.png)
+![Six screens of Dynamic 0.12.2 in the OLED theme with synthetic demo data: Home, Monitor, Music and audio, Coding agents, Messages, Timers and calendar](docs/assets/readme/overview.png)
 
 ## The product
 
@@ -80,7 +80,7 @@ The installer is not Authenticode-signed, so Windows SmartScreen may warn on the
 |---|---|
 | **Windows app** | Windows 11 x64 (Windows 10 is not tested), a CPU with AVX2, a microphone for voice. |
 | **AI chat** | Optional: a compatible ChatGPT account or your own Gemini API key. Local commands need neither. |
-| **Internet** | Only for the AI provider you choose, calendar feeds, updates and the optional speech-model download (about 550 MB). |
+| **Internet** | Only for the online services you use: the AI provider you choose, WhatsApp Web and Telegram, weather (Open-Meteo), calendar feeds, GitHub (agents and update checks) and the optional speech-model download (about 550 MB). Local commands, speech, notes, timers and the PC monitor work offline. |
 | **Companion** | A phone or tablet on the same trusted private network. Android app: Android 10+ and Dynamic 0.10.1 or later on the PC. |
 
 ## Privacy

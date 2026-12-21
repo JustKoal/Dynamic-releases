@@ -131,6 +131,7 @@ kbd {
 .h3 { font-size: 1.25rem; font-weight: 630; letter-spacing: -0.018em; line-height: 1.2; }
 .lead { font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); color: var(--text-2); line-height: 1.55; max-width: 60ch; }
 .muted { color: var(--text-3); }
+figcaption { color: var(--text-2); }
 .small { font-size: 0.875rem; }
 .center { text-align: center; margin-inline: auto; }
 .grad { background: linear-gradient(100deg, #fff 10%, var(--accent) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
