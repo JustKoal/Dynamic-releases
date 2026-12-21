@@ -4,14 +4,14 @@
 //   node scripts/check-pages.mjs [--widths=390,768,1280] [--only=prefix]
 import { createServer } from "node:http";
 import { readdirSync, readFileSync, statSync, existsSync, mkdtempSync } from "node:fs";
-import { join, extname } from "node:path";
+import { join, extname, resolve, sep } from "node:path";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1] ?? d;
 const widths = arg("widths", "390,768,1280").split(",").map(Number);
 const only = arg("only", "");
-const DIST = join(import.meta.dirname, "..", "dist");
+const DIST = resolve(import.meta.dirname, "..", "dist");
 const BASE = "/Dynamic-releases";
 const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".txt": "text/plain", ".xml": "application/xml", ".vtt": "text/vtt" };
@@ -21,13 +21,17 @@ const pages = [];
 const list = pages.map((p) => (p === "/" ? "/" : p + "/")).filter((p) => p.startsWith(only)).sort();
 
 const server = createServer((req, res) => {
-  let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let path;
+  try { path = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { res.writeHead(400); return res.end("400"); }
   if (path.startsWith(BASE)) path = path.slice(BASE.length) || "/";
-  let file = join(DIST, path);
+  let file = resolve(DIST, "." + path);
+  if (file !== DIST && !file.startsWith(DIST + sep)) { res.writeHead(403); return res.end("403"); }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   if (!existsSync(file)) { res.writeHead(404); return res.end("404"); }
   res.writeHead(200, { "Content-Type": MIME[extname(file)] ?? "application/octet-stream" }); res.end(readFileSync(file));
-}).listen(0);
+});
+// Loopback only: the checker must never expose the build to the network.
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const port = server.address().port;
 
 const profile = mkdtempSync(join(tmpdir(), "dynamic-site-check-"));
