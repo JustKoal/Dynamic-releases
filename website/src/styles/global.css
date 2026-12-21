@@ -49,7 +49,7 @@
   --r-xl: 36px;
   --container: 1180px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section: clamp(72px, 9vw, 132px);
+  --section: clamp(48px, 8vw, 120px);
   --header-h: 72px;
   --card-gap: 16px;
   --font: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;

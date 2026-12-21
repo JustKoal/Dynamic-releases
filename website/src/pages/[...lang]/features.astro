@@ -37,6 +37,7 @@ const media: Record<string, { src: ImageMetadata; alt: string }[]> = {
   time: [{ src: A("tempoMany"), alt: it ? "Tempo: timer, sveglie e promemoria" : "Time: timers, alarms and reminders" }],
   standby: [{ src: it ? standbyit : standbyen, alt: d.companion.gallery[5].alt }],
   audio: [
+    { src: A("musicPage"), alt: it ? "Musica, In riproduzione: copertina, sfondo adattivo, barra ondulata e controlli multimediali" : "Music, Now playing: cover art, adaptive background, wavy progress bar and media controls" },
     { src: A("audioCenter"), alt: it ? "Musica, Mixer: volume di Windows, microfono e applicazioni" : "Music, Mixer: Windows volume, microphone and applications" },
     { src: A("audioProfiles"), alt: it ? "Musica, Profili e microfono" : "Music, Profiles and microphone" },
   ],

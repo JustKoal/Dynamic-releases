@@ -100,7 +100,7 @@ for (const [lang, c] of Object.entries(og)) {
 // ---------- Overview collage (English), 1600 x 820 ----------
 {
   const W = 1600, H = 820; CANVAS = [W, H];
-  const items = [["wide_home", "Home"], ["pcSummary", "Monitor"], ["audioCenter", "Music and audio"], ["agentsSessions", "Coding agents"], ["messagesTg", "Messages"], ["tempoMany", "Timers and calendar"]];
+  const items = [["wide_home", "Home"], ["pcSummary", "Monitor"], ["musicPage", "Music player and mixer"], ["agentsSessions", "Coding agents"], ["messagesTg", "Messages"], ["tempoMany", "Timers and calendar"]];
   const pw = 480, gx = 40, x0 = (W - (3 * pw + 2 * gx)) / 2, ph = Math.round(pw * 460 / 824), pitch = ph + 92;
   const layers = [];
   for (let i = 0; i < items.length; i++) {

@@ -1,7 +1,11 @@
 // Turns a native-shell capture taken on the magenta control backdrop (desktop/native/tests/smoke.ps1) into a transparent WebP:
 // the magenta around the window is removed with alpha un-mixing, so the rounded corners stay smooth on any background.
 // The pixels of the application itself are never resampled or retouched (unless --scale is given). Usage:
-//   node scripts/keyshot.mjs <input.png> <output.webp> [--scale 1] [--neutral]
+//   node scripts/keyshot.mjs <input.png> <output.webp> [--scale 1] [--neutral] [--master <file.png>] [--widths 480,800]
+// Quality chain (no repeated lossy compression): the cut-out is saved once as a lossless PNG master (--master); every published WebP is
+// encoded from that master exactly once, losslessly (UI captures are flat enough that lossless WebP is only tens of KB), with a single Lanczos
+// downscale for the smaller responsive variants (<name>@<width>.webp). No lossy WebP means no 4:2:0 chroma blur on coloured text and icons.
+// The site serves these files untouched (see Shot.astro).
 // --neutral: the window material is ~94% opaque, so the magenta backdrop leaks a violet cast (about 15,0,15 on pure black) into the dark
 // interior. This removes that backdrop leak from dark interior pixels (red/blue excess over green), giving the neutral blacks the app has
 // over a dark wallpaper. Edge pixels, bright UI colours and the geometry are untouched.
@@ -40,5 +44,14 @@ for (let i = 0; i < W * H; i++) {
 if (maxX < 0) throw new Error("no window found (no non-magenta pixels)");
 let img = sharp(out, { raw: { width: W, height: H, channels: 4 } }).extract({ left: minX, top: minY, width: maxX - minX + 1, height: maxY - minY + 1 });
 if (scale !== 1) img = img.resize({ width: Math.round((maxX - minX + 1) * scale), kernel: "lanczos3" });
-await img.webp({ quality: 92, alphaQuality: 100, effort: 5 }).toFile(output);
-console.log(`${output}: ${maxX - minX + 1}x${maxY - minY + 1}`);
+const master = await img.png({ compressionLevel: 9 }).toBuffer();
+const arg = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : undefined);
+if (arg("--master")) await sharp(master).toFile(arg("--master"));
+const full = sharp(master);
+const meta = await full.metadata();
+await full.webp({ lossless: true, effort: 6, exact: true }).toFile(output);
+const widths = (arg("--widths") ?? "").split(",").map(Number).filter((w) => w > 0 && w < meta.width - 40);
+for (const w of widths) {
+  await sharp(master).resize({ width: w, kernel: "lanczos3" }).webp({ lossless: true, effort: 6, exact: true }).toFile(output.replace(/\.webp$/, `@${w}.webp`));
+}
+console.log(`${output}: ${meta.width}x${meta.height}${widths.length ? ` + ${widths.join("/")}` : ""}`);

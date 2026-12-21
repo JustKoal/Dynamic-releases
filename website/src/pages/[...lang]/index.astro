@@ -6,7 +6,8 @@ import Device from "../../components/Device.astro";
 import { t, url, asset, langPaths, type Lang } from "../../i18n";
 import { S } from "../../i18n/site";
 import { app } from "../../lib/app";
-import { getDownloads, formatSize, REPO_URL } from "../../lib/releases";
+import DownloadHub from "../../components/DownloadHub.astro";
+import { getDownloads, REPO_URL } from "../../lib/releases";
 import androidIt from "../../assets/shots/p123-phone-controls-it.webp";
 import androidEn from "../../assets/shots/p123-phone-controls-en.webp";
 import dashIt from "../../assets/shots/p123-phone-dashboard-it.webp";
@@ -19,18 +20,23 @@ const s = S(lang);
 const it = lang === "it";
 const { windows: latest, exe, android } = await getDownloads();
 
-// Tour: one authentic capture per destination, in the language of the page.
-const tourShots: Record<string, string> = { home: "wide_home", monitor: "pcSummary", music: "audioCenter", agents: "agentsSessions", messages: "messagesTg", settings: "settingsGeneral" };
-const tabs = s.tour.tabs.map((x) => ({ ...x, img: app(lang, tourShots[x.id]) }));
+// Tour: one authentic capture per destination, in the language of the page. Music has its own Player | Mixer | Profiles selector.
+const tourShots: Record<string, string> = { monitor: "pcSummary", agents: "agentsSessions", messages: "messagesTg", settings: "settingsGeneral" };
+const musicShots: Record<string, string> = { player: "musicPage", mixer: "audioCenter", profiles: "audioProfiles" };
+const musicAlt: Record<string, string> = it
+  ? { player: "Musica, In riproduzione: copertina, sfondo adattivo, barra ondulata e controlli", mixer: "Musica, Mixer: volume generale e per app, uscite e microfono", profiles: "Musica, Profili audio e microfono" }
+  : { player: "Music, Now playing: cover art, adaptive background, wavy progress bar and controls", mixer: "Music, Mixer: master and per-app volume, outputs and microphone", profiles: "Music, Audio profiles and microphone" };
+const musicViews = s.tour.musicViews.map((v) => ({ ...v, img: app(lang, musicShots[v.id]), alt: musicAlt[v.id] }));
+const tabs = s.tour.tabs.map((x) => ({ ...x, img: x.id === "music" ? null : app(lang, tourShots[x.id]) }));
 const tabCss = tabs
   .map((x, i) => `#tour-${x.id}:checked ~ .tour-tabs label:nth-child(${i + 1}){background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgb(10 20 40 / .18),0 0 0 1px var(--border)}#tour-${x.id}:checked ~ .tour-panes #pane-${x.id}{display:grid}#tour-${x.id}:focus-visible ~ .tour-tabs label:nth-child(${i + 1}){outline:2px solid var(--accent);outline-offset:2px}`)
+  .join("") + musicViews
+  .map((v, i) => `#mv-${v.id}:checked ~ .mv-tabs label:nth-child(${i + 1}){background:var(--accent);color:var(--on-accent)}#mv-${v.id}:checked ~ .stage .mv-shot-${v.id},#mv-${v.id}:checked ~ .mv-captions .mv-cap-${v.id}{display:block}#mv-${v.id}:focus-visible ~ .mv-tabs label:nth-child(${i + 1}){outline:2px solid var(--accent);outline-offset:2px}`)
   .join("");
 
-const themeShots = [
-  { img: app(lang, "themeAgentsOled"), label: "OLED" },
-  { img: app(lang, "themeMixerLight"), label: it ? "Chiaro" : "Light" },
-  { img: app(lang, "themePcOled"), label: "OLED · Monitor" },
-];
+const panel = app(lang, "wide_home");
+const pill = app(lang, "compact");
+const pillPct = ((pill.width / panel.width) * 100).toFixed(2);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -70,36 +76,24 @@ const jsonLd = {
 };
 ---
 <Base lang={lang} path="" description={d.site.description} jsonLd={jsonLd}>
-  <!-- HERO: the real compact island, then the real Home panel unfolding from it -->
+  <!-- 1 · HERO: product, downloads, and the real island opening into the real Home panel -->
   <section class="hero">
     <div class="hero-copy container">
       <p class="eyebrow fade-up"><span class="eyes" aria-hidden="true"><i></i><i></i></span>{s.hero.eyebrow}</p>
-      <h1 class="display fade-up d1">{s.hero.title1}<br /><span class="grad">{s.hero.title2}</span></h1>
+      <h1 class="hero-title fade-up d1">{s.hero.title1} <span class="grad">{s.hero.title2}</span></h1>
       <p class="lead fade-up d2">{s.hero.lead}</p>
-      <div class="hero-cta fade-up d3">
-        <a class="btn btn-primary btn-lg" href={exe.url}><Icon name="windows" size={20} />{d.common.download}<span class="btn-meta">{latest.version} · {formatSize(exe.size, lang)}</span></a>
-        <a class="btn btn-ghost btn-lg" href="#tour">{s.hero.see}<Icon name="arrow-down" size={18} /></a>
-      </div>
-      <p class="hero-also fade-up d3">{s.hero.also}: <a href={url(lang, "android/")}>{s.hero.alsoAndroid}</a> · <a href={url(lang, "companion/")}>{s.hero.alsoWeb}</a></p>
+      <div class="fade-up d3"><DownloadHub lang={lang} /></div>
     </div>
     <figure class="island-demo" aria-label={s.hero.caption}>
-      <div class="demo-state demo-compact">
-        <p class="state-tag"><b aria-hidden="true">1</b><strong>{s.hero.states.compact.tag}</strong></p>
-        <div class="demo-pill"><Shot src={app(lang, "compact")} alt={s.hero.states.compact.alt} sizes="300px" widths={[300, 600]} eager class="pill-img" /></div>
-        <p class="state-text">{s.hero.states.compact.text}</p>
-      </div>
+      <div class="demo-pill" style={`width:${pillPct}%`}><Shot src={pill} alt={s.hero.states.compact.alt} sizes="(max-width: 860px) 30vw, 200px" eager class="pill-img" /></div>
       <p class="demo-link"><Icon name="arrow-down" size={16} />{s.hero.states.link}</p>
-      <div class="demo-state demo-open">
-        <div class="demo-panel"><Shot src={app(lang, "homeTall")} alt={s.hero.states.open.alt} sizes="(max-width: 860px) 92vw, 800px" widths={[640, 800, 1032]} eager class="panel-shot" /></div>
-        <p class="state-tag"><b aria-hidden="true">2</b><strong>{s.hero.states.open.tag}</strong></p>
-        <p class="state-text">{s.hero.states.open.text}</p>
-      </div>
-      <figcaption class="visually-hidden">{s.hero.caption}</figcaption>
+      <div class="demo-panel"><Shot src={panel} alt={s.hero.states.open.alt} sizes="(max-width: 860px) 92vw, 800px" eager class="panel-shot" /></div>
+      <figcaption class="demo-cap"><strong>{s.hero.states.compact.tag}</strong> → <strong>{s.hero.states.open.tag}</strong> · {s.hero.states.open.text}</figcaption>
     </figure>
   </section>
 
-  <!-- TOUR: radio-driven tabs, no JavaScript -->
-  <section id="tour" class="section tone-light tour-section" aria-labelledby="tour-title">
+  <!-- 2 · FEATURE GALLERY: radio-driven tabs, no JavaScript -->
+  <section id="tour" class="section-tight tone-light tour-section" aria-labelledby="tour-title">
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">{s.tour.eyebrow}</p>
@@ -114,7 +108,18 @@ const jsonLd = {
         <div class="tour-panes">
           {tabs.map((x) => (
             <div class="tour-pane" id={`pane-${x.id}`}>
-              <div class="stage tour-stage"><Shot src={x.img} alt={`${x.title}: ${x.text}`} sizes="(max-width: 900px) 92vw, 760px" widths={[640, 800, 1032]} class="panel-shot" /></div>
+              {x.id === "music" ? (
+                <div class="tour-media">
+                  {musicViews.map((v, i) => <input class="visually-hidden" type="radio" name="mview" id={`mv-${v.id}`} checked={i === 0} />)}
+                  <div class="mv-tabs" role="presentation">{musicViews.map((v) => <label for={`mv-${v.id}`}>{v.label}</label>)}</div>
+                  <div class="stage tour-stage">
+                    {musicViews.map((v) => <Shot src={v.img} alt={v.alt} sizes="(max-width: 900px) 92vw, 760px" class={`panel-shot mv-shot mv-shot-${v.id}`} />)}
+                  </div>
+                  <div class="mv-captions">{musicViews.map((v) => <p class={`mv-cap mv-cap-${v.id}`}>{v.text}</p>)}</div>
+                </div>
+              ) : (
+                <div class="stage tour-stage"><Shot src={x.img!} alt={`${x.title}: ${x.text}`} sizes="(max-width: 900px) 92vw, 760px" class="panel-shot" /></div>
+              )}
               <div class="tour-text">
                 <h3 class="h3">{x.title}</h3>
                 <p>{x.text}</p>
@@ -123,30 +128,13 @@ const jsonLd = {
           ))}
         </div>
       </div>
-      <p class="tour-note small muted center">{s.tour.note}</p>
+      <p class="tour-foot"><a class="link" href={url(lang, "features/")}>{s.tour.more}<Icon name="arrow-right" size={16} /></a><span class="small muted">{s.tour.note}</span></p>
     </div>
     <style is:inline set:html={tabCss}></style>
   </section>
 
-  <!-- LOCAL BY DESIGN -->
-  <section class="section voice" aria-labelledby="voice-title">
-    <div class="container voice-grid">
-      <div class="voice-head">
-        <p class="eyebrow">{s.voice.eyebrow}</p>
-        <h2 id="voice-title" class="h2">{s.voice.title}</h2>
-        <p class="lead">{s.voice.lead}</p>
-        <p style="margin-top:28px"><a class="link" href={url(lang, "privacy/")}>{s.voice.more}<Icon name="arrow-right" size={16} /></a></p>
-      </div>
-      <ul class="voice-facts">
-        {s.voice.facts.map((f) => (
-          <li><span class="icon-chip"><Icon name={f.icon} size={22} /></span><div><h3 class="h3">{f.title}</h3><p>{f.text}</p></div></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- THREE WAYS IN -->
-  <section class="section tone-light platforms" aria-labelledby="plat-title">
+  <!-- 3 · ECOSYSTEM: Windows, Android Companion, Companion Web -->
+  <section class="section-tight platforms" aria-labelledby="plat-title">
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">{s.platforms.eyebrow}</p>
@@ -154,8 +142,8 @@ const jsonLd = {
         <p class="lead">{s.platforms.lead}</p>
       </div>
       <div class="plat-grid">
-        <article class="plat plat-main">
-          <div class="plat-visual stage"><Shot src={app(lang, "pcSummary")} alt={s.platforms.windows.name} sizes="(max-width: 900px) 90vw, 520px" widths={[480, 800]} eager class="panel-shot" /></div>
+        <article class="plat plat-win">
+          <div class="plat-visual win-visual" aria-hidden="true"><Icon name="windows" size={88} /><span>Windows 11 · x64</span></div>
           <div class="plat-body">
             <p class="badge accent"><Icon name="windows" size={14} />{s.platforms.windows.tag}</p>
             <h3 class="h3">{s.platforms.windows.name}</h3>
@@ -164,7 +152,7 @@ const jsonLd = {
           </div>
         </article>
         <article class="plat">
-          <div class="plat-visual phone-visual stage"><Device kind="phone" src={it ? androidIt : androidEn} alt={s.platforms.android.name} sizes="220px" /></div>
+          <div class="plat-visual phone-visual"><Device kind="phone" src={it ? androidIt : androidEn} alt={s.platforms.android.name} sizes="(max-width: 640px) 120px, 190px" /></div>
           <div class="plat-body">
             <p class="badge accent"><Icon name="android" size={14} />{s.platforms.android.tag.replace("{apk}", android?.version ?? "")}</p>
             <h3 class="h3">{s.platforms.android.name}</h3>
@@ -173,7 +161,7 @@ const jsonLd = {
           </div>
         </article>
         <article class="plat">
-          <div class="plat-visual phone-visual stage"><Device kind="phone" src={it ? dashIt : dashEn} alt={s.platforms.web.name} sizes="220px" /></div>
+          <div class="plat-visual phone-visual"><Device kind="phone" src={it ? dashIt : dashEn} alt={s.platforms.web.name} sizes="(max-width: 640px) 120px, 190px" /></div>
           <div class="plat-body">
             <p class="badge accent"><Icon name="globe" size={14} />{s.platforms.web.tag}</p>
             <h3 class="h3">{s.platforms.web.name}</h3>
@@ -182,95 +170,60 @@ const jsonLd = {
           </div>
         </article>
       </div>
-      <p class="plat-status small muted">{s.platforms.status.replaceAll("{win}", latest.version).replaceAll("{apk}", android?.version ?? "")}</p>
+      <p class="plat-status small muted">{s.platforms.statusShort.replaceAll("{win}", latest.version).replaceAll("{apk}", android?.version ?? "")}</p>
     </div>
   </section>
 
-  <!-- THEMES -->
-  <section class="section look" aria-labelledby="look-title">
+  <!-- 4 · PRIVACY, RELIABILITY, PERFORMANCE: short, with links to the full pages -->
+  <section class="section-tight divider assure" aria-labelledby="assure-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">{s.look.eyebrow}</p>
-        <h2 id="look-title" class="h2">{s.look.title}</h2>
-        <p class="lead">{s.look.lead}</p>
+      <div class="section-head center">
+        <p class="eyebrow">{s.assure.eyebrow}</p>
+        <h2 id="assure-title" class="h2">{s.assure.title}</h2>
       </div>
-      <div class="look-row">
-        {themeShots.map((x) => (
-          <figure class="look-item">
-            <div class="stage"><Shot src={x.img} alt={x.label} sizes="(max-width: 900px) 90vw, 380px" widths={[480, 800]} class="panel-shot" /></div>
-            <figcaption>{x.label}</figcaption>
-          </figure>
+      <ul class="assure-grid">
+        {s.assure.cards.map((c) => (
+          <li>
+            <span class="icon-chip"><Icon name={c.icon} size={22} /></span>
+            <h3 class="h3">{c.title}</h3>
+            <p>{c.text}</p>
+            <a class="link" href={url(lang, c.href)}>{c.cta}<Icon name="arrow-right" size={16} /></a>
+          </li>
         ))}
-      </div>
-      <p style="margin-top:32px"><a class="link" href={url(lang, "features/")}>{s.look.cta}<Icon name="arrow-right" size={16} /></a></p>
+      </ul>
     </div>
   </section>
 
-  <!-- TRUST -->
-  <section class="section-tight divider trust" aria-labelledby="trust-title">
-    <div class="container">
-      <p class="eyebrow">{s.trust.eyebrow}</p>
-      <h2 id="trust-title" class="h2" style="max-width:16ch">{s.trust.title}</h2>
-      <dl class="trust-grid">
-        {s.trust.items.map((x) => <div><dt>{x.n}</dt><dd><strong>{x.t}</strong><span>{x.d}</span></dd></div>)}
-      </dl>
-    </div>
-  </section>
-
-  <!-- PERFORMANCE (placeholder until the benchmark macrophase is published) -->
-  <section class="section-tight divider perf" aria-labelledby="perf-title">
-    <div class="container perf-inner">
-      <div>
-        <p class="eyebrow">{s.perfTeaser.eyebrow}</p>
-        <h2 id="perf-title" class="h3 perf-title">{s.perfTeaser.title}</h2>
-      </div>
-      <div>
-        <p>{s.perfTeaser.text}</p>
-        <p><a class="link" href={url(lang, "performance/")}>{s.perfTeaser.cta}<Icon name="arrow-right" size={16} /></a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
+  <!-- 5 · FINAL DOWNLOAD -->
   <section class="final">
     <div class="container center">
-      <h2 class="display">{s.final.title}</h2>
+      <h2 class="h1">{s.final.title}</h2>
       <p class="lead center">{s.final.lead}</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href={exe.url}><Icon name="windows" size={20} />{d.common.download}<span class="btn-meta">{latest.version} · {formatSize(exe.size, lang)}</span></a>
-        <a class="btn btn-ghost btn-lg" href={url(lang, "download/")}>{d.common.allReleases.replace(/ on GitHub| su GitHub/, "")}</a>
-      </div>
-      <p class="hero-also">{d.common.platform} · {d.common.free}</p>
+      <div class="final-dl"><DownloadHub lang={lang} secondary="all" note={false} /></div>
     </div>
   </section>
 </Base>
 
 <style>
   /* ---------- hero ---------- */
-  .hero { position: relative; overflow: hidden; padding: clamp(24px, 5vw, 72px) 0 0; background:
+  .hero { position: relative; overflow: hidden; background:
       radial-gradient(60% 55% at 50% 0%, rgb(124 200 255 / 0.2), transparent 70%),
       radial-gradient(40% 40% at 85% 55%, rgb(70 140 255 / 0.12), transparent 70%),
-      var(--bg); margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + clamp(36px, 7vw, 96px)); }
-  .hero-copy { text-align: center; }
-  .hero-copy .lead { margin: 26px auto 0; max-width: 56ch; }
+      var(--bg); margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 44px)); }
+  .hero-copy { text-align: center; display: grid; justify-items: center; }
+  .hero-copy .eyebrow { margin-bottom: 12px; }
+  .hero-title { margin: 0; font-size: clamp(2rem, 1rem + 3.2vw, 3.4rem); font-weight: 720; letter-spacing: -0.048em; line-height: 1.04; max-width: none; }
+  .hero-copy .lead { margin: 12px auto 20px; max-width: 56ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.18rem); }
   .eyes { display: inline-flex; gap: 5px; }
   .eyes i { width: 9px; height: 15px; border-radius: 5px; background: var(--eye); box-shadow: 0 0 10px var(--accent); display: block; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
-  .btn-lg { min-height: 58px; padding: 0 30px; font-size: 1.0625rem; }
-  .btn-meta { font-size: 0.8125rem; font-weight: 560; opacity: 0.72; padding-left: 12px; margin-left: 2px; border-left: 1px solid currentColor; font-variant-numeric: tabular-nums; }
-  .hero-also { margin: 22px 0 0; color: var(--text-3); font-size: 0.9375rem; }
-  .hero-also a { color: var(--text-2); text-underline-offset: 3px; }
-  .hero-also a:hover { color: var(--text); }
-  .island-demo { position: relative; width: min(820px, 92vw); margin: clamp(36px, 5vw, 60px) auto 0; padding-bottom: clamp(36px, 6vw, 72px); display: grid; justify-items: center; }
-  .demo-state { display: grid; justify-items: center; gap: 12px; width: 100%; text-align: center; }
-  .state-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
-  .state-tag b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent, #06121f); font-size: 0.75rem; letter-spacing: 0; }
-  .state-text { margin: 0; max-width: 52ch; color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
-  .demo-pill :global(img) { width: auto; max-width: min(300px, 80vw); height: auto; }
-  .demo-link { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); font-size: 0.875rem; }
+  .island-demo { position: relative; width: min(800px, calc(100% - 2 * var(--gutter))); margin: clamp(16px, 2.2vw, 26px) auto 0; padding-bottom: clamp(24px, 4vw, 48px); display: grid; justify-items: center; }
+  .demo-pill { min-width: 116px; }
+  .demo-pill :global(img) { width: 100%; height: auto; display: block; }
+  .demo-link { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 10px; padding: 3px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); font-size: 0.8125rem; }
   .demo-panel { width: 100%; }
-  .demo-panel :global(img) { width: 100%; height: auto; }
-  .demo-open .state-tag { margin-top: 10px; }
+  .demo-panel :global(img) { width: 100%; height: auto; display: block; }
+  .demo-cap { margin: 14px 0 0; max-width: 64ch; text-align: center; font-size: 0.875rem; line-height: 1.5; color: var(--text-2); }
+  .demo-cap strong { color: var(--text); font-weight: 640; }
   @media (prefers-reduced-motion: no-preference) {
     .demo-panel { animation: unfold 1s 0.5s var(--ease-out) both; transform-origin: 50% 0; }
     .demo-pill { animation: pill-in 0.6s var(--ease-out) both; }
@@ -278,79 +231,59 @@ const jsonLd = {
   @keyframes unfold { from { clip-path: inset(0 40% 100% 40% round 0 0 24px 24px); opacity: 0.3; } to { clip-path: inset(0 0 0 0 round 0 0 24px 24px); opacity: 1; } }
   @keyframes pill-in { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-  @media (max-width: 520px) {
-    .hero-cta { flex-direction: column; align-items: stretch; gap: 10px; }
-    .hero-cta .btn-lg { width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 2px; padding: 12px 20px; }
-    .hero-cta .btn-meta { flex-basis: 100%; padding: 0; margin: 0; border-left: 0; text-align: center; opacity: 0.85; }
-    .hero-also { line-height: 1.7; }
-    .plat-links { gap: 12px 18px; }
-    .state-text { font-size: 0.9375rem; }
-  }
-
   /* ---------- tour ---------- */
   .tour-section { position: relative; }
-  .tour-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 28px; padding: 5px; border-radius: 999px; background: var(--surface-2); }
+  .tour-section .section-head { margin-bottom: clamp(24px, 3.6vw, 44px); }
+  .tour-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 5px; border-radius: 999px; background: var(--surface-2); }
   .tour-tabs label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; color: var(--text-2); cursor: pointer; transition: color 0.15s, background-color 0.15s; user-select: none; }
   .tour-tabs label:hover { color: var(--text); }
-  .tour-pane { display: none; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-  .tour-stage { padding: clamp(28px, 4vw, 52px) clamp(14px, 3vw, 40px) clamp(28px, 4vw, 52px); }
-  .tour-stage :global(img) { width: 100%; margin-inline: auto; }
-  .tour-text p { color: var(--text-2); margin-top: 12px; max-width: 38ch; font-size: 1.0625rem; }
-  .tour-note { margin: 32px 0 0; }
+  .tour-pane { display: none; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+  .tour-stage { padding: clamp(24px, 3.4vw, 44px) clamp(12px, 3vw, 36px) 0; }
+  .tour-stage :global(img) { width: 100%; height: auto; margin-inline: auto; display: block; }
+  .tour-text p { color: var(--text-2); margin-top: 10px; max-width: 38ch; font-size: 1.0625rem; }
+  .tour-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px 22px; margin: 28px 0 0; text-align: center; }
+  .tour-media { display: grid; gap: 14px; min-width: 0; }
+  .mv-tabs { display: inline-flex; gap: 4px; justify-self: start; padding: 4px; border-radius: 999px; background: var(--surface-2); }
+  .mv-tabs label { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 0.875rem; font-weight: 640; color: var(--text-2); cursor: pointer; user-select: none; }
+  .mv-tabs label:hover { color: var(--text); }
+  .tour-stage :global(.mv-shot), .mv-cap { display: none; }
+  .mv-cap { margin: 0; color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
   @media (prefers-reduced-motion: no-preference) { .tour-pane { animation: fade-up 0.5s var(--ease-out) both; } }
-  @media (max-width: 900px) { .tour-pane { grid-template-columns: minmax(0, 1fr); } .tour-text p { max-width: none; } .tour-tabs { border-radius: 22px; justify-content: flex-start; } }
-
-  /* ---------- voice ---------- */
-  .voice { background: var(--bg); }
-  .voice-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
-  .voice-head .lead { margin-top: 18px; }
-  .voice-facts { list-style: none; margin: 0; padding: 0; display: grid; }
-  .voice-facts li { display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--border); }
-  .voice-facts li:first-child { border-top: 0; padding-top: 4px; }
-  .voice-facts p { margin: 8px 0 0; color: var(--text-2); }
-  @media (max-width: 900px) { .voice-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .tour-pane { grid-template-columns: minmax(0, 1fr); } .tour-text p { max-width: none; } .tour-tabs { border-radius: 22px; justify-content: flex-start; } .mv-tabs { justify-self: stretch; } .mv-tabs label { flex: 1; justify-content: center; padding: 0 8px; } }
 
   /* ---------- platforms ---------- */
-  .plat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .plat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .plat { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; box-shadow: 0 1px 2px rgb(10 20 40 / 0.04), 0 18px 40px -22px rgb(10 20 40 / 0.2); }
-  .plat-status { max-width: 78ch; margin: 28px auto 0; text-align: center; line-height: 1.55; }
-  .plat-main { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .plat-visual { border-radius: 0; border: 0; display: flex; justify-content: center; align-items: flex-start; padding: 36px 28px 0; min-height: 320px; overflow: hidden; }
-  .plat-main .plat-visual :global(img) { width: 100%; max-width: 560px; height: auto; }
-  .phone-visual { align-items: flex-end; padding-top: 32px; height: 360px; min-height: 0; }
-  .phone-visual :global(.device) { width: 190px; margin-bottom: -60px; }
-  .plat-body { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
-  .plat-main .plat-body { justify-content: center; }
+  .win-visual { flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 28px 24px; color: var(--accent); }
+  .win-visual span { font-size: 0.8125rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+  .plat-status { max-width: 78ch; margin: 22px auto 0; text-align: center; line-height: 1.55; }
+  .plat-visual { display: flex; justify-content: center; align-items: flex-end; padding: 28px 24px 0; height: 300px; overflow: hidden; background: radial-gradient(70% 80% at 50% 0%, rgb(124 200 255 / 0.16), transparent 70%), var(--surface-2); }
+  .phone-visual :global(.device) { width: 170px; margin-bottom: -56px; }
+  .plat-body { padding: clamp(20px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .plat-body h3 { margin: 0; }
   .plat-body > p { margin: 0; color: var(--text-2); }
   .plat-body .badge { align-self: flex-start; }
-  .plat-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: auto !important; padding-top: 12px; }
-  @media (max-width: 960px) { .plat-grid { grid-template-columns: minmax(0, 1fr); } .plat-main { grid-column: auto; grid-template-columns: minmax(0, 1fr); } }
+  .plat-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: auto !important; padding-top: 10px; }
+  @media (max-width: 960px) {
+    .plat-grid { grid-template-columns: minmax(0, 1fr); }
+    .plat { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+    .plat-visual { height: auto; min-height: 100%; padding: 20px 12px 20px; align-items: flex-start; }
+    .phone-visual :global(.device) { width: 104px; margin-bottom: 0; }
+  }
+  @media (max-width: 960px) { .win-visual { flex-direction: column; gap: 8px; padding: 12px; } .win-visual :global(.icon) { width: 52px; height: 52px; } .win-visual span { font-size: 0.6875rem; text-align: center; letter-spacing: 0.04em; } }
+  @media (max-width: 420px) { .plat { grid-template-columns: 108px minmax(0, 1fr); } .phone-visual :global(.device) { width: 92px; } }
 
-  /* ---------- look ---------- */
-  .look-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .look-item { margin: 0; }
-  .look-item .stage { padding: 28px 24px 0; min-height: 240px; }
-  .look-item figcaption { margin-top: 12px; color: var(--text-2); font-size: 0.875rem; font-weight: 600; text-align: center; }
-  @media (max-width: 900px) { .look-row { grid-template-columns: minmax(0, 1fr); } }
-
-  /* ---------- trust ---------- */
-  .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: clamp(32px, 4vw, 56px) 0 0; }
-  .trust-grid > div { padding: 4px 28px 4px 0; border-left: 1px solid var(--border); padding-left: 24px; }
-  .trust-grid > div:first-child { border-left: 0; padding-left: 0; }
-  .trust-grid dt { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; }
-  .trust-grid dd { margin: 12px 0 0; display: grid; gap: 6px; color: var(--text-2); font-size: 0.9375rem; }
-  .trust-grid dd strong { color: var(--text); font-weight: 620; }
-  @media (max-width: 900px) { .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; } .trust-grid > div:nth-child(3) { border-left: 0; padding-left: 0; } }
-  @media (max-width: 520px) { .trust-grid { grid-template-columns: minmax(0, 1fr); } .trust-grid > div { border-left: 0; padding-left: 0; } }
-
-  /* ---------- performance teaser ---------- */
-  .perf-inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
-  .perf-title { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
-  .perf-inner p { color: var(--text-2); margin: 0 0 16px; }
-  @media (max-width: 800px) { .perf-inner { grid-template-columns: minmax(0, 1fr); } }
+  /* ---------- assurance ---------- */
+  .assure .section-head { margin-bottom: clamp(24px, 3.6vw, 44px); }
+  .assure-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+  .assure-grid li { display: grid; align-content: start; gap: 10px; }
+  .assure-grid p { margin: 0; color: var(--text-2); }
+  .assure-grid .icon-chip { margin-bottom: 4px; }
+  .assure-grid .link { margin-top: 4px; }
+  @media (max-width: 800px) { .assure-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
   /* ---------- final ---------- */
-  .final { padding-block: clamp(80px, 11vw, 150px); background: radial-gradient(60% 80% at 50% 100%, rgb(124 200 255 / 0.18), transparent 70%), var(--bg); border-top: 1px solid var(--border); }
-  .final .lead { margin: 22px auto 0; }
+  .final { padding-block: clamp(48px, 8vw, 110px); background: radial-gradient(60% 80% at 50% 100%, rgb(124 200 255 / 0.18), transparent 70%), var(--bg); border-top: 1px solid var(--border); }
+  .final .lead { margin: 16px auto 0; }
+  .final-dl { margin-top: 28px; }
 </style>

@@ -1,0 +1,65 @@
+---
+// Windows (primary), Android APK (clearly visible secondary) and Companion Web (text link), used by the hero and the closing section of the Home.
+// Versions and sizes always come from lib/releases.ts (GitHub Releases at build time); nothing here is typed by hand.
+import Icon from "./Icon.astro";
+import { url, type Lang } from "../i18n";
+import { S } from "../i18n/site";
+import { getDownloads, formatSize } from "../lib/releases";
+
+interface Props { lang: Lang; secondary?: "both" | "all" | false; note?: boolean; class?: string }
+const { lang, secondary = "both", note = true, class: cls } = Astro.props;
+const s = S(lang);
+const { windows, exe, android } = await getDownloads();
+---
+<div class:list={["dlhub", cls]}>
+  <div class="dlhub-row">
+    <a class="dl dl-win" href={exe.url}>
+      <Icon name="windows" size={26} />
+      <span class="dl-txt"><strong>{s.dl.windows}</strong><small>{windows.version} · {formatSize(exe.size, lang)} · Windows 11</small></span>
+    </a>
+    {android && (
+      <a class="dl dl-and" href={android.apk.url}>
+        <Icon name="android" size={26} class="and-ico" />
+        <span class="dl-txt"><strong>{s.dl.android}</strong><small>{android.version} · {formatSize(android.apk.size, lang)} · Android 10+</small></span>
+      </a>
+    )}
+  </div>
+  <div class="dl-links">
+    <a class="dl-web" href={url(lang, "companion/")}><Icon name="globe" size={18} /><span>{s.dl.web}</span><Icon name="arrow-right" size={16} /></a>
+    {secondary && (
+      <p class="dl-sec">{secondary === "both" && <><a href="#tour">{s.hero.see}</a><span aria-hidden="true">·</span></>}<a href={url(lang, "download/")}>{s.dl.all}</a></p>
+    )}
+  </div>
+  {note && <p class="dl-note">{s.dl.note}</p>}
+</div>
+
+<style>
+  .dlhub { display: grid; justify-items: center; gap: 14px; }
+  .dlhub-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+  .dl { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 26px 10px 22px; border-radius: 20px; text-decoration: none; text-align: left; border: 1px solid transparent; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease); }
+  .dl:active { transform: scale(0.98); }
+  .dl :global(.icon) { flex: none; }
+  .dl-txt { display: grid; gap: 3px; min-width: 0; }
+  .dl strong { font-size: 1.0625rem; font-weight: 660; line-height: 1.2; letter-spacing: -0.012em; }
+  .dl small { font-size: 0.8125rem; line-height: 1.3; font-weight: 560; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .dl-win { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 34px -12px var(--glow); }
+  .dl-win:hover { background: var(--accent-strong); box-shadow: 0 12px 40px -8px var(--glow), 0 0 0 4px var(--accent-soft); }
+  .dl-and { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+  .dl-and:hover { border-color: #3ddc84; background: rgb(61 220 132 / 0.1); }
+  .dl-and :global(.and-ico) { color: #3ddc84; }
+  .dl-and small { color: var(--text-2); opacity: 1; }
+  .dl-web { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px dashed var(--border-strong); color: var(--text); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }
+  .dl-web:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .dl-web :global(.icon) { color: var(--accent); }
+  .dl-note { margin: 0; max-width: 80ch; text-align: center; color: var(--text-3); font-size: 0.875rem; line-height: 1.5; }
+  .dl-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; }
+  .dl-sec { display: flex; gap: 12px; margin: 0; font-size: 0.9375rem; color: var(--text-3); }
+  .dl-sec a { color: var(--text-2); text-underline-offset: 3px; }
+  .dl-sec a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    .dlhub-row { flex-direction: column; align-items: stretch; max-width: 420px; }
+    .dl { justify-content: flex-start; padding: 10px 18px; }
+    .dl-links { flex-direction: column; gap: 12px; align-self: stretch; }
+    .dl-web { white-space: normal; text-align: center; justify-content: center; padding-block: 10px; }
+  }
+</style>

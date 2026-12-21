@@ -32,7 +32,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-![Six screens of Dynamic 0.12.2 in the OLED theme with synthetic demo data: Home, Monitor, Music and audio, Coding agents, Messages, Timers and calendar](docs/assets/readme/overview.png)
+![Six screens of Dynamic 0.12.2 in the OLED theme with synthetic demo data: Home, Monitor, Music player, Coding agents, Messages, Timers and calendar](docs/assets/readme/overview.png)
 
 ## The product
 
@@ -48,9 +48,9 @@ Dynamic stays at the top of your desktop as a small, low-distraction pill and op
 
 ### What it does
 
-- **Home and island.** A compact pill that shows activity (listening, music, timers, notifications) and opens to an 800 × 460 Home with a clock, weather, now playing and quick actions.
+- **Home and island.** A compact pill that shows activity (listening, music, timers, notifications) and opens to an 800 × 460 px Home panel with a clock, weather and quick actions. The extended panel (800 × 720 px) adds every destination.
 - **Local voice.** Wake word, commands and offline dictation. Speech recognition and synthesis run on the CPU, in English or Italian.
-- **Music and audio.** Windows media sessions with cover, timeline and transport, per-app volume, a mixer and saved audio profiles.
+- **Music and audio.** A player for any Windows media session, with cover art, an adaptive background, a wavy progress bar and media controls, plus a mixer with per-app volume and saved audio profiles.
 - **Monitor.** A simple view with CPU, GPU, memory, disk and network gauges, and an advanced view with the details.
 - **Coding agents.** Read-only monitoring of Claude Code and Codex sessions, quotas and attention requests. Approvals stay on the PC.
 - **Messages.** WhatsApp and Telegram notifications and recent messages, with a local history you control.
