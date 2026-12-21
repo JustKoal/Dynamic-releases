@@ -17,7 +17,7 @@ icon: panel-top
 In **Settings → Appearance**:
 
 - **Island shape**: Premium, Capsule, Indicator or Adaptive, which changes width with the activities in progress.
-- **Themes**: thirteen themes, namely Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass and OLED (true black). Glass is translucent when Windows **Transparency effects** are on; with them off it uses an opaque grey.
+- **Themes**: fifteen themes, namely Dynamic Original, Blue, Violet, Green, Red, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass, Cyber, Nebula and Ember, each in a dark, OLED (true black), light or automatic brightness mode. Glass is translucent when Windows **Transparency effects** are on; with them off it uses an opaque grey.
 - **Colors** and **Background**: accent colour, eye colour and background.
 - **Island character**, **Gaze** and **Eye animations**: the character, whether the eyes follow the cursor and how expressive they are.
 - **Home and bar**: choose Today, Weather, Clock or no main widget. Hide individual quick actions and reorder the destinations. Weather uses the city you choose.

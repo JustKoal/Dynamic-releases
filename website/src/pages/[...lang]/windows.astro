@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Shot from "../../components/Shot.astro";
+import { t, url, langPaths, type Lang } from "../../i18n";
+import { S } from "../../i18n/site";
+import { app } from "../../lib/app";
+import { getDownloads, formatSize } from "../../lib/releases";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const s = S(lang);
+const w = s.windows;
+const { windows, exe } = await getDownloads();
+---
+<Base lang={lang} path="windows/" title={w.title} description={w.description}>
+  <section class="page-hero">
+    <div class="container win-hero">
+      <div>
+        <p class="eyebrow">{w.eyebrow}</p>
+        <h1 class="h1">{w.heading}</h1>
+        <p class="lead">{w.lead}</p>
+        <p class="cta">
+          <a class="btn btn-primary btn-lg" href={exe.url}><Icon name="windows" size={20} />{d.common.download}<span class="btn-meta">{windows.version} · {formatSize(exe.size, lang)}</span></a>
+          <a class="link" href={url(lang, "download/#windows")}>{d.download.title}<Icon name="arrow-right" size={16} /></a>
+        </p>
+      </div>
+      <figure class="stage win-shot">
+        <Shot src={app(lang, "pcSummary")} alt={w.shotCaption} sizes="(max-width: 900px) 92vw, 560px" widths={[480, 800]} eager class="panel-shot" />
+        <figcaption>{w.shotCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-tight divider tone-light" aria-labelledby="inc-t">
+    <div class="container">
+      <h2 id="inc-t" class="h2 head">{w.includedTitle}</h2>
+      <ul class="inc">
+        {w.included.map((x) => (
+          <li><span class="icon-chip"><Icon name={x.icon} size={22} /></span><div><h3 class="h3">{x.title}</h3><p>{x.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight divider">
+    <div class="container grid-2" style="align-items:start">
+      <div>
+        <h2 class="h2">{w.reqTitle}</h2>
+        <ul class="checks" style="margin-top:24px">{d.download.req.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
+      </div>
+      <div class="card">
+        <h2 class="h3">{d.download.installFor} Windows</h2>
+        <ol class="steps" style="margin-top:18px">{d.download.install.map((x) => <li><span>{x}</span></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" style="padding-bottom:var(--section)">
+    <div class="container">
+      <h2 class="h3" style="margin-bottom:20px">{w.nextTitle}</h2>
+      <div class="grid-3">
+        <a class="card" href={url(lang, "docs/first-setup/")}><h3 class="h3">{d.docs.title}: {lang === "it" ? "prima configurazione" : "first setup"}</h3><p>{lang === "it" ? "I primi cinque minuti, passo passo." : "The first five minutes, step by step."}</p></a>
+        <a class="card" href={url(lang, "features/")}><h3 class="h3">{d.nav.features}</h3><p>{lang === "it" ? "Tutto ciò che Dynamic sa fare, per categoria." : "Everything Dynamic can do, by category."}</p></a>
+        <a class="card" href={url(lang, "updates/")}><h3 class="h3">{S(lang).updates.title}</h3><p>{lang === "it" ? "Come si aggiorna, con firma verificata." : "How it updates, with a verified signature."}</p></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .win-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 32px; }
+  .btn-lg { min-height: 56px; padding: 0 28px; font-size: 1.0625rem; }
+  .btn-meta { font-size: 0.8125rem; opacity: 0.72; padding-left: 12px; border-left: 1px solid currentColor; font-variant-numeric: tabular-nums; }
+  .win-shot { margin: 0; padding: clamp(24px, 3vw, 40px) clamp(16px, 3vw, 40px) 0; }
+  .win-shot :global(img) { width: 100%; }
+  .win-shot figcaption { padding: 18px 0; color: var(--text-3); font-size: 0.8125rem; text-align: center; }
+  .head { margin-bottom: clamp(28px, 4vw, 48px); }
+  .inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+  .inc li { display: grid; gap: 16px; align-content: start; }
+  .inc p { margin: 8px 0 0; color: var(--text-2); }
+  @media (max-width: 900px) { .win-hero { grid-template-columns: minmax(0, 1fr); } .inc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .inc { grid-template-columns: minmax(0, 1fr); } }
+</style>

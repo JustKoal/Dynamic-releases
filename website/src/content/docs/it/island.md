@@ -17,7 +17,7 @@ icon: panel-top
 In **Impostazioni → Aspetto**:
 
 - **Forma dell'isola**: Premium, Capsula, Indicatore o Adattiva, che cambia larghezza in base alle attività in corso.
-- **Temi**: tredici temi, cioè Dynamic Original, Blu, Viola, Verde, Rosso, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass e OLED (nero assoluto). Glass è traslucido quando gli **Effetti di trasparenza** di Windows sono attivi; se sono disattivati usa un grigio opaco.
+- **Temi**: quindici temi, cioè Dynamic Original, Blu, Viola, Verde, Rosso, Midnight, Ocean, Aurora, Sunset, Emerald, Graphite, Glass, Cyber, Nebula ed Ember, ciascuno in modalità scura, OLED (nero assoluto), chiara o automatica. Glass è traslucido quando gli **Effetti di trasparenza** di Windows sono attivi; se sono disattivati usa un grigio opaco.
 - **Colori** e **Sfondo**: colore d'accento, colore degli occhi e sfondo.
 - **Personaggio dell'isola**, **Sguardo** e **Animazioni degli occhi**: il personaggio, se gli occhi seguono il cursore e quanto sono espressivi.
 - **Home e barra**: scegli Giornata, Meteo, Orologio o nessun widget principale. Puoi nascondere singole azioni rapide e riordinare le destinazioni. Per il meteo scegli tu la città.

@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { t, url, asset, langPaths, type Lang } from "../../i18n";
+import { S } from "../../i18n/site";
+import { RELEASES_URL } from "../../lib/releases";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = S(lang);
+const u = s.updates;
+---
+<Base lang={lang} path="updates/" title={u.title} description={u.description}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">{u.eyebrow}</p>
+      <h1 class="h1">{u.heading}</h1>
+      <p class="lead">{u.lead}</p>
+    </div>
+  </section>
+
+  <section class="section-tight tone-light">
+    <div class="container narrow">
+      <ol class="flow">
+        {u.steps.map((x) => <li><h2 class="h3">{x.t}</h2><p>{x.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container narrow">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="h3">{u.feedsTitle}</h2>
+          <p style="margin:10px 0 16px">{u.feedsText}</p>
+          <p class="links">
+            <a class="link" href={`${RELEASES_URL}/latest/download/latest.json`}><Icon name="rss" size={16} />{u.feedWindows}</a>
+            <a class="link" href={RELEASES_URL}><Icon name="github" size={16} />{u.feedAndroid}</a>
+          </p>
+        </div>
+        <div class="card">
+          <h2 class="h3">{u.historyTitle}</h2>
+          <p style="margin:10px 0 16px">{u.historyText}</p>
+          <p class="links"><a class="link" href={url(lang, "changelog/")}><Icon name="history" size={16} />{t(lang).nav.changelog}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" style="padding-bottom:var(--section)">
+    <div class="container narrow">
+      <div class="note"><Icon name="circle-alert" size={20} /><div><strong>{u.archiveTitle}</strong><p style="margin:6px 0 10px">{u.archiveText}</p>
+        <p class="links">{u.archiveLinks.map((l) => <a class="link" href={asset(l.href)}>{l.label}</a>)}</p></div></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 920px; }
+  .flow { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 0; }
+  .flow li { counter-increment: s; position: relative; padding: 0 0 40px 72px; }
+  .flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 52px; bottom: 8px; width: 2px; background: var(--border-strong); }
+  .flow p { margin: 8px 0 0; color: var(--text-2); max-width: 56ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; }
+</style>

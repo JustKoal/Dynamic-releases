@@ -24,7 +24,8 @@ import androidEn from "../../assets/shots/v112-android-en-dark.webp";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import languageEn from "../../assets/shots/companion-language-en.webp";
 import languageIt from "../../assets/shots/companion-language-it.webp";
-import android from "../../assets/shots/companion-android.webp";
+import androidShotIt from "../../assets/shots/v112-companion-gaming-it.webp";
+import androidShotEn from "../../assets/shots/v112-companion-gaming-en.webp";
 import ipadP from "../../assets/shots/companion-ipad-portrait.webp";
 
 export const getStaticPaths = langPaths;
@@ -43,7 +44,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
     </div>
     <div class="container">
       <div class="stage">
-        <Device kind="phone" src={android} alt={c.shotsAlt.android} sizes="(max-width: 700px) 30vw, 230px" class="d-android" />
+        <Device kind="phone" src={it ? androidShotIt : androidShotEn} alt={c.shotsAlt.android} sizes="(max-width: 700px) 30vw, 230px" class="d-android" />
         <Device kind="tablet" src={it ? tabletit : tableten} alt={it ? "Companion su tablet con dashboard Produttività, timer e calendario" : "Companion on a tablet with the Productivity dashboard, timers and calendar"} sizes="(max-width: 700px) 70vw, 640px" class="d-ipad" eager />
         <Device kind="phone" src={it ? productivityit : productivityen} alt={it ? "Dashboard Produttività su smartphone" : "Productivity dashboard on a phone"} sizes="(max-width: 700px) 30vw, 230px" class="d-iphone" />
       </div>

@@ -2,15 +2,17 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { t, url, langPaths, type Lang } from "../../i18n";
+import { S } from "../../i18n/site";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const p = d.performance;
 const it = lang === "it";
+const tz = S(lang).perfTeaser;
 const kpis = [
-  { val: "-46%", label: it ? "Processi in gioco" : "Processes while gaming", detail: "13 → 7" },
-  { val: "-63%", label: it ? "Memoria privata" : "Private memory", detail: "509 MB → 177–190 MB" },
+  { val: "-46%", label: it ? "Processi in gioco (storico 0.3.1)" : "Processes while gaming (historical, 0.3.1)", detail: "13 → 7" },
+  { val: "-63%", label: it ? "Memoria privata (storico 0.3.1)" : "Private memory (historical, 0.3.1)", detail: "509 MB → 177–190 MB" },
   { val: "0", label: it ? "Driver o overlay iniettati" : "Drivers or overlays", detail: it ? "Solo API di Windows" : "Windows APIs only" },
 ];
 ---
@@ -20,6 +22,16 @@ const kpis = [
       <p class="eyebrow">{p.eyebrow}</p>
       <h1 class="h1" style="max-width:18ch">{p.heading}</h1>
       <p class="lead">{p.sub}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="status-card">
+        <span class="badge">{it ? "In preparazione" : "In preparation"}</span>
+        <h2 class="h3">{tz.title}</h2>
+        <p>{it ? "Le misure qui sotto riguardano versioni precedenti (0.3.1 e 0.11.4) e sono riportate come storiche, con metodo e limiti. Il confronto approfondito fra 0.11.8 e la versione nativa 0.12 verrà pubblicato in questa pagina, con build, profilo, hardware, DPI e metodo, dopo il collaudo." : "The measurements below belong to earlier versions (0.3.1 and 0.11.4) and are shown as historical, with method and limits. The detailed comparison between 0.11.8 and the native 0.12 will be published on this page, with build, profile, hardware, DPI and method, after verification."}</p>
+      </div>
     </div>
   </section>
 
@@ -125,6 +137,8 @@ const kpis = [
 </Base>
 
 <style>
+  .status-card { display: grid; gap: 12px; justify-items: start; padding: clamp(22px, 3vw, 36px); border-radius: var(--r-xl); border: 1px dashed var(--border-strong); background: var(--surface); }
+  .status-card p { margin: 0; color: var(--text-2); max-width: 72ch; }
   .gaming { align-items: center; gap: clamp(24px, 5vw, 64px); }
   .kpi-row { margin-bottom: var(--card-gap); }
   .kpi-card { display: grid; gap: 4px; }

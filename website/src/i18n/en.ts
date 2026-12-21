@@ -101,7 +101,7 @@ const en = {
     bentoTitle: "Built around what you do every day.",
     bentoSub: "Dynamic pairs an AI chat with local, deterministic actions. Timers, notes, music and navigation work without giving the AI permission to operate your PC.",
     bento: {
-      island: { title: "The island, your way", text: "A small pill at the top edge that opens into a wide 800×460 panel. Four compact styles, thirteen themes including Glass and pure-black OLED, docked or floating, on the monitor you choose." },
+      island: { title: "The island, your way", text: "A small pill at the top edge that opens into a wide 800×460 panel. Four compact styles, fifteen themes including Glass and pure-black OLED, docked or floating, on the monitor you choose." },
       voice: { title: "Talk to your PC", text: "Speech recognition and synthesis run on the CPU. Timers, reminders, notes, music and volume are handled locally, never by the AI.", quote: "“Hey Dynamic, set a timer for 10 minutes”", note: "Voice commands in English and Italian.", flow: ["You say “Hey Dynamic” or press the microphone", "Parakeet Ultra transcribes on the CPU", "Dynamic starts the timer itself: no AI involved"] },
       ai: { title: "AI chat with your own account", text: "ChatGPT through Sign in with ChatGPT, or Gemini with your own key. Attach text files; local commands never reach the provider." },
       agents: { title: "Claude Code and Codex at a glance", text: "Follow concurrent sessions and get an alert in the island when one needs you. Observation only: approvals stay on the PC." },
@@ -181,7 +181,7 @@ const en = {
         text: "Dynamic sits at the top of the desktop as a small, low-distraction pill and opens into a wide, low panel (800 × 460) in two quick steps. At the bottom, the bar places five icons on each side with Talk centred: Home and up to four pinned destinations on the left, then More, Search, Settings, Expand and menu on the right, showing the label under the active tab only.",
         points: [
           "Four compact styles: Premium, Capsule, Indicator and Adaptive, which changes width with the activities in progress.",
-          "Thirteen themes, including the smoke-grey Glass and pure-black OLED, island characters and the glowing eyes from the logo. Glass is translucent when Windows transparency effects are on; with them off it uses an opaque grey.",
+          "Fifteen themes, including the smoke-grey Glass, each in a dark, pure-black OLED, light or automatic mode, plus island characters and the glowing eyes from the logo. Glass is translucent when Windows transparency effects are on; with them off it uses an opaque grey.",
           "Docked or floating, multi-monitor placement and configurable shortcuts.",
           "Can hide while a fullscreen app is on the same monitor. No overlay injection or screen capture.",
           "Notifications appear directly in the compact island.",
@@ -250,8 +250,8 @@ const en = {
       {"id":"backup","icon":"archive-restore","title":"Backup and restore","text":"Save the settings you choose to a file and restore them when you want, from Settings → Backup and restore.","points":["Preview the contents and choose by category: appearance, preferences, voice, shortcuts, automations, audio profiles, workspaces, Companion, notes and alarms.","Dynamic creates a safety copy before every restore and keeps the last five.","The file contains no credentials, tokens, keys, certificates or paired devices."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Signed updates","text":"New versions appear in Settings → General → Updates. The page shows download progress and signature verification.","points":["Dynamic verifies the installer’s Minisign signature before installation.","Settings, data and paired devices are kept.","The Android app has its own feed and Android always asks for confirmation."],"status":""},
     ],
-    themesTitle: "Thirteen themes",
-    themesSub: "A selection of the thirteen themes, including true-black OLED, captured from the native build with synthetic data.",
+    themesTitle: "Fifteen themes",
+    themesSub: "The fifteen themes and four brightness modes (dark, OLED, light, automatic), captured from the native build with synthetic data.",
     compactTitle: "Compact styles",
   },
   companion: {

@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { LANGS, alternates } from "../i18n";
 
-const STATIC = ["", "features/", "android/", "companion/", "performance/", "changelog/", "download/", "docs/", "faq/", "privacy/", "license/"];
+const STATIC = ["", "features/", "windows/", "android/", "companion/", "performance/", "changelog/", "updates/", "support/", "download/", "docs/", "faq/", "privacy/", "license/"];
 
 export const GET: APIRoute = async ({ site }) => {
   const slugs = [...new Set((await getCollection("docs")).map((e) => e.id.split("/")[1]))];

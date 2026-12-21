@@ -30,11 +30,11 @@ const gsc = process.env.GOOGLE_SITE_VERIFICATION; // optional, set as a reposito
 
 const nav = [
   { key: "features", href: url(lang, "features/"), label: d.nav.features },
+  { key: "windows", href: url(lang, "windows/"), label: "Windows" },
   { key: "android", href: url(lang, "android/"), label: d.nav.android },
   { key: "companion", href: url(lang, "companion/"), label: d.nav.companion },
   { key: "performance", href: url(lang, "performance/"), label: d.nav.performance },
   { key: "docs", href: url(lang, "docs/"), label: d.nav.docs },
-  { key: "changelog", href: url(lang, "changelog/"), label: d.nav.changelog },
 ];
 const current = (href: string) => (alt[lang] === href || (href !== url(lang) && alt[lang].startsWith(href)) ? "page" : undefined);
 ---
@@ -48,7 +48,7 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex" /> : LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(alt[l], site).href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(alt.en, site).href} />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#07080b" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href={asset("favicon.ico")} sizes="any" />
     <link rel="icon" type="image/png" href={asset("favicon-32.png")} sizes="32x32" />
@@ -79,7 +79,7 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
   <body>
     <a class="skip-link" href="#main">{d.nav.skip}</a>
     <header class="site-header">
-      <div class="container header-inner">
+      <div class="header-inner">
         <a class="brand" href={url(lang)}>
           <Image src={logo} alt="" width={28} height={28} widths={[28, 56]} sizes="28px" loading="eager" />
           <span>Dynamic</span>
@@ -129,6 +129,7 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
             <h2>{d.footer.product}</h2>
             <ul>
               <li><a href={url(lang, "features/")}>{d.nav.features}</a></li>
+              <li><a href={url(lang, "windows/")}>Windows</a></li>
               <li><a href={url(lang, "android/")}>{d.android.title}</a></li>
               <li><a href={url(lang, "companion/")}>{d.nav.companion}</a></li>
               <li><a href={url(lang, "performance/")}>{d.nav.performance}</a></li>
@@ -140,7 +141,9 @@ const current = (href: string) => (alt[lang] === href || (href !== url(lang) && 
             <ul>
               <li><a href={url(lang, "docs/")}>{d.nav.docs}</a></li>
               <li><a href={url(lang, "faq/")}>{d.footer.faq}</a></li>
+              <li><a href={url(lang, "updates/")}>{lang === "it" ? "Aggiornamenti" : "Updates"}</a></li>
               <li><a href={url(lang, "changelog/")}>{d.nav.changelog}</a></li>
+              <li><a href={url(lang, "support/")}>{lang === "it" ? "Supporto" : "Support"}</a></li>
               <li><a href={url(lang, "privacy/")}>{d.footer.privacy}</a></li>
               <li><a href={url(lang, "license/")}>{d.footer.license}</a></li>
             </ul>

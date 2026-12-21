@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { url, langPaths, type Lang } from "../../i18n";
+import { S } from "../../i18n/site";
+import { REPO_URL, SUPPORT_URL } from "../../lib/releases";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const p = S(lang).support;
+---
+<Base lang={lang} path="support/" title={p.title} description={p.description}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1 class="h1">{p.heading}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container grid-3">
+      {p.ways.map((w) => (
+        <a class="card" href={url(lang, w.href)}>
+          <span class="icon-chip"><Icon name={w.icon} size={22} /></span>
+          <h2 class="h3">{w.title}</h2>
+          <p>{w.text}</p>
+          <p class="go">{w.cta}<Icon name="arrow-right" size={16} /></p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight divider">
+    <div class="container grid-2" style="align-items:start">
+      <div>
+        <h2 class="h2">{p.reportTitle}</h2>
+        <p class="lead" style="margin-top:16px">{p.reportText}</p>
+        <p class="actions">
+          <a class="btn btn-primary" href={`${REPO_URL}/issues/new?template=bug_report.yml`}>{p.bug}</a>
+          <a class="btn btn-ghost" href={`${REPO_URL}/issues/new?template=feature_request.yml`}>{p.idea}</a>
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon-chip"><Icon name="shield-alert" size={22} /></span>
+        <h2 class="h3">{p.securityTitle}</h2>
+        <p>{p.securityText}</p>
+        <p style="margin-top:16px"><a class="link" href={`${REPO_URL}/security/advisories/new`}>{p.securityCta}<Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight divider" style="padding-bottom:var(--section)">
+    <div class="container donate">
+      <div><h2 class="h3">{p.donateTitle}</h2><p class="muted">{p.donateText}</p></div>
+      <a class="btn btn-support" href={SUPPORT_URL}><span class="emoji" aria-hidden="true">☕</span>{lang === "it" ? "Sostieni Dynamic" : "Support Dynamic"}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .go { margin-top: 18px !important; color: var(--accent) !important; font-weight: 620; display: inline-flex; align-items: center; gap: 6px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .donate { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .donate p { margin: 8px 0 0; max-width: 60ch; }
+</style>

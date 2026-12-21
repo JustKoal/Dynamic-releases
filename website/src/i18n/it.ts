@@ -102,7 +102,7 @@ const it: Dict = {
     bentoTitle: "Pensata per ciò che fai ogni giorno.",
     bentoSub: "Dynamic affianca alla chat AI azioni locali e deterministiche. Timer, note, musica e navigazione funzionano senza dare all'AI il permesso di comandare il PC.",
     bento: {
-      island: { title: "L'isola, come la vuoi tu", text: "Una piccola pillola sul bordo superiore che si apre in un pannello ampio da 800×460 px. Quattro stili compatti, tredici temi compresi Glass e OLED nero assoluto, ancorata o mobile, sul monitor che preferisci." },
+      island: { title: "L'isola, come la vuoi tu", text: "Una piccola pillola sul bordo superiore che si apre in un pannello ampio da 800×460 px. Quattro stili compatti, quindici temi compresi Glass e OLED nero assoluto, ancorata o mobile, sul monitor che preferisci." },
       voice: { title: "Parla con il tuo PC", text: "Riconoscimento e sintesi vocale funzionano sulla CPU. Timer, promemoria, note, musica e volume sono gestiti in locale, mai dall'AI.", quote: "«Ehi Dynamic, imposta un timer di 10 minuti»", note: "Comandi vocali in italiano e inglese.", flow: ["Dici «Ehi Dynamic» o premi il microfono", "Parakeet Ultra trascrive sulla CPU", "Dynamic avvia il timer da sola: nessuna AI coinvolta"] },
       ai: { title: "Chat AI con il tuo account", text: "ChatGPT tramite «Accedi con ChatGPT» o Gemini con la tua chiave. Puoi allegare file di testo; i comandi locali non arrivano mai al provider." },
       agents: { title: "Claude Code e Codex a colpo d'occhio", text: "Segui più sessioni insieme e ricevi un avviso nell'isola quando una ti aspetta. Solo osservazione: le autorizzazioni restano sul PC." },
@@ -182,7 +182,7 @@ const it: Dict = {
         text: "Dynamic resta in cima al desktop come una pillola piccola e discreta e si apre in due rapidi passaggi in un pannello ampio e basso (800 × 460). In basso, la barra ha cinque icone per lato con Parla al centro: Home e fino a quattro destinazioni fissate a sinistra, poi Altro, Cerca, Impostazioni, Estendi e menu a destra, con il nome sotto la sola scheda attiva.",
         points: [
           "Quattro stili compatti: Premium, Capsula, Indicatore e Adattivo, che cambia larghezza in base alle attività in corso.",
-          "Tredici temi, compresi Glass grigio fumo e OLED nero assoluto, personaggi dell'isola e gli occhi luminosi del logo. Glass è traslucido con gli effetti di trasparenza di Windows attivi; se sono disattivati usa un grigio opaco.",
+          "Quindici temi, compreso Glass grigio fumo, ciascuno in modalità scura, OLED nero assoluto, chiara o automatica, più i personaggi dell'isola e gli occhi luminosi del logo. Glass è traslucido con gli effetti di trasparenza di Windows attivi; se sono disattivati usa un grigio opaco.",
           "Ancorata o mobile, posizionamento su più monitor e scorciatoie configurabili.",
           "Può nascondersi quando un'app a schermo intero occupa lo stesso monitor. Nessun overlay iniettato, nessuna cattura dello schermo.",
           "Le notifiche compaiono direttamente nell'isola compatta.",
@@ -251,8 +251,8 @@ const it: Dict = {
       {"id":"backup","icon":"archive-restore","title":"Backup e ripristino","text":"Salva le configurazioni che scegli in un file e ripristinale quando vuoi, da Impostazioni → Backup e ripristino.","points":["Anteprima del contenuto e scelta per categoria: aspetto, preferenze, voce, scorciatoie, automazioni, profili audio, workspace, Companion, note e sveglie.","Prima di ogni ripristino Dynamic crea una copia di sicurezza. Conserva le ultime cinque.","Il file non contiene credenziali, token, chiavi, certificati o dispositivi associati."],"status":""},
       {"id":"updates","icon":"refresh-cw","title":"Aggiornamenti firmati","text":"Le nuove versioni compaiono in Impostazioni → Generale → Aggiornamenti. La pagina mostra l’avanzamento del download e la verifica della firma.","points":["La firma Minisign dell’installer viene verificata prima dell’installazione.","Impostazioni, dati e dispositivi associati vengono conservati.","L’app Android ha un feed proprio e Android chiede sempre conferma."],"status":""},
     ],
-    themesTitle: "Tredici temi",
-    themesSub: "Una selezione dei tredici temi, incluso OLED nero assoluto, catturata dalla build nativa con dati dimostrativi.",
+    themesTitle: "Quindici temi",
+    themesSub: "I quindici temi e le quattro modalità (scuro, OLED, chiaro, automatico), catturati dalla build nativa con dati dimostrativi.",
     compactTitle: "Stili compatti",
   },
   companion: {
