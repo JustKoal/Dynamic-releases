@@ -1,5 +1,5 @@
 // Builds src/assets/app/<lang>/<name>.webp from the captures of a smoke run (desktop/native/tests/smoke.ps1 -Level Macrophase).
-//   node scripts/build-app-shots.mjs <smoke-output-folder> <en|it> [--neutral]
+//   node scripts/build-app-shots.mjs <smoke-output-folder> <en|it>
 // Besides src/assets/app/<lang>/<name>.webp (native size, lossless) and <name>@<w>.webp (responsive, lossless), it writes the lossless
 // transparent PNG masters to masters/<lang>/<name>.png (git-ignored: kept in the private evidence branch).
 import { execFileSync } from "node:child_process";

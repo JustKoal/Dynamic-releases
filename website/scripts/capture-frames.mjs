@@ -1,5 +1,6 @@
 // Captures real frames of an animated element over time (no animation freeze), optionally with prefers-reduced-motion, plus a log of its computed
 // state at each frame. Used to prove the Home hero morph runs, loops, and stays still when motion is reduced.
+//   --seek=0,200,400  : instead of sampling in real time, pause the stage's animations and set each currentTime (ms, delays included): deterministic frames
 //   node scripts/capture-frames.mjs <out-folder> --page=/ --lang=en --width=1440 --sel=.hero-stage --count=8 --interval=1300 [--reduced] [--tag=name]
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -30,17 +31,21 @@ await S("Page.navigate", { url: `http://127.0.0.1:${port}${BASE}${lang === "en" 
 for (let i = 0; i < 60 && (await ev("document.readyState")) !== "complete"; i++) await sleep(100);
 mkdirSync(outDir, { recursive: true });
 await ev("window.scrollTo(0,0)");
+const seek = arg("seek", "").split(",").filter(Boolean).map(Number);
 const log = [];
 const t0 = Date.now();
-for (let k = 0; k < count; k++) {
+for (let k = 0; k < (seek.length || count); k++) {
+  if (seek.length) { await ev(`document.getAnimations().filter((a) => a.effect?.target?.closest?.('.hero-stage')).forEach((a) => { a.pause(); a.currentTime = ${seek[k]}; })`); await sleep(120); }
   const state = await ev(`(() => { const o = document.querySelector(".morph-open"), p = document.querySelector(".morph-pill"); const co = getComputedStyle(o), cp = getComputedStyle(p); return { openClip: co.clipPath.replace(/\\s+/g, " ").slice(0, 60), openOpacity: +(+co.opacity).toFixed(2), pillOpacity: +(+cp.opacity).toFixed(2), animation: co.animationName }; })()`);
   const r = await ev(`(() => { const b = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [b.x, b.y + scrollY, b.width, b.height]; })()`);
   const shot = await S("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: r[0], y: r[1], width: r[2], height: r[3], scale: 1 } });
   const file = `${lang}_hero-${tag}_${width}_f${String(k + 1).padStart(2, "0")}.png`;
   writeFileSync(join(outDir, file), Buffer.from(shot.result.data, "base64"));
-  log.push({ file, tMs: Date.now() - t0, ...state });
-  await sleep(interval);
+  log.push({ file, tMs: seek.length ? seek[k] : Date.now() - t0, ...state });
+  if (!seek.length) await sleep(interval);
 }
+const fin = await ev(`document.getAnimations().filter((a) => a.effect?.target?.closest?.('.hero-stage')).map((a) => ({ name: a.animationName, iterations: a.effect.getComputedTiming().iterations, state: a.playState }))`);
+console.log('animations', JSON.stringify(fin));
 writeFileSync(join(outDir, `${lang}_hero-${tag}_${width}.json`), JSON.stringify(log, null, 1));
 console.log(log.map((l) => `${(l.tMs / 1000).toFixed(1)}s clip=${l.openClip} open=${l.openOpacity} pill=${l.pillOpacity} anim=${l.animation}`).join("\n"));
 ws.close(); edge.kill(); server.close();

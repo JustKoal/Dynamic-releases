@@ -1,48 +1,44 @@
-// Compares every processed app capture (masters/<lang>/<name>.png) with the ORIGINAL smoke capture it was cut from, on the window interior
-// (8 px inside the window edge). INDEPENDENT of the segmentation used by keyshot.mjs: every interior pixel must be in exactly one of two states.
-//   (a) unchanged (an opaque separate window such as the Command Palette: no backdrop leak, so no correction), or
-//   (b) corrected by exactly the physical leak model, fg = (obs - 15.3) / 0.94 on red and blue and g / 0.94 on green (the window is 94 % opaque).
-// Any other difference (a hue shift, the green halo of the old global un-mixing rule, a cast on an opaque window) is an alteration (> 3 levels in a
-// channel against BOTH states). Also reports how much of the window each state covers. Exit code 1 if any pixel is altered.
+// Independent check that no cut-out alters the application: compares every transparent master (masters/<lang>/<name>.png) with the ORIGINAL
+// smoke capture on the magenta backdrop it was cut from. Unlike the former model-based check, it assumes NO colour model:
+//   1. every pixel with alpha 255 (the whole window interior) must be BYTE-IDENTICAL to the capture (tolerance 0);
+//   2. every partially transparent pixel (the anti-aliased rim) composited over the backdrop (255,0,255) must give back the capture (<= 3 levels);
+//   3. every fully transparent pixel must have been backdrop in the capture (red and blue far above green, within 12 levels of 255/0/255).
+// Reports counts and the largest deviation; exit code 1 if any check fails.
 //   node scripts/verify-shots.mjs <smoke-folder-en> <smoke-folder-it> [masters-root=masters]
 import sharp from "sharp";
-import { existsSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 const [srcEn, srcIt, root = "masters"] = process.argv.slice(2);
 if (!srcEn || !srcIt) throw new Error("usage: verify-shots.mjs <en-folder> <it-folder> [masters]");
-const LEAK = 0.06 * 255, A = 0.94, clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
 let bad = 0, total = 0;
 for (const [lang, src] of [["en", srcEn], ["it", srcIt]]) {
   for (const f of readdirSync(join(root, lang)).filter((x) => x.endsWith(".png"))) {
     const o = await sharp(join(src, f)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const m = await sharp(join(root, lang, f)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const [W, H] = [o.info.width, o.info.height], [w, h] = [m.info.width, m.info.height];
-    // locate the crop: first/last non-backdrop row & column of the original, then try a few pixels of slack
-    const isBd = (i) => o.data[i * 4] === 255 && o.data[i * 4 + 1] === 0 && o.data[i * 4 + 2] === 255;
-    let x0 = W, y0 = H;
-    for (let i = 0; i < W * H; i++) if (!isBd(i)) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (y < y0) y0 = y; }
+    // locate the crop by exact match of interior pixels: try every offset where the master fits, scoring a sparse sample
+    const samples = [];
+    for (let t = 0; samples.length < 400 && t < 20000; t++) { const x = (t * 7919) % w, y = (t * 104729) % h; if (m.data[(y * w + x) * 4 + 3] === 255) samples.push([x, y]); }
     let best = null;
-    for (let dx = 0; dx <= 3; dx++) for (let dy = 0; dy <= 3; dy++) {
-      let d = 0, n = 0;
-      for (let t = 0; t < 1500; t++) { const x = 20 + ((t * 7919) % (w - 40)), y = 20 + ((t * 104729) % (h - 40)); const oi = ((y0 + dy + y) * W + x0 + dx + x) * 4, mi = (y * w + x) * 4; if (oi + 3 >= o.data.length) continue; if (m.data[mi + 3] < 255) continue; d += Math.min(Math.abs(clamp((o.data[oi] - LEAK) / A) - m.data[mi]) + Math.abs(clamp((o.data[oi + 2] - LEAK) / A) - m.data[mi + 2]), Math.abs(o.data[oi] - m.data[mi]) + Math.abs(o.data[oi + 2] - m.data[mi + 2])); n++; }
-      if (!best || d / n < best.d) best = { d: d / n, dx: x0 + dx, dy: y0 + dy };
+    for (let dy = 0; dy <= H - h; dy++) for (let dx = 0; dx <= W - w; dx++) {
+      let d = 0;
+      for (let k = 0; k < 24; k++) { const [x, y] = samples[(k * 16) % samples.length], oi = ((dy + y) * W + dx + x) * 4, mi = (y * w + x) * 4; d += Math.abs(o.data[oi] - m.data[mi]) + Math.abs(o.data[oi + 1] - m.data[mi + 1]) + Math.abs(o.data[oi + 2] - m.data[mi + 2]); if (best && d >= best.d) break; }
+      if (!best || d < best.d) best = { d, dx, dy };
     }
-    let diff = 0, pix = 0, maxd = 0, same = 0;
-    for (let y = 8; y < h - 8; y++) for (let x = 8; x < w - 8; x++) {
-      const mi = (y * w + x) * 4, oi = ((best.dy + y) * W + best.dx + x) * 4;
-      if (m.data[mi + 3] < 255) continue;
-      pix++;
-      const e = [clamp((o.data[oi] - LEAK) / A), clamp(o.data[oi + 1] / A), clamp((o.data[oi + 2] - LEAK) / A)];
-      const dModel = Math.max(Math.abs(e[0] - m.data[mi]), Math.abs(e[1] - m.data[mi + 1]), Math.abs(e[2] - m.data[mi + 2]));
-      const dSame = Math.max(Math.abs(o.data[oi] - m.data[mi]), Math.abs(o.data[oi + 1] - m.data[mi + 1]), Math.abs(o.data[oi + 2] - m.data[mi + 2]));
-      if (dSame <= 3 && dModel > 3) same++;
-      const d = Math.min(dModel, dSame);
-      if (d > maxd) maxd = d; if (d > 3) diff++;
+    let interior = 0, interiorBad = 0, rim = 0, rimBad = 0, rimMax = 0, clear = 0, clearBad = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const mi = (y * w + x) * 4, oi = ((best.dy + y) * W + best.dx + x) * 4, a = m.data[mi + 3];
+      if (a === 255) { interior++; if (o.data[oi] !== m.data[mi] || o.data[oi + 1] !== m.data[mi + 1] || o.data[oi + 2] !== m.data[mi + 2]) interiorBad++; }
+      else if (a > 0) {
+        rim++; const al = a / 255;
+        const d = Math.max(Math.abs(al * m.data[mi] + (1 - al) * 255 - o.data[oi]), Math.abs(al * m.data[mi + 1] - o.data[oi + 1]), Math.abs(al * m.data[mi + 2] + (1 - al) * 255 - o.data[oi + 2]));
+        if (d > rimMax) rimMax = d; if (d > 3) rimBad++;
+      } else { clear++; if (Math.abs(o.data[oi] - 255) > 12 || o.data[oi + 1] > 12 || Math.abs(o.data[oi + 2] - 255) > 12) clearBad++; }
     }
     total++;
-    const flag = diff > 0 ? "ALTERED" : "ok";
-    if (diff > 0) bad++;
-    console.log(`${flag}\t${lang}/${f}\tinterior ${pix}px\topaque-unchanged ${(100 * same / pix).toFixed(1)}%\taltered: ${diff}\tmax ${maxd}\t(crop offset ${best.dx},${best.dy} fit ${best.d.toFixed(2)})`);
+    const fail = interiorBad + rimBad + clearBad > 0;
+    if (fail) bad++;
+    console.log(`${fail ? "ALTERED" : "ok"}\t${lang}/${f}\tinterior ${interior}px altered ${interiorBad}\trim ${rim}px >3 levels ${rimBad} (max ${rimMax.toFixed(1)})\ttransparent ${clear}px not-backdrop ${clearBad}\t(offset ${best.dx},${best.dy})`);
   }
 }
 console.log(`${total - bad}/${total} ok, ${bad} altered`);

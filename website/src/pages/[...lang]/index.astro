@@ -75,7 +75,7 @@ const jsonLd = {
 };
 ---
 <Base lang={lang} path="" description={d.site.description} jsonLd={jsonLd}>
-  <!-- 1 · HERO: the product first. Short copy, one row of downloads, and the real island morphing between its two forms (CSS only, still when motion is reduced) -->
+  <!-- 1 · HERO: the product first. Short copy, one row of downloads, and the real island opening once, then staying open (CSS only; the open island is the static state when motion is reduced) -->
   <section class="hero">
     <div class="hero-copy container">
       <p class="eyebrow fade-up"><span class="eyes" aria-hidden="true"><i></i><i></i></span>{s.hero.eyebrow}</p>
@@ -261,21 +261,20 @@ const jsonLd = {
     .state-arrow { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-stage { animation: fade-up 0.8s 0.3s var(--ease-out) both; }
-    /* 10 s loop: compact pill, then it opens into the panel, stays open, and folds back. */
-    .morph :global(.morph-open) { animation: morph-open 10s 1s var(--ease) infinite both; }
-    .morph :global(.morph-pill) { animation: morph-pill 10s 1s var(--ease) infinite both; }
+    .hero-stage { animation: fade-up 0.5s 0.05s var(--ease-out) both; }
+    /* ONE short opening, no loop: the compact pill is visible at once, opens into the panel in about a second, and the open island then stays.
+       Without motion (or if the animation cannot run) the base rules above already show the open panel, so nothing depends on it. */
+    .morph :global(.morph-open) { animation: morph-open 1.1s 0.25s var(--ease) 1 both; }
+    .morph :global(.morph-pill) { animation: morph-pill 1.1s 0.25s var(--ease) 1 both; }
   }
   @keyframes morph-open {
-    0%, 14% { clip-path: inset(0 38.4% 90.8% 38.4% round 22px); opacity: 0; }
-    16% { opacity: 1; }
-    30%, 78% { clip-path: inset(-2px -2px -2px -2px round 0 0 24px 24px); opacity: 1; }
-    92%, 100% { clip-path: inset(0 38.4% 90.8% 38.4% round 22px); opacity: 0; }
+    0%, 22% { clip-path: inset(0 38.4% 90.8% 38.4% round 22px); opacity: 0; }
+    30% { opacity: 1; }
+    100% { clip-path: inset(-2px -2px -2px -2px round 0 0 24px 24px); opacity: 1; }
   }
   @keyframes morph-pill {
-    0%, 14% { opacity: 1; }
-    18%, 86% { opacity: 0; }
-    96%, 100% { opacity: 1; }
+    0%, 24% { opacity: 1; }
+    52%, 100% { opacity: 0; }
   }
 
   /* ---------- tour ---------- */
