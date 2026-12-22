@@ -474,7 +474,7 @@ const en = {
     description: "Download Dynamic for Windows 11 and its companion app for Android from the official GitHub releases, with sizes, SHA-256 checksums, requirements and installation steps.",
     eyebrow: "Download",
     heading: "Choose your platform",
-    sub: "Both downloads are free and come straight from the official GitHub releases. Start with Windows: the Android app connects to it.",
+    sub: "Everything is free and comes straight from the official GitHub releases. Start with Windows: the Android app and Companion Web connect to it.",
     windows: { title: "Dynamic for Windows", system: "Windows 11 · x64", text: "The complete app. It installs for the current user and does not need administrator rights." },
     systemLabel: "System",
     installFor: "Install on",

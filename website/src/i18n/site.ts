@@ -21,7 +21,10 @@ const en = {
     android: "Download for Android (APK)",
     web: "Companion Web — no installation",
     note: "Windows is the main app. The Android app and Companion Web connect to Dynamic installed on your PC.",
-    all: "All releases",
+    all: "All downloads",
+    androidShort: "Android APK",
+    webShort: "Companion Web",
+    webSub: "No installation",
   },
   tour: {
     eyebrow: "Inside the island",
@@ -58,7 +61,7 @@ const en = {
     cards: [
       { icon: "shield-check", title: "Local by design", text: "Speech recognition and synthesis run on your CPU, and AI replies are never commands. No screen capture, no game injection, no telemetry.", cta: "Privacy and security", href: "privacy/" },
       { icon: "badge-check", title: "Signed and verifiable", text: "Updates are checked against an embedded Minisign key, every release lists SHA-256 checksums, and this site sets no cookies.", cta: "Signed updates", href: "updates/" },
-      { icon: "gauge", title: "Performance", text: "Benchmarks against 0.11.8 are in preparation. Until they are published, this site makes no speed or memory claim.", cta: "Read the method", href: "performance/" },
+      { icon: "gift", title: "Free, no strings", text: "Dynamic is free and stays free. Supporting it is voluntary and unlocks nothing.", cta: "About support", href: "support/" },
     ],
   },
   perfTeaser: {
@@ -157,7 +160,10 @@ const it: typeof en = {
     android: "Scarica per Android (APK)",
     web: "Companion Web — senza installazione",
     note: "Windows è l’app principale. L’app Android e Companion Web si collegano a Dynamic installato sul PC.",
-    all: "Tutte le release",
+    all: "Tutti i download",
+    androidShort: "APK Android",
+    webShort: "Companion Web",
+    webSub: "Senza installazione",
   },
   tour: {
     eyebrow: "Dentro l’isola",
@@ -194,7 +200,7 @@ const it: typeof en = {
     cards: [
       { icon: "shield-check", title: "Locale per progetto", text: "Riconoscimento e sintesi vocale girano sulla CPU e le risposte AI non sono mai comandi. Nessuna cattura dello schermo, nessuna iniezione nei giochi, nessuna telemetria.", cta: "Privacy e sicurezza", href: "privacy/" },
       { icon: "badge-check", title: "Firmato e verificabile", text: "Gli aggiornamenti sono verificati con una chiave Minisign incorporata, ogni release elenca i checksum SHA-256 e questo sito non imposta cookie.", cta: "Aggiornamenti firmati", href: "updates/" },
-      { icon: "gauge", title: "Prestazioni", text: "I benchmark rispetto alla 0.11.8 sono in preparazione. Finché non saranno pubblicati, questo sito non dichiara alcun miglioramento di velocità o memoria.", cta: "Leggi il metodo", href: "performance/" },
+      { icon: "gift", title: "Gratuito, senza condizioni", text: "Dynamic è gratuito e resta tale. Sostenerlo è volontario e non sblocca nulla.", cta: "Sul supporto", href: "support/" },
     ],
   },
   perfTeaser: {

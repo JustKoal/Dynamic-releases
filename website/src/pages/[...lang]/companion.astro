@@ -75,7 +75,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
         <h2 id="companion2-t" class="h2">{c.galleryTitle}</h2>
         <p class="lead">{c.gallerySub}</p>
       </div>
-      <div class="grid-2 release-gallery">
+      <div class="grid-2 release-gallery" tabindex="0" role="region" aria-label={c.galleryTitle} data-allow-overflow>
         {c.gallery.map((feature, i) => (
           <article class="card release-card">
             <h3 class="h3">{feature.title}</h3>
@@ -187,6 +187,11 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
 <style>
   .release-gallery { align-items: start; }
   .release-card { display: grid; gap: 16px; }
+  @media (max-width: 700px) {
+    .release-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scroll-padding-inline: var(--gutter); }
+    .release-card { flex: 0 0 84%; scroll-snap-align: start; align-content: start; }
+    .release-card :global(img) { width: min(100%, 240px); }
+  }
   .release-card :global(img) { width: min(100%, 290px); height: auto; justify-self: center; border-radius: 14px; }
   .release-card:last-child :global(img) { width: 100%; }
   .stage { position: relative; display: grid; grid-template-columns: 1fr 4fr 1fr; align-items: end; gap: clamp(12px, 2vw, 28px); margin-top: clamp(40px, 6vw, 72px); max-width: 1200px; margin-inline: auto; }

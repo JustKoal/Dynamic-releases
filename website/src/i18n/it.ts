@@ -475,7 +475,7 @@ const it: Dict = {
     description: "Scarica Dynamic per Windows 11 e l’app companion per Android dalle release ufficiali su GitHub, con dimensioni, checksum SHA-256, requisiti e istruzioni di installazione.",
     eyebrow: "Download",
     heading: "Scegli la piattaforma",
-    sub: "Entrambi i download sono gratuiti e provengono dalle release ufficiali su GitHub. Inizia da Windows: l’app Android si collega al PC.",
+    sub: "Tutto è gratuito e proviene dalle release ufficiali su GitHub. Inizia da Windows: l’app Android e Companion Web si collegano al PC.",
     windows: { title: "Dynamic per Windows", system: "Windows 11 · x64", text: "L’app completa. Si installa per l’utente corrente e non richiede diritti di amministratore." },
     systemLabel: "Sistema",
     installFor: "Installa su",
