@@ -11,6 +11,12 @@ npm ci
 npm run dev        # http://localhost:4321/Dynamic-releases/
 npm run build      # output in dist/
 node scripts/check-links.mjs   # fails on broken internal links, missing lang/canonical/hreflang
+node scripts/check-pages.mjs   # per page and width: overflow, alt text, names, contrast, tap targets (headless Edge)
+node scripts/test-carousel.mjs # Companion gallery carousel on a phone viewport: swipe, buttons, dots, keyboard, reduced motion
+node scripts/capture-pages.mjs <out> --pages=all --widths=1440,390 --langs=en,it --eval-file=scripts/spacing-probe.js   # boxes that touch or overlap
+node scripts/capture-pages.mjs <out> --pages=/,/features/ --widths=1440,390   # evidence: consecutive full-page segments + manifest.json
+node scripts/verify-coverage.mjs <out>   # the segments cover each page with no gap, overlap or duplicate
+node scripts/verify-shots.mjs <en-folder> <it-folder>   # processed app captures vs. the originals (no tint, no halo)
 ```
 
 ## Where things live

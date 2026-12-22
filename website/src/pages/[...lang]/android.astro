@@ -9,8 +9,8 @@ import { getDownloads, formatSize } from "../../lib/releases";
 import { S } from "../../i18n/site";
 import setupIt from "../../assets/shots/v112-android-it-dark.webp";
 import setupEn from "../../assets/shots/v112-android-en-dark.webp";
-import dashboardIt from "../../assets/shots/p123-phone-controls-it.webp";
-import dashboardEn from "../../assets/shots/p123-phone-controls-en.webp";
+import dashboardIt from "../../assets/shots/p123-phone-dashboard-it.webp";
+import dashboardEn from "../../assets/shots/p123-phone-dashboard-en.webp";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -48,13 +48,15 @@ const jsonLd = android && {
           <a class="link" href={url(lang, "download/#android")}><Icon name="shield-check" size={16} />SHA-256</a>
           <a class="link" href={url(lang, `docs/companion/#${it ? "app-per-android" : "android-app"}`)}><Icon name="book-open" size={16} />{a.guide}</a>
         </p>
-        <p class="note info"><Icon name="monitor" size={18} /><span>{a.requires} <a class="inline" href={url(lang, "download/#windows")}>{d.download.windows.title}</a></span></p>
-        <p class="note"><Icon name="info" size={18} /><span>{S(lang).platforms.status.replaceAll("{win}", latestWin.version).replaceAll("{apk}", android?.version ?? "")}</span></p>
+        <div class="note-stack">
+          <p class="note info"><Icon name="monitor" size={18} /><span>{it ? "Richiede Dynamic per Windows 0.10.1 o successivo su un PC nella stessa rete." : "Needs Dynamic for Windows 0.10.1 or later on a PC on the same network."} <a href={url(lang, "download/#windows")}>{d.download.windows.title}</a></span></p>
+          <p class="note"><Icon name="info" size={18} /><span>{S(lang).platforms.statusShort.replaceAll("{win}", latestWin.version).replaceAll("{apk}", android?.version ?? "")} <a href="#status">{it ? "Dettagli" : "Details"}</a></span></p>
+        </div>
       </div>
-      <div class="shots">
-        <figure><Shot src={it ? setupIt : setupEn} alt={d.companion.android.alt} sizes="(max-width: 600px) 46vw, 300px" widths={[320, 480, 720]} eager class="app" /><figcaption>{a.shotSetup}</figcaption></figure>
-        <figure><Device kind="phone" src={it ? dashboardIt : dashboardEn} alt={d.companion.shotsAlt.iphone} sizes="(max-width: 600px) 40vw, 250px" /><figcaption>{a.shotDashboard}</figcaption></figure>
-      </div>
+      <figure class="hero-phone">
+        <Device kind="phone" src={it ? dashboardIt : dashboardEn} alt={d.companion.shotsAlt.iphone} sizes="(max-width: 900px) 300px, 340px" eager />
+        <figcaption>{it ? "La dashboard di Companion che l’app apre dopo l’abbinamento. Cattura in un browser a dimensione di telefono, con dati dimostrativi." : "The Companion dashboard the app opens after pairing. Captured in a browser at phone size, with demo data."}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -70,11 +72,17 @@ const jsonLd = android && {
   </section>
 
   <section class="section-tight divider" aria-labelledby="steps-t">
-    <div class="container">
-      <h2 id="steps-t" class="h2 head">{a.stepsTitle}</h2>
-      <ol class="grid-4 step-cards">
-        {a.steps.map((s, i) => <li class="card reveal"><span class="step-n" aria-hidden="true">{i + 1}</span><h3 class="h3">{s.title}</h3><p>{s.text}</p></li>)}
-      </ol>
+    <div class="container pair">
+      <div>
+        <h2 id="steps-t" class="h2 head">{a.stepsTitle}</h2>
+        <ol class="steps big">
+          {a.steps.map((s) => <li><span><strong>{s.title}</strong> {s.text}</span></li>)}
+        </ol>
+      </div>
+      <figure class="app-shot">
+        <Shot src={it ? setupIt : setupEn} alt={d.companion.android.alt} sizes="(max-width: 900px) 70vw, 320px" widths={[320, 480, 720]} class="app" />
+        <figcaption><span class="badge accent">{it ? "App Android vera" : "Real Android app"}</span> {a.shotSetup}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -106,27 +114,32 @@ const jsonLd = android && {
         <ul class="checks warn">{a.limits.map((x) => <li><Icon name="circle-alert" size={18} /><span>{x}</span></li>)}</ul>
       </div>
     </div>
+    <div class="container" id="status" style="margin-top:var(--stack-gap)">
+      <p class="note"><Icon name="info" size={18} /><span>{S(lang).platforms.status.replaceAll("{win}", latestWin.version).replaceAll("{apk}", android?.version ?? "")}</span></p>
+    </div>
     <div class="container" style="margin-top:clamp(36px, 5vw, 56px)"><DownloadButtons lang={lang} /></div>
   </section>
 </Base>
 
 <style>
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .hero-grid :global(.start) { justify-content: flex-start; margin-top: 28px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 24px; }
-  .note { margin: 0; }
-  .inline { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
-  .shots { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(14px, 2vw, 24px); align-items: start; }
-  .shots figure { margin: 0; }
-  .shots :global(.app) { width: 100%; border-radius: 24px; border: 1px solid var(--border-strong); box-shadow: 0 30px 70px rgb(0 0 0 / 0.65); }
-  .shots > figure:nth-child(2) { margin-top: 12%; }
-  .shots figcaption { margin-top: 12px; color: var(--text-3); font-size: 0.8125rem; line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 18px 0 20px; }
+  .hero-phone { margin: 0; justify-self: center; width: min(340px, 100%); }
+  .hero-phone :global(.device) { width: 100%; }
+  .hero-phone figcaption, .app-shot figcaption { margin-top: 14px; color: var(--text-3); font-size: 0.8125rem; line-height: 1.45; text-align: center; }
   .head { margin-bottom: clamp(24px, 3vw, 40px); }
-  .step-cards { list-style: none; padding: 0; margin: 0; }
-  .step-n { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 18px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .pair .head { margin-bottom: 24px; }
+  .steps.big { gap: 18px; }
+  .steps.big li { color: var(--text-2); }
+  .steps.big strong { color: var(--text); font-weight: 640; }
+  .app-shot { margin: 0; justify-self: center; width: min(320px, 100%); }
+  .app-shot :global(.app) { width: 100%; border-radius: 24px; border: 1px solid var(--border-strong); box-shadow: 0 30px 70px rgb(0 0 0 / 0.65); }
+  .app-shot .badge { margin-right: 6px; }
   .warn li :global(.icon) { color: var(--warn); }
   .compare tbody th { width: 28%; font-size: 0.9375rem; }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .shots { max-width: 560px; } }
+  @media (max-width: 900px) { .hero-grid, .pair { grid-template-columns: minmax(0, 1fr); } .hero-phone { width: min(300px, 80%); } }
   @media (max-width: 640px) {
     /* each row becomes a small block: the column name comes from data-col */
     .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

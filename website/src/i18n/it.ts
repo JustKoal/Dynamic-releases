@@ -168,13 +168,14 @@ const it: Dict = {
     heading: "Un assistente desktop che non ti intralcia.",
     sub: "Tutto ciò che trovi qui è nella release pubblica attuale. Ciò che è ancora in verifica è indicato.",
     groups: [
-      { id: "island-group", title: "Dynamic Island e personalizzazione", text: "Sempre a portata di mano in cima al desktop, senza intralciare.", items: ["island", "languages"] },
-      { id: "voice-group", title: "Voce e AI", text: "Comandi e dettatura in locale sul PC, più una chat con il tuo account.", items: ["voice", "dictation", "ai"] },
-      { id: "productivity-group", title: "Ricerca e produttività", text: "Trova, apri, raccogli e ricorda senza cambiare app.", items: ["palette", "workspaces", "productivity", "time", "messages"] },
-      { id: "mobile-group", title: "Telefono e tablet", text: "Il PC sullo schermo che hai già accanto, attraverso la rete locale.", items: ["android", "companion", "deck", "standby", "transfer"] },
-      { id: "audio-group", title: "Audio e automazioni", text: "I livelli e le impostazioni giuste per quello che stai facendo.", items: ["audio", "automations"] },
-      { id: "dev-group", title: "Sviluppo", text: "Agenti di coding, quote e repository a colpo d’occhio.", items: ["agents", "usage", "github"] },
-      { id: "pc-group", title: "PC e gaming", text: "Monitoraggio, backup e aggiornamenti, senza nulla di superfluo in esecuzione.", items: ["system", "gaming", "backup", "updates"] },
+      { id: "island-group", tab: "Isola", title: "Isola e personalizzazione", text: "Sempre in cima al desktop, senza intralciare.", items: ["island", "themes", "languages"] },
+      { id: "voice-group", tab: "Voce e AI", title: "Voce e assistente AI", text: "Comandi e dettatura in locale sul PC, più una chat con il tuo account.", items: ["voice", "dictation", "ai"] },
+      { id: "music-group", tab: "Musica", title: "Musica e audio", text: "Il player, il mixer e i livelli giusti per quello che stai facendo.", items: ["audio"] },
+      { id: "productivity-group", tab: "Produttività", title: "Produttività e organizzazione", text: "Trova, apri, raccogli e ricorda senza cambiare app.", items: ["palette", "workspaces", "productivity", "time", "automations", "backup"] },
+      { id: "messages-group", tab: "Messaggi", title: "Messaggi e notifiche", text: "I tuoi messaggi in una pagina dell’isola.", items: ["messages"] },
+      { id: "devices-group", tab: "Dispositivi", title: "Monitoraggio e dispositivi", text: "Il PC a colpo d’occhio, e sul telefono o tablet che hai accanto tramite la rete locale.", items: ["system", "android", "companion", "deck", "standby", "transfer", "updates"] },
+      { id: "gaming-group", tab: "Gaming", title: "Gaming", text: "Come si comporta Dynamic mentre giochi.", items: ["gaming"] },
+      { id: "dev-group", tab: "Agenti AI", title: "Agenti AI e strumenti di sviluppo", text: "Agenti di coding, quote e repository a colpo d’occhio.", items: ["agents", "usage", "github"] },
     ],
     sections: [
       {

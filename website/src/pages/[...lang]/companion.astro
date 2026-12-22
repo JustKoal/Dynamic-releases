@@ -17,17 +17,11 @@ import deckit from "../../assets/shots/p123-deck-it.webp";
 import decken from "../../assets/shots/p123-deck-en.webp";
 import standbyit from "../../assets/shots/p123-standby-it.webp";
 import standbyen from "../../assets/shots/p123-standby-en.webp";
-import tabletit from "../../assets/shots/p123-productivity-tablet-it.webp";
-import tableten from "../../assets/shots/p123-productivity-tablet-en.webp";
-import productivityit from "../../assets/shots/p123-productivity-phone-it.webp";
-import productivityen from "../../assets/shots/p123-productivity-phone-en.webp";
-import androidIt from "../../assets/shots/v112-android-it-dark.webp";
-import androidEn from "../../assets/shots/v112-android-en-dark.webp";
+import tabdashIt from "../../assets/shots/p123-tablet-dashboard-it.webp";
+import tabdashEn from "../../assets/shots/p123-tablet-dashboard-en.webp";
 import { t, url, langPaths, type Lang } from "../../i18n";
 import languageEn from "../../assets/shots/companion-language-en.webp";
 import languageIt from "../../assets/shots/companion-language-it.webp";
-import androidShotIt from "../../assets/shots/p123-gaming-it.webp";
-import androidShotEn from "../../assets/shots/p123-gaming-en.webp";
 import ipadP from "../../assets/shots/companion-ipad-portrait.webp";
 
 export const getStaticPaths = langPaths;
@@ -40,32 +34,35 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
 ---
 <Base lang={lang} path="companion/" title={c.title} description={c.description}>
   <section class="page-hero">
-    <div class="container center">
-      <p class="eyebrow"><Icon name="smartphone" size={16} />{c.eyebrow}</p>
-      <h1 class="h1 center" style="max-width:20ch">{c.heading}</h1>
-      <p class="lead center">{c.sub}</p>
-    </div>
-    <div class="container">
-      <div class="stage">
-        <Device kind="phone" src={it ? androidShotIt : androidShotEn} alt={c.shotsAlt.android} sizes="(max-width: 700px) 30vw, 230px" class="d-android" />
-        <Device kind="tablet" src={it ? tabletit : tableten} alt={it ? "Companion su tablet con dashboard Produttività, timer e calendario" : "Companion on a tablet with the Productivity dashboard, timers and calendar"} sizes="(max-width: 700px) 70vw, 640px" class="d-ipad" eager />
-        <Device kind="phone" src={it ? productivityit : productivityen} alt={it ? "Dashboard Produttività su smartphone" : "Productivity dashboard on a phone"} sizes="(max-width: 700px) 30vw, 230px" class="d-iphone" />
+    <div class="container co-hero">
+      <div>
+        <p class="eyebrow"><Icon name="smartphone" size={16} />{c.eyebrow}</p>
+        <h1 class="h1" style="max-width:16ch">{c.heading}</h1>
+        <p class="lead">{c.sub}</p>
+        <p class="co-cta">
+          <a class="btn btn-primary" href="#how"><Icon name="monitor-smartphone" size={20} />{it ? "Come aprire Companion" : "How to open Companion"}</a>
+          <a class="btn btn-ghost" href={url(lang, "android/")}><Icon name="android" size={20} />{it ? "App Android" : "Android app"}</a>
+        </p>
+        <p class="small muted co-note">{c.syntheticNote}</p>
       </div>
-      <p class="small muted center" style="margin-top:20px">{c.syntheticNote}</p>
-      <p class="small muted center" style="margin-top:8px;max-width:78ch;margin-inline:auto">{S(lang).platforms.status.replaceAll("{win}", dl.windows.version).replaceAll("{apk}", dl.android?.version ?? "")}</p>
+      <figure class="co-device">
+        <Device kind="tablet" src={it ? tabdashIt : tabdashEn} alt={it ? "Dashboard di Companion su tablet: CPU, GPU, memoria, rete, dischi, musica, audio e agenti AI" : "Companion dashboard on a tablet: CPU, GPU, memory, network, disks, music, audio and AI agents"} sizes="(max-width: 900px) 92vw, 640px" class="only-wide" />
+        <Device kind="phone" src={it ? dashboardit : dashboarden} alt={c.shotsAlt.iphone} sizes="260px" class="only-narrow" />
+        <figcaption>{it ? "La dashboard di Companion aperta in un browser, con dati dimostrativi." : "The Companion dashboard open in a browser, with demo data."}</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section divider" id="android" aria-labelledby="android-t">
-    <div class="container grid-2 not">
-      <div>
-        <p class="eyebrow"><Icon name="android" size={18} />Android</p>
-        <h2 id="android-t" class="h2">{c.android.title}</h2>
-        <p class="lead" style="margin-top:16px">{c.android.sub}</p>
-        <ul class="checks ok" style="margin-top:24px">{c.android.points.map((x) => <li><Icon name="check" size={18} /><span>{x}</span></li>)}</ul>
-        <p class="android-cta"><a class="btn btn-primary" href={url(lang, "android/")}>{c.android.more}<Icon name="arrow-right" size={18} /></a><a class="btn btn-ghost" href={url(lang, "download/#android")}><Icon name="android" size={20} />{d.common.downloadAndroid}</a></p>
+  <section class="section-tight divider" id="android" aria-labelledby="android-t">
+    <div class="container">
+      <div class="callout strip">
+        <span class="icon-chip"><Icon name="android" size={22} /></span>
+        <div class="strip-text">
+          <h2 id="android-t" class="h3">{c.android.title}</h2>
+          <p>{it ? "Preferisci un’app? Apre le stesse dashboard con un QR code, senza installare certificati. Companion Web resta la scelta senza installazione." : "Prefer an app? It opens the same dashboards with a QR code and no certificate to install. Companion Web stays the choice with no installation."}</p>
+        </div>
+        <a class="btn btn-ghost" href={url(lang, "android/")}>{c.android.more}<Icon name="arrow-right" size={18} /></a>
       </div>
-      <div class="android-shot"><Shot src={it ? androidIt : androidEn} alt={c.android.alt} sizes="(max-width: 780px) 82vw, 380px" /></div>
     </div>
   </section>
 
@@ -75,14 +72,21 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
         <h2 id="companion2-t" class="h2">{c.galleryTitle}</h2>
         <p class="lead">{c.gallerySub}</p>
       </div>
-      <div class="grid-2 release-gallery" tabindex="0" role="region" aria-label={c.galleryTitle} data-allow-overflow>
-        {c.gallery.map((feature, i) => (
-          <article class="card release-card">
-            <h3 class="h3">{feature.title}</h3>
-            <p>{feature.text}</p>
-            <Shot src={gallery[i]} alt={feature.alt} sizes="(max-width: 780px) 82vw, 480px" />
-          </article>
-        ))}
+      <div class="carousel" data-carousel>
+        <div class="grid-2 release-gallery" data-track tabindex="0" role="region" aria-roledescription="carousel" aria-label={c.galleryTitle} data-allow-overflow>
+          {c.gallery.map((feature, i) => (
+            <article class="card release-card" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${c.gallery.length}`}>
+              <h3 class="h3">{feature.title}</h3>
+              <p>{feature.text}</p>
+              <Shot src={gallery[i]} alt={feature.alt} sizes="(max-width: 780px) 82vw, 480px" />
+            </article>
+          ))}
+        </div>
+        <div class="car-ui" data-ui>
+          <button class="car-btn" type="button" data-prev aria-label={it ? "Scheda precedente" : "Previous card"}><Icon name="arrow-right" size={18} class="flip" /></button>
+          <ol class="car-dots">{c.gallery.map((feature, i) => <li><button type="button" data-dot={i} aria-label={`${i + 1} / ${c.gallery.length}: ${feature.title}`}></button></li>)}</ol>
+          <button class="car-btn" type="button" data-next aria-label={it ? "Scheda successiva" : "Next card"}><Icon name="arrow-right" size={18} /></button>
+        </div>
       </div>
     </div>
   </section>
@@ -118,7 +122,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
     </div>
   </section>
 
-  <section class="section divider" aria-labelledby="steps-t">
+  <section class="section divider" id="how" aria-labelledby="steps-t">
     <div class="container">
       <div class="section-head"><h2 id="steps-t" class="h2">{c.stepsTitle}</h2></div>
       <ol class="grid-4 step-cards">
@@ -148,7 +152,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
           </div>
         ))}
       </div>
-      <p class="note info" style="margin-top:20px"><Icon name="info" size={18} /><span>{c.httpsNote}</span></p>
+      <p class="note info" style="margin-top:var(--stack-gap)"><Icon name="info" size={18} /><span>{c.httpsNote}</span></p>
     </div>
   </section>
 
@@ -178,6 +182,7 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
       <div class="card">
         <h3 class="h3">{c.limitsTitle}</h3>
         <p style="margin-top:10px">{c.limits}</p>
+        <p class="small muted" style="margin-top:10px">{S(lang).platforms.status.replaceAll("{win}", dl.windows.version).replaceAll("{apk}", dl.android?.version ?? "")}</p>
         <a class="btn btn-ghost" style="margin-top:24px" href={url(lang, "docs/companion/")}>{c.guideCta}<Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
@@ -185,29 +190,86 @@ const gallery = [it ? gamingit : gamingen, it ? editit : editen, it ? deckit : d
 </Base>
 
 <style>
+  .co-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .co-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+  .co-note { margin: 16px 0 0; }
+  .co-device { margin: 0; }
+  .co-device figcaption { margin-top: 14px; color: var(--text-3); font-size: 0.8125rem; text-align: center; }
+  .co-device :global(.only-narrow) { display: none; width: min(240px, 66%); margin-inline: auto; }
+  .strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 20px; align-items: center; padding: 18px 22px; border: 1px solid var(--border); border-radius: var(--r-l); background: var(--surface); }
+  .strip-text h2 { margin: 0; }
+  .strip-text p { margin: 4px 0 0; color: var(--text-2); font-size: 0.9375rem; }
+  @media (max-width: 900px) { .co-hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) {
+    .co-device :global(.only-wide) { display: none; }
+    .co-device :global(.only-narrow) { display: block; }
+    .strip { grid-template-columns: auto minmax(0, 1fr); }
+    .strip .btn { grid-column: 1 / -1; }
+  }
+  /* ---------- gallery: a grid on wide screens, a swipeable carousel on phones ---------- */
   .release-gallery { align-items: start; }
   .release-card { display: grid; gap: 16px; }
-  @media (max-width: 700px) {
-    .release-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scroll-padding-inline: var(--gutter); }
-    .release-card { flex: 0 0 84%; scroll-snap-align: start; align-content: start; }
-    .release-card :global(img) { width: min(100%, 240px); }
-  }
   .release-card :global(img) { width: min(100%, 290px); height: auto; justify-self: center; border-radius: 14px; }
   .release-card:last-child :global(img) { width: 100%; }
-  .stage { position: relative; display: grid; grid-template-columns: 1fr 4fr 1fr; align-items: end; gap: clamp(12px, 2vw, 28px); margin-top: clamp(40px, 6vw, 72px); max-width: 1200px; margin-inline: auto; }
-  .stage :global(.d-android), .stage :global(.d-iphone) { margin-bottom: -4%; }
+  .car-ui { display: none; }
+  @media (max-width: 700px) {
+    .release-gallery { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: var(--space-2); margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 12px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .release-gallery::-webkit-scrollbar { display: none; }
+    .release-gallery:focus-visible { outline-offset: -2px; }
+    .release-card { flex: 0 0 84%; scroll-snap-align: start; align-content: start; }
+    .release-card :global(img) { width: min(100%, 240px); }
+    .car-ui { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
+    .car-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .car-btn:disabled { opacity: 0.35; cursor: default; }
+    .car-btn :global(.flip) { transform: scaleX(-1); }
+    .car-dots { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+    .car-dots button { position: relative; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .car-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--border-strong); transition: background-color 0.2s, transform 0.2s; }
+    .car-dots button[aria-current="true"]::after { background: var(--accent); transform: scale(1.35); }
+  }
   .widgets .portrait { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-raised); }
   .widgets .portrait :global(.device) { width: min(200px, 80%); }
-  .android-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-  .android-shot { display: flex; justify-content: center; }
-  .android-shot :global(img) { width: min(100%, 360px); height: auto; border-radius: 24px; border: 1px solid var(--border); }
   .step-cards { list-style: none; padding: 0; margin: 0; }
   .step-n { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 18px; }
   .not .checks:not(.ok) li .icon { color: var(--text-3); }
   .not { align-items: start; gap: clamp(24px, 5vw, 64px); }
   @media (max-width: 700px) {
-    .stage { grid-template-columns: 1fr 1fr; }
-    .stage :global(.d-ipad) { grid-column: 1 / -1; grid-row: 1; }
-    .stage :global(.d-android), .stage :global(.d-iphone) { width: 82%; margin: 0 auto; }
-  }
+        }
 </style>
+
+<script>
+  // Carousel (phones only: the controls are hidden by CSS on wider screens). Progressive enhancement: without JS the track still swipes and scrolls with the keyboard.
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const cards = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const current = () => {
+      const left = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - track.offsetLeft - left) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - track.offsetLeft - left)) best = i; });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+      if (track.scrollLeft <= 2) best = 0;
+      return best;
+    };
+    const go = (i: number) => {
+      const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+      track.scrollTo({ left: c.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).scrollPaddingLeft || "0"), behavior: reduce.matches ? "auto" : "smooth" });
+    };
+    const sync = () => {
+      const i = current();
+      dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+      prev.disabled = i === 0;
+      next.disabled = i === cards.length - 1;
+    };
+    let raf = 0;
+    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    prev.addEventListener("click", () => go(current() - 1));
+    next.addEventListener("click", () => go(current() + 1));
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+    addEventListener("resize", sync);
+    sync();
+  });
+</script>

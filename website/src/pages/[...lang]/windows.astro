@@ -13,6 +13,7 @@ const d = t(lang);
 const s = S(lang);
 const w = s.windows;
 const { windows, exe } = await getDownloads();
+const it = lang === "it";
 ---
 <Base lang={lang} path="windows/" title={w.title} description={w.description}>
   <section class="page-hero">
@@ -23,12 +24,16 @@ const { windows, exe } = await getDownloads();
         <p class="lead">{w.lead}</p>
         <p class="cta">
           <a class="btn btn-primary btn-lg" href={exe.url}><Icon name="windows" size={20} />{d.common.download}<span class="btn-meta">{windows.version} · {formatSize(exe.size, lang)}</span></a>
-          <a class="link" href={url(lang, "download/#windows")}>{d.download.title}<Icon name="arrow-right" size={16} /></a>
         </p>
       </div>
-      <figure class="stage win-shot">
-        <Shot src={app(lang, "pcSummary")} alt={w.shotCaption} sizes="(max-width: 900px) 92vw, 560px" widths={[480, 800]} eager class="panel-shot" />
-        <figcaption>{w.shotCaption}</figcaption>
+      <figure class="win-stage" aria-label={w.shotCaption}>
+        <div class="collage">
+          <Shot src={app(lang, "compact")} alt="" sizes="200px" widths={[480]} class="panel-shot c-pill" eager />
+          <Shot src={app(lang, "musicPage")} alt={it ? "Musica: player, mixer e profili audio nell’isola aperta" : "Music: player, mixer and audio profiles in the open island"} sizes="(max-width: 900px) 78vw, 520px" widths={[480, 800]} eager class="panel-shot c-main" />
+          <Shot src={app(lang, "pcSummary")} alt={it ? "Monitor del PC: CPU, GPU, memoria, rete e dischi" : "PC monitor: CPU, GPU, memory, network and disks"} sizes="(max-width: 900px) 56vw, 380px" widths={[480, 800]} class="panel-shot c-left" />
+          <Shot src={app(lang, "agentsSessions")} alt={it ? "Agenti AI: sessioni di Claude Code e Codex" : "AI agents: Claude Code and Codex sessions"} sizes="(max-width: 900px) 56vw, 380px" widths={[480, 800]} class="panel-shot c-right" />
+        </div>
+        <figcaption>{it ? "Musica, Monitor e Agenti AI dentro l’isola aperta: schermate vere di Dynamic con dati dimostrativi." : "Music, Monitor and AI agents inside the open island: real Dynamic screens with demo data."}</figcaption>
       </figure>
     </div>
   </section>
@@ -70,13 +75,20 @@ const { windows, exe } = await getDownloads();
 </Base>
 
 <style>
-  .win-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 32px; }
+  .win-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin: 28px 0 0; }
   .btn-lg { min-height: 56px; padding: 0 28px; font-size: 1.0625rem; }
   .btn-meta { font-size: 0.8125rem; opacity: 0.72; padding-left: 12px; border-left: 1px solid currentColor; font-variant-numeric: tabular-nums; }
-  .win-shot { margin: 0; }
-  .win-shot :global(img) { width: 100%; }
-  .win-shot figcaption { padding: 4px 0 0; color: var(--text-3); font-size: 0.8125rem; text-align: center; }
+  .win-stage { margin: 0; position: relative; }
+  .win-stage::before { content: ""; position: absolute; inset: -8% 0; z-index: -1; background: radial-gradient(55% 55% at 50% 50%, rgb(124 200 255 / 0.16), transparent 72%); pointer-events: none; }
+  /* three real captures layered at fixed proportions: the main panel at the back centre, the other two overlapping its lower corners */
+  .collage { position: relative; aspect-ratio: 1 / 0.86; }
+  .collage :global(img) { position: absolute; height: auto; display: block; }
+  .collage :global(.c-pill) { left: 50%; top: 0; width: 17%; transform: translateX(-50%); z-index: 3; }
+  .collage :global(.c-main) { left: 11%; top: 9%; width: 78%; z-index: 1; }
+  .collage :global(.c-left) { left: 0; top: 47%; width: 56%; z-index: 2; }
+  .collage :global(.c-right) { right: 0; top: 56%; width: 56%; z-index: 2; }
+  .win-stage figcaption { padding: 10px 0 0; color: var(--text-3); font-size: 0.8125rem; text-align: center; }
   .head { margin-bottom: clamp(28px, 4vw, 48px); }
   .inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
   .inc li { display: grid; gap: 16px; align-content: start; }

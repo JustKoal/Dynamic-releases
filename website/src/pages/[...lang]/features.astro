@@ -67,16 +67,12 @@ const links: Record<string, [string, string]> = {
   system: ["docs/hardware/", d.common.readGuide], gaming: ["performance/#gaming", d.nav.performance], updates: ["download/", d.nav.download],
 };
 const demo = ["audio", "productivity", "time", "workspaces", "transfer", "palette", "deck", "standby", "companion"];
-// Every feature belongs to exactly one category; an item missing from both lists fails the build.
-const byId = Object.fromEntries(f.sections.map((s) => [s.id, s]));
+// Every feature belongs to exactly one category; "themes" is a showcase panel built from the themes section. An id missing from both fails the build.
+const byId: Record<string, any> = Object.fromEntries(f.sections.map((s) => [s.id, s]));
+byId.themes = { id: "themes", icon: "palette", title: f.themesTitle, text: f.themesSub, points: [], status: "" };
 const shown = f.groups.flatMap((g) => g.items);
-if (shown.length !== f.sections.length || shown.some((id) => !byId[id])) throw new Error("features: groups and sections do not match");
-const hasMedia = (id: string) => id in media || id in phone || ["island", "palette", "android"].includes(id);
-let row = 0;
-const groups = f.groups.map((g) => {
-  const items = g.items.map((id) => byId[id]);
-  return { ...g, rows: items.filter((s) => hasMedia(s.id)).map((s) => ({ ...s, flip: row++ % 2 === 1 })), cards: items.filter((s) => !hasMedia(s.id)) };
-});
+if (shown.length !== f.sections.length + 1 || shown.some((id) => !byId[id])) throw new Error("features: groups and sections do not match");
+const groups = f.groups.map((g) => ({ ...g, key: g.id.replace("-group", ""), features: g.items.map((id) => byId[id]) }));
 // Default shortcuts (desktop/docs/SCORCIATOIE.md). Only Show/hide is global on first start; the others can be made global.
 const keys: [string, string, string][] = [
   ["D", "Show / hide Dynamic", "Mostra / nascondi Dynamic"], ["K", "Command Palette", "Command Palette"], ["V", "Voice listening", "Ascolto vocale"],
@@ -86,141 +82,170 @@ const themes = [
   { src: A("themeAgentsOled"), name: "OLED" }, { src: A("themeAgentsLight"), name: it ? "Chiaro" : "Light" }, { src: A("themeMixerOled"), name: "OLED" },
   { src: A("themeMixerLight"), name: it ? "Chiaro" : "Light" }, { src: A("themePcOled"), name: "OLED" }, { src: A("themePcLight"), name: it ? "Chiaro" : "Light" },
 ];
+// Two levels of CSS-only tabs (radio inputs, no JavaScript): the category, then the feature inside it.
+const tabCss = groups.map((g, gi) =>
+  `#cat-${g.key}:checked ~ .cat-tabs label[for=cat-${g.key}]{background:var(--accent);color:var(--on-accent)}#cat-${g.key}:checked ~ .cat-panes #pane-${g.key}{display:block}#cat-${g.key}:focus-visible ~ .cat-tabs label[for=cat-${g.key}]{outline:2px solid var(--accent);outline-offset:2px}` +
+  g.features.map((x) => `#feat-${x.id}:checked ~ .feat-tabs label[for=feat-${x.id}]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgb(0 0 0 / .3),0 0 0 1px var(--border-strong)}#feat-${x.id}:checked ~ .feat-panes > #${x.id}{display:grid}#feat-${x.id}:focus-visible ~ .feat-tabs label[for=feat-${x.id}]{outline:2px solid var(--accent);outline-offset:2px}`).join("")).join("");
 ---
 <Base lang={lang} path="features/" title={f.title} description={f.description}>
-  <section class="page-hero">
+  <section class="page-hero fx-hero">
     <div class="container">
       <p class="eyebrow">{f.eyebrow}</p>
       <h1 class="h1" style="max-width:18ch">{f.heading}</h1>
       <p class="lead">{f.sub}</p>
-      <nav class="toc" aria-label={d.common.onThisPage}>
-        <ul class="pills">{groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul>
-      </nav>
     </div>
   </section>
 
-  {groups.map((g) => (
-    <section class="section-tight divider" id={g.id} aria-labelledby={`${g.id}-t`}>
-      <div class="container">
-        <div class="section-head">
-          <h2 id={`${g.id}-t`} class="h1 group-title">{g.title}</h2>
-          <p class="lead">{g.text}</p>
-        </div>
-        {g.rows.map((s) => (
-          <article class:list={["feature-row", { flip: s.flip }]} id={s.id} aria-labelledby={`${s.id}-t`}>
-            <div class="feature-text reveal">
-              <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
-              <h3 id={`${s.id}-t`} class="h2">{s.title}</h3>
-              <p class="about">{s.text}</p>
-              <ul class="checks">{s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
-              {s.status && <p class="note"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
-              {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
-            </div>
-            <div class="feature-media reveal">
-              {phone[s.id] ? (
-                <Device kind="phone" src={phone[s.id].src} alt={phone[s.id].alt} sizes="(max-width: 900px) 70vw, 280px" class="phone-solo" />
-              ) : s.id === "android" ? (
-                <Shot src={it ? androidit : androiden} alt={d.companion.android.alt} sizes="(max-width: 900px) 70vw, 320px" widths={[360, 720]} class="shot framed app-shot" />
-              ) : s.id === "island" ? (
-                <div class="island-demo">
-                  <div class="island-row"><span>Premium</span><Shot src={A("premium")} alt="Premium" sizes="264px" widths={[264, 528]} class="compact-pill" /></div>
-                  <div class="island-row"><span>{it ? "Capsula" : "Capsule"}</span><Shot src={A("capsule")} alt={it ? "Capsula" : "Capsule"} sizes="200px" widths={[200, 400]} class="compact-pill" /></div>
-                  <div class="island-row"><span>{it ? "Indicatore" : "Indicator"}</span><Shot src={A("indicator")} alt={it ? "Indicatore" : "Indicator"} sizes="200px" widths={[200, 400]} class="compact-pill" /></div>
-                  <div class="island-row"><span>{it ? "Adattivo" : "Adaptive"}</span><Shot src={A("adaptive")} alt={it ? "Adattivo" : "Adaptive"} sizes="300px" widths={[300, 600]} class="compact-pill" /></div>
-                  <Shot src={A("notice")} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
-                </div>
-              ) : s.id === "palette" ? (
-                <><Shot src={A("paletteSearch")} alt={it ? "Command Palette con file e cartelle dimostrativi" : "Command Palette with sample files and folders"} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
-                <div class="card keys-card" style="margin-top:16px">
-                  <table>
-                    <caption class="visually-hidden">{it ? "Scorciatoie predefinite" : "Default shortcuts"}</caption>
-                    <tbody>{keys.map(([k, en, itl]) => <tr><th scope="row">{it ? itl : en}</th><td class="num"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>{k}</kbd></td></tr>)}</tbody>
-                  </table>
-                  <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only “Show / hide” is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
-                </div></>
-              ) : media[s.id].length > 1 ? (
-                <div class:list={["shot-grid", { odd: media[s.id].length % 2 }]}>{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800, 1200, 1600]} class="shot framed" />)}</div>
-              ) : (
-                <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
-              )}
-              {demo.includes(s.id) && <p class="small muted demo">{d.common.demoShots}</p>}
-            </div>
-          </article>
-        ))}
-        {g.cards.length > 0 && (
-          <div class:list={["cards", g.cards.length === 1 ? "one" : "grid-3"]}>
-            {g.cards.map((s) => (
-              <article class="card reveal" id={s.id} aria-labelledby={`${s.id}-t`}>
-                <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
-                <h3 id={`${s.id}-t`} class="h3">{s.title}</h3>
-                <p>{s.text}</p>
-                <ul class="checks">{s.points.map((p) => <li><Icon name="check" size={18} /><span>{p}</span></li>)}</ul>
-                {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  ))}
-
-  <section class="section divider" aria-labelledby="themes-t">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="themes-t" class="h2">{f.themesTitle}</h2>
-        <p class="lead">{f.themesSub}</p>
-      </div>
-      <div class="stage picker"><Shot src={A("lookThemes")} alt={it ? "Impostazioni, Aspetto e Home, Temi: quindici temi predefiniti e quattro modalità chiaro/scuro" : "Settings, Appearance and Home, Themes: fifteen presets and four brightness modes"} sizes="(max-width: 900px) 92vw, 760px" widths={[640, 984]} class="panel-shot" /></div>
-      <ul class="themes" style="margin-top:28px">
-        {themes.map((th) => <li><Shot src={th.src} alt={`${th.name}`} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 380px" widths={[400, 800, 1200, 1600]} class="shot framed" /><span>{th.name}</span></li>)}
-      </ul>
+  <section class="fx container" aria-label={f.title}>
+    {groups.map((g, gi) => <input class="visually-hidden" type="radio" name="cat" id={`cat-${g.key}`} checked={gi === 0} />)}
+    <div class="cat-tabs" role="presentation" data-allow-overflow>
+      {groups.map((g) => <label for={`cat-${g.key}`}>{g.tab}</label>)}
     </div>
+    <div class="cat-panes">
+      {groups.map((g) => (
+        <section class="cat-pane" id={`pane-${g.key}`} aria-labelledby={`${g.id}-t`}>
+          <div class="cat-head">
+            <h2 id={`${g.id}-t`} class="h2">{g.title}</h2>
+            <p class="lead">{g.text}</p>
+          </div>
+          <div class="feat">
+            {g.features.map((x, xi) => <input class="visually-hidden" type="radio" name={`feat-${g.key}`} id={`feat-${x.id}`} checked={xi === 0} />)}
+            {g.features.length > 1 && (
+              <div class="feat-tabs" role="presentation">
+                {g.features.map((x) => <label for={`feat-${x.id}`}><Icon name={x.icon} size={18} />{x.title}</label>)}
+              </div>
+            )}
+            <div class="feat-panes">
+              {g.features.map((s) => (
+                <article class:list={["feature-panel", { solo: !(s.id in media || s.id in phone || ["island", "palette", "android", "themes"].includes(s.id)) }]} id={s.id} aria-labelledby={`${s.id}-t`}>
+                  <div class="feature-text">
+                    <span class="icon-chip"><Icon name={s.icon} size={22} /></span>
+                    <h3 id={`${s.id}-t`} class="h3 feat-title">{s.title}</h3>
+                    <p class="about">{s.text}</p>
+                    {s.points.length > 0 && <ul class="checks">{s.points.map((pt) => <li><Icon name="check" size={18} /><span>{pt}</span></li>)}</ul>}
+                    {s.status && <p class="note"><Icon name="flask-conical" size={18} /><span><strong>{d.common.validating}.</strong> {s.status}</span></p>}
+                    {links[s.id] && <a class="link more" href={url(lang, links[s.id][0])} aria-label={`${links[s.id][1]}: ${s.title}`}>{links[s.id][1]}<Icon name="arrow-right" size={16} /></a>}
+                  </div>
+                  <div class="feature-media">
+                    {phone[s.id] ? (
+                      <Device kind="phone" src={phone[s.id].src} alt={phone[s.id].alt} sizes="(max-width: 900px) 70vw, 280px" class="phone-solo" />
+                    ) : s.id === "android" ? (
+                      <Shot src={it ? androidit : androiden} alt={d.companion.android.alt} sizes="(max-width: 900px) 70vw, 320px" widths={[360, 720]} class="shot framed app-shot" />
+                    ) : s.id === "island" ? (
+                      <div class="island-demo">
+                        <div class="island-row"><span>Premium</span><Shot src={A("premium")} alt="Premium" sizes="264px" widths={[264, 528]} class="compact-pill" /></div>
+                        <div class="island-row"><span>{it ? "Capsula" : "Capsule"}</span><Shot src={A("capsule")} alt={it ? "Capsula" : "Capsule"} sizes="200px" widths={[200, 400]} class="compact-pill" /></div>
+                        <div class="island-row"><span>{it ? "Indicatore" : "Indicator"}</span><Shot src={A("indicator")} alt={it ? "Indicatore" : "Indicator"} sizes="200px" widths={[200, 400]} class="compact-pill" /></div>
+                        <div class="island-row"><span>{it ? "Adattivo" : "Adaptive"}</span><Shot src={A("adaptive")} alt={it ? "Adattivo" : "Adaptive"} sizes="300px" widths={[300, 600]} class="compact-pill" /></div>
+                        <Shot src={A("notice")} alt={it ? "Notifica nell'isola compatta" : "Notification in the compact island"} sizes="(max-width: 640px) 80vw, 460px" widths={[460, 800]} class="notice" />
+                      </div>
+                    ) : s.id === "themes" ? (
+                      <>
+                        <Shot src={A("lookThemes")} alt={it ? "Impostazioni, Aspetto e Home, Temi: quindici temi predefiniti e quattro modalità chiaro/scuro" : "Settings, Appearance and Home, Themes: fifteen presets and four brightness modes"} sizes="(max-width: 900px) 92vw, 620px" widths={[640, 984]} class="shot framed" />
+                        <ul class="themes">
+                          {themes.map((th) => <li><Shot src={th.src} alt={th.name} sizes="(max-width: 640px) 45vw, 200px" widths={[400, 800]} class="shot framed" /><span>{th.name}</span></li>)}
+                        </ul>
+                      </>
+                    ) : s.id === "palette" ? (
+                      <>
+                        <Shot src={A("paletteSearch")} alt={it ? "Command Palette con file e cartelle dimostrativi" : "Command Palette with sample files and folders"} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
+                        <div class="card keys-card">
+                          <table>
+                            <caption class="visually-hidden">{it ? "Scorciatoie predefinite" : "Default shortcuts"}</caption>
+                            <tbody>{keys.map(([k, en, itl]) => <tr><th scope="row">{it ? itl : en}</th><td class="num"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>{k}</kbd></td></tr>)}</tbody>
+                          </table>
+                          <p class="small muted" style="margin-top:14px">{it ? "Al primo avvio è globale solo «Mostra / nascondi»; le altre funzionano con Dynamic in primo piano e si possono rendere globali, modificare o disattivare." : "On first start only “Show / hide” is global; the others work while Dynamic is focused and can be made global, changed or turned off."}</p>
+                        </div>
+                      </>
+                    ) : s.id in media && media[s.id].length > 1 ? (
+                      <div class:list={["shot-grid", { odd: media[s.id].length % 2, pair: media[s.id].length === 2 }]}>{media[s.id].map((m) => <Shot src={m.src} alt={m.alt} sizes="(max-width: 900px) 45vw, 300px" widths={[400, 800, 1200, 1600]} class="shot framed" />)}</div>
+                    ) : s.id in media ? (
+                      <Shot src={media[s.id][0].src} alt={media[s.id][0].alt} sizes="(max-width: 900px) 92vw, 620px" class="shot framed" />
+                    ) : null}
+                    {demo.includes(s.id) && <p class="small muted demo">{d.common.demoShots}</p>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+    <style is:inline set:html={tabCss}></style>
   </section>
 </Base>
 
+<script>
+  // Deep links such as /features/#agents or /features/#voice-group: open the right category and feature, then bring it into view.
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id) ?? document.getElementById(`pane-${id.replace("-group", "")}`);
+    const pane = target?.closest<HTMLElement>(".cat-pane") ?? (target?.classList.contains("cat-pane") ? target : null);
+    if (!target || !pane) return;
+    const cat = document.getElementById(`cat-${pane.id.replace("pane-", "")}`) as HTMLInputElement | null;
+    if (cat) cat.checked = true;
+    const feat = document.getElementById(`feat-${id}`) as HTMLInputElement | null;
+    if (feat) feat.checked = true;
+    target.scrollIntoView({ block: "start" });
+  };
+  addEventListener("hashchange", open);
+  open();
+</script>
+
 <style>
-  .toc { margin-top: 32px; }
-  .section-head { margin-bottom: clamp(20px, 3vw, 36px); }
-  .group-title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.125rem); }
-  .toc li { padding: 0; }
-  .toc a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: inherit; text-decoration: none; }
-  .toc li:hover { border-color: var(--border-strong); color: var(--text); }
-  .feature-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--border); }
-  .feature-row.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-  .feature-row.flip .feature-text { order: 2; }
-  .feature-text .icon-chip { margin-bottom: 18px; }
-  .feature-text .h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
-  .about { margin: 14px 0 20px; color: var(--text-2); font-size: 1.0625rem; }
-  .feature-text .note { margin: 22px 0 0; }
+  .fx-hero { padding-bottom: clamp(20px, 3vw, 32px); }
+  .fx { padding-bottom: clamp(40px, 6vw, 88px); }
+  /* categories: one row of pills (wraps on wide screens, scrolls sideways on phones) */
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 26px; background: var(--surface-2); width: fit-content; max-width: 100%; margin-inline: auto; }
+  .cat-tabs label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0.9375rem; font-weight: 620; color: var(--text-2); cursor: pointer; white-space: nowrap; user-select: none; transition: color 0.15s, background-color 0.15s; }
+  .cat-tabs label:hover { color: var(--text); }
+  .cat-panes { margin-top: clamp(24px, 3.4vw, 40px); }
+  .cat-pane { display: none; }
+  .cat-head { max-width: 720px; margin-bottom: clamp(20px, 2.6vw, 28px); }
+  .cat-head .h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); }
+  .cat-head .lead { margin-top: 10px; }
+  .feat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-4); }
+  .feat-tabs label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.9375rem; font-weight: 600; color: var(--text-2); cursor: pointer; user-select: none; transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+  .feat-tabs label:hover { color: var(--text); border-color: var(--border-strong); }
+  .feat-tabs label :global(.icon) { color: var(--accent); flex: none; }
+  .feature-panel { display: none; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(16px, 2.4vw, 28px) 0; scroll-margin-top: calc(var(--header-h) + 16px); }
+  .feature-panel.solo { grid-template-columns: minmax(0, 720px); }
+  .feature-text .icon-chip { margin-bottom: 14px; }
+  .feat-title { font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem); letter-spacing: -0.03em; }
+  .about { margin: 12px 0 18px; color: var(--text-2); font-size: 1.0625rem; }
+  .feature-text .checks { margin-top: 0; }
+  .feature-text .note { margin-top: var(--stack-gap); }
   .demo { margin: 12px 0 0; text-align: center; }
-  .more { margin-top: 20px; }
-  .cards { margin-top: 8px; }
-  .cards .checks { margin-top: 18px; }
+  .more { margin-top: 18px; }
   .shot-grid.odd > :global(:last-child) { grid-column: 1 / -1; }
+  .shot-grid.pair { grid-template-columns: minmax(0, 1fr); }
   .feature-media :global(.shot.app-shot) { width: min(300px, 78%); margin-inline: auto; border-radius: 24px; }
   .feature-media :global(.framed) { border: 0; border-radius: 0; width: 100%; filter: drop-shadow(0 0 0.7px rgb(170 205 255 / 0.5)) drop-shadow(0 0 22px rgb(124 200 255 / 0.12)) drop-shadow(0 22px 34px rgb(0 0 0 / 0.5)); }
   .feature-media:has(.framed) { padding: clamp(12px, 2vw, 28px); background: radial-gradient(60% 70% at 50% 50%, rgb(124 200 255 / 0.12), transparent 72%); }
-  .shot-grid { align-items: start; }
-  .picker { padding: clamp(20px, 3vw, 44px) clamp(16px, 4vw, 56px); }
-  .picker :global(img) { width: min(760px, 100%); margin-inline: auto; }
-  .keys-card { padding: 12px 16px 20px; }
+  .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-items: start; }
+  .keys-card { margin-top: var(--space-3); padding: 12px 16px 20px; }
   .keys-card td { text-align: right; }
   .keys-card th, .keys-card td { padding: 12px 8px; }
-  .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .island-demo { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 28px 20px; background: radial-gradient(60% 70% at 50% 50%, rgb(124 200 255 / 0.12), transparent 72%); }
   .island-row { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
   .island-row span { color: var(--text-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
-  .themes-live { margin-bottom: 24px; }
   .compact-pill { border: 0; }
   .island-demo :global(img) { width: auto; max-width: 100%; }
   .island-demo :global(.notice) { width: auto; max-width: 100%; margin-top: 12px; }
   .feature-media :global(.phone-solo) { width: min(280px, 66%); margin-inline: auto; }
-  .themes { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .themes span { display: block; margin-top: 10px; color: var(--text-2); font-size: 0.9375rem; }
-  @media (max-width: 1000px) { .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) {
-    .feature-row, .feature-row.flip { grid-template-columns: minmax(0, 1fr); }
-    .feature-row.flip .feature-text { order: 0; }
+  .themes { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .themes span { display: block; margin-top: 8px; color: var(--text-2); font-size: 0.875rem; text-align: center; }
+  .feature-media .themes :global(.framed) { filter: none; border: 1px solid var(--border); border-radius: var(--r-s); }
+  @media (max-width: 900px) { .feature-panel, .feature-panel.solo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) {
+    /* categories: a single swipeable row instead of a tall wrapped block */
+    .cat-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; border-radius: 999px; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tabs label { flex: none; scroll-snap-align: start; }
+    .feat-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .feat-tabs::-webkit-scrollbar { display: none; }
+    .feat-tabs label { flex: none; }
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 640px) { .themes { grid-template-columns: minmax(0, 1fr); } }
 </style>

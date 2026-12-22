@@ -52,6 +52,12 @@
   --section: clamp(48px, 8vw, 120px);
   --header-h: 72px;
   --card-gap: 16px;
+  /* spacing scale: 8 / 12 / 16 / 24. Independent boxes that follow one another are --stack-gap apart (12-16 px), never touching. */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --stack-gap: 14px;
   --font: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "Cascadia Mono", ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -255,7 +261,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .grid-3 { display: grid; gap: var(--card-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { display: grid; gap: var(--card-gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { :root { --card-gap: 18px; } .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1001px) { .grid-3 > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
 @media (min-width: 641px) and (max-width: 1000px) { .grid-3 > :last-child:nth-child(odd), .grid-4 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
@@ -300,9 +306,20 @@ a.card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .badge.ok { background: rgb(94 224 143 / 0.14); color: var(--ok); }
 .badge.accent { background: var(--accent-soft); color: var(--accent); }
 .note {
-  display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 14px 16px; border-radius: var(--r);
-  background: rgb(255 179 92 / 0.08); border: 1px solid rgb(255 179 92 / 0.24); color: var(--text-2); font-size: 0.9375rem;
+  display: grid; grid-template-columns: 20px 1fr; gap: 10px; margin: 0; padding: 12px 16px; border-radius: var(--r);
+  background: rgb(255 179 92 / 0.08); border: 1px solid rgb(255 179 92 / 0.24); color: var(--text-2); font-size: 0.9375rem; line-height: 1.5;
 }
+.note p { margin: 0; }
+.note a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+/* One rule for every run of independent boxes (notices, cards, code lines, tables, rows): the same gap between them, on every page. */
+:is(.note, .card, .code-line, .table-wrap, .web-row, .verify, .callout) + :is(.note, .card, .code-line, .table-wrap, .web-row, .verify, .callout),
+:is(.note, .callout) + .btn, .btn + :is(.note, .callout) { margin-top: var(--stack-gap); }
+/* grids and flex rows already space their children with gap: no extra margin there */
+:is(.grid-2, .grid-3, .grid-4, .bento, .platforms, .release-gallery, .cmds, .note-stack) > :is(.note, .card, .code-line, .table-wrap, .web-row, .verify, .callout) { margin-top: 0; }
+.note-stack { display: grid; gap: var(--stack-gap); }
+.note-stack > .note { margin: 0; }
+/* boxes that sit under a block of text or buttons get the same breathing room */
+:is(p, ul, ol, div) + .note-stack, :is(p, ul, ol) + :is(.note, .callout) { margin-top: var(--stack-gap); }
 .note .icon { color: var(--warn); margin-top: 2px; }
 .note.info { background: var(--accent-soft); border-color: var(--accent-soft); }
 .note.info .icon { color: var(--accent); }
@@ -328,7 +345,7 @@ td:first-child, tbody th { color: var(--text); font-weight: 560; }
 .prose li + li { margin-top: 0.45em; }
 .prose li::marker { color: var(--text-3); }
 .prose strong { color: var(--text); font-weight: 640; }
-.prose a { color: var(--accent); text-underline-offset: 3px; }
+.prose a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .prose code { padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text); overflow-wrap: anywhere; }
 .prose pre { padding: 16px 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--border); overflow-x: auto; }
 .prose pre code { padding: 0; background: none; }

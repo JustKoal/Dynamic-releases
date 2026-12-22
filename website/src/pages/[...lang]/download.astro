@@ -12,6 +12,7 @@ const d = t(lang);
 const dl = d.download;
 const { windows, exe, android } = await getDownloads();
 const web = S(lang).platforms.web;
+const it = lang === "it";
 const platforms = [
   { id: "windows" as const, ...dl.windows, version: windows.version, date: windows.date, file: exe, notes: windows.url, more: { href: url(lang, "features/"), label: d.common.explore }, install: dl.install },
   ...(android ? [{ id: "android" as const, ...dl.android, version: android.version, date: android.date, file: android.apk, notes: android.url, more: { href: url(lang, "android/"), label: dl.android.more } }] : []),
@@ -36,20 +37,31 @@ const platforms = [
             </div>
             <p class="about">{p.text}</p>
             <DownloadButtons lang={lang} only={p.id} class="full" />
-            <dl class="facts">
-              <div><dt>{dl.file}</dt><dd><code>{p.file.name}</code></dd></div>
-              <div><dt>{dl.size}</dt><dd>{formatSize(p.file.size, lang)} <span class="muted">({formatBytes(p.file.size, lang)} {dl.bytes})</span></dd></div>
-              <div><dt>{dl.systemLabel}</dt><dd>{p.system}</dd></div>
-            </dl>
-            {p.file.sha256 && (
+            <p class="sys"><Icon name="monitor" size={16} /><span><strong>{dl.systemLabel}:</strong> {p.system}</span></p>
+            <details class="dl-details">
+              <summary>{it ? "Dettagli del download" : "Download details"}<Icon name="chevron-down" size={18} /></summary>
+              <dl class="facts">
+                <div><dt>{dl.file}</dt><dd><code>{p.file.name}</code></dd></div>
+                <div><dt>{dl.size}</dt><dd>{formatBytes(p.file.size, lang)} {dl.bytes} <span class="muted">({formatSize(p.file.size, lang)})</span></dd></div>
+                <div><dt>{dl.released}</dt><dd><time datetime={p.date}>{formatDate(p.date, lang)}</time></dd></div>
+              </dl>
+              {p.file.sha256 && (
+                <div class="sha">
+                  <p class="muted small">{dl.sha}</p>
+                  <div class="code-line">
+                    <code>{p.file.sha256}</code>
+                    <button class="copy-btn" type="button" data-copy={p.file.sha256} data-copied={d.common.copied} aria-label={`${d.common.copy} SHA-256 · ${p.title}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+                  </div>
+                </div>
+              )}
               <div class="sha">
-                <p class="muted small">{dl.sha}</p>
+                <p class="muted small">{dl.verifyTitle}. {dl.verifyText}</p>
                 <div class="code-line">
-                  <code>{p.file.sha256}</code>
-                  <button class="copy-btn" type="button" data-copy={p.file.sha256} data-copied={d.common.copied} aria-label={`${d.common.copy} SHA-256 · ${p.title}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
+                  <code>{`Get-FileHash .\\${p.file.name} -Algorithm SHA256`}</code>
+                  <button class="copy-btn" type="button" data-copy={`Get-FileHash .\\${p.file.name} -Algorithm SHA256`} data-copied={d.common.copied} aria-label={`${d.common.copy}: ${p.file.name}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
                 </div>
               </div>
-            )}
+            </details>
             <p class="links">
               <a class="link" href={p.notes}><Icon name="file-text" size={16} />{d.common.releaseNotes}</a>
               <a class="link" href={p.more.href}>{p.more.label}<Icon name="arrow-right" size={16} /></a>
@@ -75,23 +87,6 @@ const platforms = [
             <ol class="steps">{p.install.map((s) => <li><span>{s}</span></li>)}</ol>
           </div>
         ))}
-      </div>
-      <div class="card verify">
-        <div>
-          <h3 class="h3">{dl.verifyTitle}</h3>
-          <p>{dl.verifyText}</p>
-        </div>
-        <div class="cmds">
-          {platforms.map((p) => {
-            const cmd = `Get-FileHash .\\${p.file.name} -Algorithm SHA256`;
-            return (
-              <div class="code-line">
-                <code>{cmd}</code>
-                <button class="copy-btn" type="button" data-copy={cmd} data-copied={d.common.copied} aria-label={`${d.common.copy}: ${p.file.name}`}><Icon name="copy" size={14} /><span aria-live="polite">{d.common.copy}</span></button>
-              </div>
-            );
-          })}
-        </div>
       </div>
     </div>
   </section>
@@ -134,22 +129,31 @@ const platforms = [
   .release-head .badge { margin-left: auto; align-self: flex-start; }
   .os { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 52px; height: 52px; border-radius: 15px; background: var(--accent-soft); color: var(--accent); }
   #android .os { background: rgb(238 243 253 / 0.1); color: var(--eye); }
-  .about { margin: 20px 0 !important; }
+  .about { margin: 18px 0 !important; color: var(--text-2); }
   .release :global(.dl-btn) { flex: 1 1 100%; max-width: none; justify-content: center; }
-  .facts { margin: 20px 0; }
+  .sys { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; color: var(--text-2); font-size: 0.9375rem; }
+  .sys :global(.icon) { flex: none; margin-top: 3px; color: var(--accent); }
+  .sys strong { color: var(--text); font-weight: 620; }
+  .dl-details { margin-top: var(--space-3); border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); }
+  .dl-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 16px; cursor: pointer; list-style: none; font-weight: 620; font-size: 0.9375rem; }
+  .dl-details summary::-webkit-details-marker { display: none; }
+  .dl-details summary :global(.icon) { flex: none; color: var(--text-3); transition: transform 0.25s var(--ease); }
+  .dl-details[open] summary :global(.icon) { transform: rotate(180deg); }
+  .dl-details > :not(summary) { margin-inline: 16px; }
+  .dl-details > .sha { margin-bottom: 14px; }
+  .facts { margin: 0 16px 4px; }
   .facts div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
   .facts dt { color: var(--text-3); font-size: 0.875rem; font-weight: 600; }
   .facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-  .sha { margin-top: auto; }
+  .sha { margin-top: 0; }
+  .sha + .sha { margin-top: var(--space-3); }
   .sha p { margin: 0 0 8px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 22px 0 0 !important; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: auto 0 0 !important; padding-top: 18px; }
   .head { margin-bottom: clamp(24px, 3vw, 36px); }
   .os-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px !important; }
   .os-title :global(.icon) { color: var(--accent); }
-  .verify { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px 40px; align-items: center; margin-top: var(--card-gap); }
-  .cmds { display: grid; gap: 10px; min-width: 0; }
   .limits li :global(.icon) { color: var(--warn); }
-  @media (max-width: 900px) { .platforms, .verify { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .platforms { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { .facts div { grid-template-columns: 1fr; gap: 2px; } .release-head .badge { display: none; } }
   .web-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 22px; align-items: center; margin-top: var(--card-gap); padding: 20px 24px; border: 1px solid var(--border); border-radius: var(--r-l); background: var(--surface); }
   .web-row .os { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: var(--surface-2); color: var(--accent); }

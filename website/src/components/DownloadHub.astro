@@ -6,12 +6,12 @@ import { url, type Lang } from "../i18n";
 import { S } from "../i18n/site";
 import { getDownloads, formatSize } from "../lib/releases";
 
-interface Props { lang: Lang; note?: boolean; class?: string }
-const { lang, note = true, class: cls } = Astro.props;
+interface Props { lang: Lang; note?: boolean; row?: boolean; class?: string }
+const { lang, note = true, row = false, class: cls } = Astro.props;
 const s = S(lang);
 const { windows, exe, android } = await getDownloads();
 ---
-<div class:list={["dlhub", cls]}>
+<div class:list={["dlhub", row && "row", cls]}>
   <a class="dl-win" href={exe.url}>
     <Icon name="windows" size={28} />
     <span class="dl-txt"><strong>{s.dl.windows}</strong><small>{windows.version} · {formatSize(exe.size, lang)} · Windows 11</small></span>
@@ -51,6 +51,12 @@ const { windows, exe, android } = await getDownloads();
   .dl-all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; color: var(--text-2); font-size: 0.9375rem; font-weight: 580; text-decoration: none; }
   .dl-all:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
   .dl-note { margin: 2px 0 0; max-width: 62ch; text-align: center; color: var(--text-3); font-size: 0.875rem; line-height: 1.5; }
+  /* one row on wide screens: primary download, the two alternatives, all downloads */
+  @media (min-width: 900px) {
+    .dlhub.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; }
+    .dlhub.row .dl-alt { display: contents; }
+    .dlhub.row .dl-win { min-height: 60px; }
+  }
   @media (max-width: 560px) {
     .dlhub { max-width: 420px; margin-inline: auto; }
     .dl-win { width: 100%; justify-content: flex-start; padding-inline: 20px; }
