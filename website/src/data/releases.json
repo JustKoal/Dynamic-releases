@@ -1,6 +1,21 @@
 {
  "releases": [
   {
+   "tag": "v0.14.1",
+   "version": "0.14.1",
+   "name": "Dynamic 0.14.1",
+   "title": "",
+   "date": "2026-12-26T14:39:04Z",
+   "url": "https://github.com/JustKoal/Dynamic-releases/releases/tag/v0.14.1",
+   "notes": "# Dynamic 0.14.1\n\n## Italiano\n\n**Dynamic 0.14.1 — Correzioni.** Aggiornamento correttivo della 0.14.0. Nessuna nuova funzionalità.\n\n- **Notifiche di WhatsApp.** Nella versione nativa il sito poteva restare muto: nessun avviso nella notch e nessun messaggio nuovo in cronologia. Mancava il permesso di notifica nel profilo, che ora Dynamic concede al solo sito ufficiale quando WhatsApp è collegato in Dynamic. Non serve scollegare né rifare l'accesso. La correzione è verificata con una pagina di prova; la conferma con un account WhatsApp reale è ancora in attesa.\n- **Stato di ChatGPT.** In Impostazioni → Panoramica risultava «Non configurato» anche con l'account collegato.\n\nChi arriva dalla 0.11.8 deve accedere di nuovo a WhatsApp: la sessione della vecchia versione non viene trasferita.\n\nPer aggiornare apri **Impostazioni → Generale → Aggiornamenti** e scegli **Controlla aggiornamenti**. Profilo, preferenze e accessi restano. Serve Windows 11 a 64 bit.\n\n## English\n\n**Dynamic 0.14.1 — Fixes.** A maintenance update to 0.14.0. No new features.\n\n- **WhatsApp notifications.** In the native version the site could stay silent: no notice in the notch and no new messages in the history. The profile lacked the notification permission; Dynamic now grants it to the official site only, when WhatsApp is connected in Dynamic. No need to disconnect or sign in again. The fix is verified with a test page; confirmation with a real WhatsApp account is still pending.\n- **ChatGPT status.** Settings → Overview showed “Not configured” even with the account connected.\n\nIf you're coming from 0.11.8, you need to sign in to WhatsApp again: the session from the old version isn't carried over.\n\nTo update, open **Settings → General → Updates** and choose **Check for updates**. Your profile, preferences and sign-ins are kept. Requires 64-bit Windows 11.",
+   "installer": {
+    "name": "Dynamic_0.14.1_x64-setup.exe",
+    "size": 481753698,
+    "url": "https://github.com/JustKoal/Dynamic-releases/releases/download/v0.14.1/Dynamic_0.14.1_x64-setup.exe",
+    "sha256": "114db70cdf3ab90251cb685212927d626ed6e58e3dbd443a54fa6d1a486d72cc"
+   }
+  },
+  {
    "tag": "v0.14.0",
    "version": "0.14.0",
    "name": "Dynamic 0.14.0",

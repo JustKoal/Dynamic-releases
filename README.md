@@ -36,6 +36,8 @@
 
 ## The product
 
+**Latest: 0.14.1**, a maintenance update that fixes WhatsApp notifications which could fail to arrive, and the ChatGPT status in Overview. [Release notes](https://github.com/JustKoal/Dynamic-releases/releases/latest).
+
 Dynamic stays at the top of your desktop as a small, low-distraction pill and opens into a wide, low panel when you need it. Timers, notes, media controls and navigation are deterministic local actions, so they work without giving an AI permission to operate your PC. Speech recognition and synthesis run on your CPU. Only the conversational text you choose to send leaves the machine, and only to the AI provider you pick.
 
 ![Windows app, Companion for Android and Companion Web](docs/assets/readme/platforms.png)
