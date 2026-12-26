@@ -20,7 +20,10 @@ Riconoscimento e sintesi vocale funzionano in locale sulla CPU. L'audio del micr
 - Premi il microfono nella barra di icone, usa <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>V</kbd> dopo averla attivata, oppure di' «Ehi Dynamic».
 - I comandi locali (timer, promemoria, note, calendario, musica, volume, cartelle, dispositivi, modalità silenziosa e navigazione) sono gestiti da Dynamic e non vengono mai inviati a un'AI.
 - Tutto il resto va al provider AI scelto, solo come testo.
-- Le azioni sensibili chiedono conferma.
+- Tutto avviene nella notch: ascolto, revisione, conferma e risposta. L’app che stai usando mantiene il focus.
+- Le frasi sentite bene partono da sole. Se qualcosa non è chiaro, Dynamic indica la parola meno certa e ti lascia correggere o annullare.
+- Le azioni sensibili chiedono sempre conferma.
+- Per annullare una richiesta premi **Annulla** o usa di nuovo la scorciatoia dell’ascolto, anche da un’altra app.
 
 Esempi: «Imposta un timer di 10 minuti», «Metti in pausa la musica», «Apri le note».
 

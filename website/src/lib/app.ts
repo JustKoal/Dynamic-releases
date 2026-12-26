@@ -1,4 +1,4 @@
-// Authentic captures of the current native interface (Dynamic 0.12.2), keyed by language: src/assets/app/<lang>/<name>.webp.
+// Authentic captures of the current native interface (Dynamic 0.14.0), keyed by language: src/assets/app/<lang>/<name>.webp.
 // Produced with scripts/keyshot.mjs from the smoke-test captures (isolated profile, demo data, control backdrop).
 import type { ImageMetadata } from "astro";
 import type { Lang } from "../i18n";

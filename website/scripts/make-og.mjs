@@ -1,4 +1,4 @@
-// Builds the shared marketing images from the authentic 0.12.2 captures in src/assets/app (no mock-ups, no retouching of the UI):
+// Builds the shared marketing images from the authentic 0.14.0 captures in src/assets/app (no mock-ups, no retouching of the UI):
 //   public/og-en.png, public/og-it.png            Open Graph / social preview, 1200 x 630
 //   ../docs/assets/readme/*.png                    README banner, overview and platform composites (English only)
 //   public/social/*.png                            reusable social cards (English): wide, square, portrait
@@ -110,7 +110,7 @@ for (const [lang, c] of Object.entries(og)) {
   const labels = items.map((it, i) => ({ x: x0 + (i % 3) * (pw + gx) + pw / 2, y: 120 + ((i / 3) | 0) * pitch + ph + 42, anchor: "middle", size: 22, weight: 600, text: it[1], fill: "#b8c0cd" }));
   await sharp(bg(W, H, 0.5)).composite([
     ...layers,
-    { input: text(W, H, [{ x: W / 2, y: 68, anchor: "middle", size: 34, weight: 700, text: "Dynamic 0.12.2 in the OLED theme · synthetic demo data", spacing: -0.5 }, ...labels]) },
+    { input: text(W, H, [{ x: W / 2, y: 68, anchor: "middle", size: 34, weight: 700, text: "Dynamic 0.14.0 in the OLED theme · synthetic demo data", spacing: -0.5 }, ...labels]) },
   ]).png({ compressionLevel: 9 }).toFile("../docs/assets/readme/overview.png");
   console.log("../docs/assets/readme/overview.png");
 }

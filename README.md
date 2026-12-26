@@ -32,7 +32,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-![Six screens of Dynamic 0.12.2 in the OLED theme with synthetic demo data: Home, Monitor, Music player, Coding agents, Messages, Timers and calendar](docs/assets/readme/overview.png)
+![Six screens of Dynamic 0.14.0 in the OLED theme with synthetic demo data: Home, Monitor, Music player, Coding agents, Messages, Timers and calendar](docs/assets/readme/overview.png)
 
 ## The product
 

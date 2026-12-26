@@ -9,7 +9,7 @@ const en = {
     title2: "for Windows 11.",
     lead: "Voice, music, files, coding agents and PC monitoring, in a small island that opens only when you need it.",
     see: "See how it works",
-    caption: "Dynamic 0.12.2 · the compact island opens into the Home panel",
+    caption: "Dynamic 0.14.0 · the compact island opens into the Home panel",
     states: {
       compact: { tag: "Compact", text: "sits at the top edge, out of the way.", alt: "The compact island: two eyes, a music glyph and a sound indicator" },
       open: { tag: "Open", text: "Normal panel: 800 × 460 px. The extended panel, 800 × 720 px, adds the grid of every destination.", alt: "The open Home panel with weather, quick actions and the bottom bar" },
@@ -29,7 +29,7 @@ const en = {
   tour: {
     eyebrow: "Inside the island",
     title: "Everything you reach for, one click from the top edge.",
-    lead: "Real Dynamic 0.12.2 screens, captured with demo data.",
+    lead: "Real Dynamic 0.14.0 screens, captured with demo data.",
     tabs: [
       { id: "music", label: "Music", title: "Music and audio", text: "A player for whatever Windows is playing, plus a mixer and saved audio profiles." },
       { id: "monitor", label: "Monitor", title: "Monitor", text: "CPU, GPU and VRAM, memory, network and disks from Windows APIs, in a simple or an advanced view. Nothing is installed to read them." },
@@ -90,7 +90,7 @@ const en = {
       { icon: "gauge", title: "PC monitoring", text: "CPU, GPU, memory, network and disks, with temperatures when MSI Afterburner or HWiNFO provide them." },
     ],
     reqTitle: "Before you install",
-    shotCaption: "The Monitor page of Dynamic 0.12.2, with demo data.",
+    shotCaption: "The Monitor page of Dynamic 0.14.0, with demo data.",
     nextTitle: "Next steps",
   },
   updates: {
@@ -148,7 +148,7 @@ const it: typeof en = {
     title2: "per Windows 11.",
     lead: "Voce, musica, file, agenti di programmazione e monitoraggio del PC, in una piccola isola che si apre solo quando serve.",
     see: "Guarda come funziona",
-    caption: "Dynamic 0.12.2 · l’isola compatta si apre nel pannello Home",
+    caption: "Dynamic 0.14.0 · l’isola compatta si apre nel pannello Home",
     states: {
       compact: { tag: "Compatta", text: "resta sul bordo alto, senza ingombrare.", alt: "L’isola compatta: due occhi, un glifo musicale e un indicatore del suono" },
       open: { tag: "Aperta", text: "Pannello normale: 800 × 460 px. Il pannello esteso, 800 × 720 px, aggiunge la griglia di tutte le destinazioni.", alt: "Il pannello Home aperto con meteo, azioni rapide e barra inferiore" },
@@ -168,7 +168,7 @@ const it: typeof en = {
   tour: {
     eyebrow: "Dentro l’isola",
     title: "Tutto quello che usi, a un clic dal bordo superiore.",
-    lead: "Schermate vere di Dynamic 0.12.2, catturate con dati dimostrativi.",
+    lead: "Schermate vere di Dynamic 0.14.0, catturate con dati dimostrativi.",
     tabs: [
       { id: "music", label: "Musica", title: "Musica e audio", text: "Un player per ciò che Windows sta riproducendo, più un mixer e i profili audio salvati." },
       { id: "monitor", label: "Monitor", title: "Monitor", text: "CPU, GPU e VRAM, memoria, rete e dischi dalle API di Windows, in vista semplice o avanzata. Non si installa nulla per leggerli." },
@@ -229,7 +229,7 @@ const it: typeof en = {
       { icon: "gauge", title: "Monitoraggio del PC", text: "CPU, GPU, memoria, rete e dischi, con le temperature quando le forniscono MSI Afterburner o HWiNFO." },
     ],
     reqTitle: "Prima di installare",
-    shotCaption: "La pagina Monitor di Dynamic 0.12.2, con dati dimostrativi.",
+    shotCaption: "La pagina Monitor di Dynamic 0.14.0, con dati dimostrativi.",
     nextTitle: "Passi successivi",
   },
   updates: {

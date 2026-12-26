@@ -20,7 +20,10 @@ Speech recognition and speech synthesis run locally on your CPU. Microphone audi
 - Press the microphone in the icon bar, use <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>V</kbd> once it is enabled, or say “Hey Dynamic” or “Ehi Dynamic”.
 - Local commands (timers, reminders, notes, calendar, music, volume, folders, devices, quiet mode and navigation) are handled by Dynamic itself and are never sent to an AI.
 - Anything else goes to the AI provider you selected, as text only.
-- Sensitive actions ask for confirmation.
+- Everything happens in the notch: listening, review, confirmation and reply. The app you are using keeps the focus.
+- Sentences heard clearly are sent on their own. If something is unclear, Dynamic points to the least certain word and lets you edit or cancel.
+- Sensitive actions always ask for confirmation.
+- To cancel a request, press **Cancel** or use the listening shortcut again, even from another app.
 
 English examples: “Set a timer for 10 minutes”, “Pause the music”, “Open notes”.
 
