@@ -128,7 +128,7 @@ Dynamic is free and stays free. If you find it useful you can [buy me a coffee](
 
 ## Roadmap
 
-Next: a corrective release (0.12.3), then performance and stability work (0.14), then 1.0. The public plan and the release notes are on the [What's new page](https://justkoal.github.io/Dynamic-releases/changelog/) and in [Releases](https://github.com/JustKoal/Dynamic-releases/releases), with notes in English and Italian.
+Next: more performance and stability work, then 1.0. The public plan and the release notes are on the [What's new page](https://justkoal.github.io/Dynamic-releases/changelog/) and in [Releases](https://github.com/JustKoal/Dynamic-releases/releases), with notes in English and Italian.
 
 ## What this repository contains
 

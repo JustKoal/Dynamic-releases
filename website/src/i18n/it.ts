@@ -197,8 +197,8 @@ const it: Dict = {
         points: [
           "Parola di attivazione «Ehi Dynamic» facoltativa, elaborata in locale.",
           "Ascolto, revisione, conferma e risposta restano nella notch e l’app che stai usando mantiene il focus.",
-          "Se qualcosa non è chiaro, Dynamic indica la parola meno certa prima di proseguire. Le azioni sensibili chiedono sempre conferma.",
-          "Puoi annullare una richiesta in ogni momento, anche mentre lavori in un’altra app.",
+          "Se qualcosa non è chiaro, Dynamic indica la parola meno certa prima di proseguire. Le azioni sensibili chiedono conferma.",
+          "Puoi annullare una richiesta prima che venga eseguita, anche mentre lavori in un’altra app.",
           "Parakeet Ultra si scarica a parte (circa 550 MB) da Impostazioni → Voce.",
           "Un solo modello riconosce automaticamente italiano e inglese. Serena è inclusa, Kristin si scarica o si rimuove da Impostazioni → Voce.",
         ],

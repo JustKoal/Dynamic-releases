@@ -22,8 +22,9 @@ Speech recognition and speech synthesis run locally on your CPU. Microphone audi
 - Anything else goes to the AI provider you selected, as text only.
 - Everything happens in the notch: listening, review, confirmation and reply. The app you are using keeps the focus.
 - Sentences heard clearly are sent on their own. If something is unclear, Dynamic points to the least certain word and lets you edit or cancel.
-- Sensitive actions always ask for confirmation.
-- To cancel a request, press **Cancel** or use the listening shortcut again, even from another app.
+- Sensitive actions ask for confirmation.
+- To cancel a request, press **Cancel** or use the listening shortcut again, even from another app. An action that has already started can't be withdrawn.
+- Recognition can make mistakes: results depend on your voice, microphone and background noise.
 
 English examples: “Set a timer for 10 minutes”, “Pause the music”, “Open notes”.
 

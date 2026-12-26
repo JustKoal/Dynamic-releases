@@ -196,8 +196,8 @@ const en = {
         points: [
           "Optional “Hey Dynamic” or “Ehi Dynamic” wake word, processed locally.",
           "Listening, review, confirmation and reply stay in the notch, and the app you're using keeps the focus.",
-          "If something isn't clear, Dynamic points to the least certain word before continuing. Sensitive actions always ask for confirmation.",
-          "Cancel a request at any time, even while you work in another app.",
+          "If something isn't clear, Dynamic points to the least certain word before continuing. Sensitive actions ask for confirmation.",
+          "Cancel a request before it runs, even while you work in another app.",
           "Parakeet Ultra is a separate download (about 550 MB) from Settings → Voice.",
           "One speech model detects English and Italian automatically. Serena is included. Download or remove Kristin in Settings → Voice.",
         ],
